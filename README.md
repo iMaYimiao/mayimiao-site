@@ -1,5 +1,7 @@
 # mayimiao.com · 马一喵个人站点
 
+<img src="./assets/banner.svg" width="100%" alt="banner" />
+
 ![HTML](https://img.shields.io/badge/HTML%2FCSS-static-E34F26?style=flat-square&logo=html5&logoColor=white) ![Vercel](https://img.shields.io/badge/deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white) ![Build](https://img.shields.io/badge/build-none-lightgrey?style=flat-square)
 
 > 跨境投资与财富顾问站点：账户 · 税务 · 移居 · 期权工具。
