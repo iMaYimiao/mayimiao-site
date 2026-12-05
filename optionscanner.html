@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>期权卖方机会 · 每日快照 | 马一喵</title>
+  <meta name="description" content="每日更新的现金担保卖 Put（CSP）机会快照，含接货折扣、年化票息、胜率与接货成本。数据为延迟行情，仅供研究参考，不构成投资建议。">
+  <meta property="og:title" content="期权卖方机会 · 每日快照 | 马一喵">
+  <meta property="og:description" content="每日更新的卖 Put 机会快照：接货折扣 / 年化票息 / 胜率。">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { padding-top: 80px; }
+
+    /* ---------- 页头 ---------- */
+    .scan-header {
+      padding: 40px 0 20px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .scan-kicker {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .scan-title {
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .scan-subtitle {
+      font-size: 15px;
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin: 0 auto;
+      max-width: 720px;
+    }
+
+    .scan-wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      box-sizing: border-box;
+    }
+
+    /* ---------- 数据源状态条 ---------- */
+    .feed-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .feed-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--text-faint);
+      flex-shrink: 0;
+    }
+    .feed-dot.live { background: #2E9E5B; box-shadow: 0 0 0 3px rgba(46,158,91,.14); animation: pulse 2.4s infinite; }
+    .feed-dot.err  { background: var(--warn); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .feed-bar strong { color: var(--text); font-weight: 500; }
+    .feed-sep { color: var(--border); }
+    .feed-bar .feed-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+
+    /* ---------- 控制面板 ---------- */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .panel-title { font-size: 15px; font-weight: 500; color: var(--text); }
+    .panel-hint { font-size: 12.5px; color: var(--text-faint); }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      letter-spacing: .02em;
+      margin-bottom: 7px;
+    }
+
+    /* 标的池胶囊 */
+    .universe-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .u-chip {
+      font-size: 13px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      transition: var(--transition);
+      line-height: 1.4;
+    }
+    .u-chip:hover { border-color: var(--border-gold); color: var(--gold-soft); }
+    .u-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* 自定义代码输入 */
+    .symbol-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .symbol-input {
+      flex: 1;
+      min-width: 240px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .symbol-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+    .symbol-input::placeholder { color: var(--text-faint); }
+
+    /* 过滤器 */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .filter-item select, .filter-item input[type=number] {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-item select:focus, .filter-item input:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    /* 策略多选 */
+    .strategy-toggles {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 16px; margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .s-toggle {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-dim);
+      transition: var(--transition);
+      cursor: pointer;
+      user-select: none;
+    }
+    .s-toggle:hover { border-color: var(--border-gold); }
+    .s-toggle.on {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+    .s-toggle .tick {
+      width: 13px; height: 13px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; line-height: 1;
+    }
+    .s-toggle.on .tick::after { content: "✓"; }
+
+    /* 主按钮 */
+    .run-row {
+      display: flex; align-items: center; gap: 14px;
+      padding-top: 18px; margin-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .btn-run {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 14.5px; font-weight: 500;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(232,126,40,.22);
+    }
+    .btn-run:hover:not(:disabled) {
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 7px 22px rgba(232,126,40,.3);
+    }
+    .btn-run:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-run .spin {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-run.loading .spin { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-ghost {
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      transition: var(--transition);
+      background: var(--bg);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+    .progress-wrap { flex: 1; min-width: 180px; display: none; }
+    .progress-wrap.show { display: block; }
+    .progress-track {
+      height: 5px; border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+    .progress-text {
+      font-size: 11.5px; color: var(--text-faint);
+      margin-top: 6px; letter-spacing: .01em;
+    }
+
+    /* ---------- 概览 ---------- */
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+      display: none;
+    }
+    .overview.show { display: grid; }
+    .ov-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+    }
+    .ov-label { font-size: 11.5px; color: var(--text-faint); letter-spacing: .03em; margin-bottom: 5px; }
+    .ov-val { font-size: 23px; font-weight: 500; color: var(--text); line-height: 1.25; letter-spacing: -.01em; }
+    .ov-val.gold { color: var(--gold); }
+    .ov-val.green { color: #2E9E5B; }
+    .ov-sub { font-size: 11px; color: var(--text-faint); margin-top: 3px; }
+
+    /* ---------- 结果筛选条 ---------- */
+    .result-bar {
+      display: flex; align-items: center; gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .result-bar.show { display: flex; }
+    .tab-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab-pill {
+      font-size: 12.5px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      transition: var(--transition);
+    }
+    .tab-pill:hover { border-color: var(--border-gold); color: var(--gold-soft); }
+    .tab-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+      font-weight: 500;
+    }
+    .tab-pill .cnt {
+      opacity: .6;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+    .ev-filter {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .ev-filter:hover { border-color: var(--border-gold); }
+    .ev-filter.on {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+    .ev-filter .tick {
+      width: 13px; height: 13px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; line-height: 1;
+    }
+    .ev-filter.on .tick::after { content: "✓"; }
+
+    .sort-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .sort-wrap label { font-size: 12px; color: var(--text-faint); }
+    .sort-wrap select {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* ---------- 机会卡片 ---------- */
+    .cards { display: flex; flex-direction: column; gap: 12px; }
+
+    .opp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px 20px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .opp-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .opp-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 6px 24px rgba(12,10,9,.055);
+    }
+    .opp-card:hover::before { opacity: 1; }
+
+    .oc-top {
+      display: flex; align-items: flex-start;
+      gap: 14px; flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+    .oc-id { min-width: 128px; }
+    .oc-sym {
+      font-size: 19px; font-weight: 500;
+      color: var(--text); letter-spacing: -.01em;
+      line-height: 1.25;
+    }
+    .oc-spot { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+    .oc-spot .up { color: #2E9E5B; }
+    .oc-spot .dn { color: var(--warn); }
+
+    .oc-strategy {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold-glow);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      white-space: nowrap;
+    }
+    .oc-strategy.bear { background: rgba(184,74,42,.07); color: var(--warn); border-color: rgba(184,74,42,.22); }
+    .oc-strategy.neutral { background: rgba(58,54,50,.055); color: var(--text-soft); border-color: var(--border); }
+
+    .oc-strike {
+      font-size: 13px;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.7;
+    }
+    .oc-strike b { font-weight: 500; color: var(--text); }
+
+    .oc-yield { margin-left: auto; text-align: right; min-width: 118px; }
+    .oc-ann {
+      font-size: 25px; font-weight: 500;
+      color: var(--gold);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .oc-ann.neg { color: var(--warn); }
+    .opp-card.ev-bad { border-color: rgba(184,74,42,.22); background: linear-gradient(180deg, rgba(184,74,42,.028), transparent 60px); }
+    .opp-card.ev-bad::before { background: var(--warn); }
+    .oc-ann-label { font-size: 10.5px; color: var(--text-faint); letter-spacing: .04em; margin-top: 2px; }
+
+    /* 指标网格 */
+    .oc-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 10px;
+      padding-top: 13px;
+      border-top: 1px dashed var(--border);
+    }
+    .m-item { }
+    .m-label { font-size: 10.5px; color: var(--text-faint); letter-spacing: .02em; margin-bottom: 2px; }
+    .m-val {
+      font-size: 13.5px; font-weight: 500;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+    }
+    .m-val.good { color: #2E9E5B; }
+    .m-val.warn { color: var(--warn); }
+    .m-val.gold { color: var(--gold-soft); }
+
+    /* 风险提示行 */
+    .oc-note {
+      font-size: 12px;
+      color: var(--text-faint);
+      line-height: 1.7;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--bg-elevated);
+    }
+
+    /* 展开更多 */
+    .more-row { text-align: center; padding: 18px 0 4px; }
+
+    /* 空状态 */
+    .empty {
+      text-align: center;
+      padding: 70px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .empty-icon { font-size: 34px; margin-bottom: 14px; opacity: .35; }
+    .empty-title { font-size: 16px; font-weight: 500; color: var(--text-soft); margin-bottom: 8px; }
+    .empty-desc { font-size: 13.5px; color: var(--text-faint); line-height: 1.8; max-width: 440px; margin: 0 auto; }
+
+    /* IV 环境条 */
+    .iv-strip {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .iv-strip.show { display: flex; }
+    .iv-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .iv-pill b { color: var(--text); font-weight: 500; }
+    .iv-pill .tag {
+      font-size: 10px; padding: 1px 6px; border-radius: 4px;
+      background: var(--bg-elevated); color: var(--text-faint);
+    }
+    .iv-pill .tag.high { background: rgba(184,74,42,.1); color: var(--warn); }
+    .iv-pill .tag.low { background: rgba(46,158,91,.1); color: #2E9E5B; }
+
+    /* 免责 */
+    .disclaimer {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.85;
+    }
+    .disclaimer strong { color: var(--text-soft); font-weight: 500; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%; bottom: 34px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      font-size: 13.5px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .3s cubic-bezier(.2,.8,.2,1);
+      z-index: 999;
+      box-shadow: 0 10px 34px rgba(12,10,9,.24);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 780px) {
+      body { padding-top: 68px; }
+      .scan-title { font-size: 27px; }
+      .scan-subtitle { font-size: 14px; }
+      .scan-wrap { padding: 0 14px 44px; }
+      .panel { padding: 18px 16px; border-radius: var(--radius); }
+      .oc-yield { margin-left: 0; text-align: left; width: 100%; }
+      .oc-ann { font-size: 22px; }
+      .oc-top { gap: 10px; }
+      .oc-metrics { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 9px; }
+      .ov-val { font-size: 20px; }
+      .sort-wrap { margin-left: 0; width: 100%; }
+      .btn-run { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html#top" class="nav-brand" aria-label="马一喵">
+        <img class="nav-brand-logo" src="content/avatar.png" alt="马一喵" width="40" height="40">
+      </a>
+      <div class="nav-right">
+        <a href="index.html#services" class="nav-link">服务</a>
+        <a href="index.html#cases" class="nav-link">实战案例</a>
+        <a href="index.html#institutions" class="nav-link">EAM / 机构</a>
+        <div class="nav-item-dropdown">
+          <a href="optionscanner.html" class="nav-link nav-link-tool active">
+            <span>工具</span>
+            <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">专业工具与指南</span>
+            </div>
+            <div class="dropdown-grid">
+              <a href="tax.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球跨境证券投资税务手册</div>
+                  <div class="dropdown-card-desc">美股遗产税义务与执行实务 · 港股四大板块股息分红税</div>
+                </div>
+              </a>
+              <a href="options.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球证券期权策略指南</div>
+                  <div class="dropdown-card-desc">持股现货与现金建仓策略 · 35 套经典期权策略模型</div>
+                </div>
+              </a>
+              <a href="optionscanner.html" class="dropdown-card active-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-5 3 3 5-7"/><circle cx="7" cy="14" r="1.4" fill="currentColor"/><circle cx="11" cy="9" r="1.4" fill="currentColor"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="5" r="1.4" fill="currentColor"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">期权卖方机会 · 每日快照</div>
+                  <div class="dropdown-card-desc">每日更新 · 接货折扣 / 年化票息 / 胜率</div>
+                </div>
+              </a>
+              <a href="immigration.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">香港投资移民作战手册</div>
+                  <div class="dropdown-card-desc">新CIES 3,000万港元全流程 · 资格自查到 7 年永居</div>
+                </div>
+              </a>
+              <a href="riskquiz.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">家庭资产配置与风险评估</div>
+                  <div class="dropdown-card-desc">15 题量化问卷 · 定位风险画像与资金分桶比例</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html#contact" class="nav-link">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="scan-wrap fc">
+
+  <header class="fc-head">
+    <div class="fc-kicker">FCN OPPORTUNITY SCANNER</div>
+    <h1 class="fc-title">结构化票据机会</h1>
+    <p class="fc-sub">
+      底层策略为现金担保卖 Put（CSP）。每个合约已翻译为 FCN 式产品条款——
+      接货折扣、年化票息、胜率、接货成本。数据为延迟行情，本页为只读快照。
+    </p>
+  </header>
+
+  <div class="fc-bar">
+    <span class="fc-dot"></span>
+    <span>数据截至 <strong>2026-12-05 05:35</strong></span>
+    <span>·</span>
+    <span>Tiger OpenAPI / yfinance 延迟行情</span>
+    <span class="fc-bar-right"><span class="fc-pill">只读快照</span></span>
+  </div>
+
+  <div class="fc-stats">
+    <div class="fc-stat"><div class="fc-stat-k">扫描标的</div><div class="fc-stat-v">58<small> / 58 配置</small></div></div>
+    <div class="fc-stat"><div class="fc-stat-k">合格合约</div><div class="fc-stat-v">624</div></div>
+    <div class="fc-stat"><div class="fc-stat-k">正期望值</div><div class="fc-stat-v gold">179</div></div>
+    <div class="fc-stat"><div class="fc-stat-k">无财报风险</div><div class="fc-stat-v">395</div></div>
+    <div class="fc-stat"><div class="fc-stat-k">本页条数</div><div class="fc-stat-v">624</div></div>
+  </div>
+
+  <div class="fc-panel">
+    <div class="fc-filters">
+      <label class="fc-field"><span>标的</span>
+        <select id="fcSym"><option value="">全部标的</option><option value="ADBE">ADBE</option><option value="BLK">BLK</option><option value="C">C</option><option value="COIN">COIN</option><option value="CRCL">CRCL</option><option value="CRM">CRM</option><option value="DIA">DIA</option><option value="HOOD">HOOD</option><option value="INTC">INTC</option><option value="IWM">IWM</option><option value="JNJ">JNJ</option><option value="LLY">LLY</option><option value="MS">MS</option><option value="MU">MU</option><option value="PFE">PFE</option><option value="SPY">SPY</option><option value="UNH">UNH</option><option value="WFC">WFC</option></select>
+      </label>
+      <label class="fc-field"><span>排序</span>
+        <select id="fcSort">
+          <option value="radj">风险调整年化</option>
+          <option value="ann">年化票息</option>
+          <option value="disc">接货折扣最低</option>
+          <option value="win">胜率最高</option>
+          <option value="dte">期限最短</option>
+        </select>
+      </label>
+      <label class="fc-field"><span>最低年化</span>
+        <div class="fc-range"><input type="range" id="fcAnn" min="0" max="1.2" step="0.05" value="0"><b id="fcAnnOut">不限</b></div>
+      </label>
+      <label class="fc-field"><span>最低胜率</span>
+        <div class="fc-range"><input type="range" id="fcWin" min="0" max="0.9" step="0.05" value="0"><b id="fcWinOut">不限</b></div>
+      </label>
+    </div>
+    <div class="fc-checks">
+      <label><input type="checkbox" id="fcEV"> 仅正期望值</label>
+      <label><input type="checkbox" id="fcNoEarn"> 排除跨财报</label>
+      <button class="fc-reset" id="fcReset">重置筛选</button>
+    </div>
+  </div>
+
+  <div class="fc-count" id="fcCount">加载中…</div>
+  <div class="fc-list" id="fcList"></div>
+  <button class="fc-more" id="fcMore" hidden>加载更多</button>
+
+  <section class="fc-note">
+    <h3>几点说明</h3>
+    <ol>
+      <li>行情为延迟报价（约 15 分钟），<strong>非实时逐笔</strong>，不能作为下单依据；实际成交以券商盘口为准。</li>
+      <li>所有收益率按<strong>卖方收到的买价（bid）</strong>保守计算，未扣佣金、税费与滑点；年化收益率是把单次收益按 365/DTE 线性折算，不代表可重复复制的实际回报。</li>
+      <li>「胜率」指到期不被指派（股价 ≥ 触发价）的概率，基于隐含波动率与 Black-Scholes 模型测算，<strong>并非历史波动率</strong>，实际结果可能显著偏离。</li>
+      <li>卖方策略的最大亏损往往远大于收取的权利金，标的归零即本金全损。请务必确认账户保证金与承接能力。</li>
+      <li>本页仅为公开数据整理与数学测算工具，<strong>不构成任何投资建议或荐股</strong>。期权交易可能导致本金全部损失。</li>
+    </ol>
+  </section>
+</div>
+
+<style>
+  .fc{--g:#E87E28;--w:#b84a2a;--ok:#059669;--bd:#E6E1D8;--dim:#6A6460;--faint:#9A9490}
+  /* 与站点导航同宽（style.css 的 --max-width:1200px），避免内容比导航宽出一截 */
+  .scan-wrap.fc{max-width:1200px;padding:0 32px 60px}
+  @media(max-width:640px){.scan-wrap.fc{padding:0 16px 44px}}
+  .fc-head{text-align:left;margin:0 0 18px}
+  .fc-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--g);font-weight:600}
+  .fc-title{font-size:34px;font-weight:600;margin:8px 0 10px;letter-spacing:.01em}
+  .fc-sub{font-size:13px;color:var(--dim);line-height:1.75;max-width:720px}
+  @media(max-width:640px){.fc-title{font-size:26px}}
+
+  .fc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--dim);
+         background:#fff;border:1px solid var(--bd);border-radius:10px;padding:11px 16px;margin-bottom:18px}
+  .fc-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+  .fc-bar strong{color:#0C0A09;font-weight:600}
+  .fc-bar-right{margin-left:auto}
+  .fc-pill{font-size:10px;padding:3px 10px;border-radius:100px;background:rgba(232,126,40,.08);
+           color:var(--g);border:1px solid rgba(232,126,40,.25)}
+
+  .fc-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  @media(max-width:860px){.fc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .fc-stat{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+  .fc-stat-k{font-size:10px;color:var(--faint);letter-spacing:.06em;margin-bottom:4px}
+  .fc-stat-v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+  .fc-stat-v.gold{color:var(--g)}
+  .fc-stat-v small{font-size:12px;color:var(--faint);font-weight:400}
+
+  .fc-panel{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  .fc-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px;align-items:end}
+  @media(max-width:860px){.fc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.fc-filters{grid-template-columns:minmax(0,1fr)}}
+  .fc-field{display:flex;flex-direction:column;gap:6px;font-size:10px;color:var(--faint);letter-spacing:.06em}
+  .fc-field select{font:inherit;font-size:13px;color:#0C0A09;padding:8px 10px;border:1px solid var(--bd);
+                   border-radius:8px;background:#fff;letter-spacing:0}
+  .fc-range{display:flex;align-items:center;gap:10px;max-width:260px}
+  .fc-range input[type=range]{flex:1;accent-color:var(--g)}
+  .fc-range b{font-size:12px;color:#0C0A09;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+  .fc-checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #F2EFE9}
+  .fc-checks label{display:flex;align-items:center;gap:7px;font-size:12px;color:#3A3632;cursor:pointer}
+  .fc-reset{margin-left:auto;font-size:11px;color:var(--g);cursor:pointer;background:none;border:none;padding:0}
+  .fc-reset:hover{text-decoration:underline}
+
+  .fc-count{font-size:11px;color:var(--faint);margin:0 0 10px 2px}
+  .fc-list{display:flex;flex-direction:column;gap:10px}
+
+  .fc-row{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+  .fc-row.open{border-color:rgba(232,126,40,.45)}
+  .fc-rowhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;cursor:pointer}
+  .fc-rowhead:hover{background:#FDFBF8}
+  .fc-rowleft{display:flex;align-items:center;gap:14px;min-width:0}
+  .fc-sym{width:46px;height:46px;border-radius:11px;background:rgba(232,126,40,.10);
+          border:1px solid rgba(232,126,40,.25);color:var(--g);font-size:12px;font-weight:600;
+          display:flex;align-items:center;justify-content:center;flex:none}
+  .fc-rowmain{min-width:0}
+  .fc-rowtitle{font-size:15px;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .fc-tag{font-size:9.5px;font-weight:400;padding:2px 7px;border-radius:4px;background:rgba(184,74,42,.07);
+          color:var(--w);border:1px solid rgba(184,74,42,.22)}
+  .fc-rowsub{font-size:10.5px;color:var(--faint);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fc-rowmetrics{display:flex;align-items:center;gap:22px;flex:none}
+  .fc-m{text-align:right}
+  .fc-mk{font-size:10px;color:var(--faint);margin-bottom:1px}
+  .fc-mv{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  .fc-mv.gold{color:var(--g)}
+  .fc-chev{color:var(--faint);font-size:12px;width:14px;text-align:center}
+  @media(max-width:760px){
+    .fc-rowmetrics{gap:14px}
+    .fc-m.hide-sm{display:none}
+    .fc-rowhead{padding:14px}
+  }
+
+  .fc-rowbody{border-top:1px solid #F2EFE9;background:#FCFBF8;padding:18px}
+  .fc-flags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .fc-flag{font-size:10px;padding:3px 9px;border-radius:100px;background:rgba(184,74,42,.06);
+           color:var(--w);border:1px solid rgba(184,74,42,.2)}
+  .fc-sec{margin-bottom:16px}
+  .fc-sec-t{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .fc-kvs{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+  .fc-kv{display:grid;grid-template-columns:132px 1px minmax(0,1fr);gap:0 14px;
+         align-items:baseline;padding:8px 14px;border-bottom:1px solid #F2EFE9}
+  .fc-kv:last-child{border-bottom:none}
+  .fc-kv-k{font-size:11px;color:var(--faint)}
+  .fc-kv-line{width:1px;align-self:stretch;background:var(--bd)}
+  .fc-kv-v{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:#0C0A09}
+  .fc-kv-v.gold{color:var(--g)}
+  .fc-kv-s{font-size:10px;color:var(--dim);margin-left:6px;font-weight:400}
+  @media(max-width:640px){.fc-kv{grid-template-columns:96px 1px minmax(0,1fr);gap:0 10px}}
+
+  .fc-bar-wrap{padding:4px 2px 0}
+  .fc-bar-above{position:relative;height:34px}
+  .fc-bar-below{position:relative;height:30px}
+  .fc-ba{position:absolute;bottom:0;transform:translateX(-50%);text-align:center}
+  .fc-bb{position:absolute;top:0}
+  .fc-bb.r{transform:translateX(-100%);text-align:right}
+  .fc-bk{font-size:9px;color:var(--faint);white-space:nowrap}
+  .fc-bv{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fc-linkrow{position:relative;height:12px}
+  .fc-link{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+  .fc-ln{width:1px;height:7px;opacity:.5}
+  .fc-ar{width:0;height:0;opacity:.8;border-left:3.5px solid transparent;
+         border-right:3.5px solid transparent;border-top:5px solid}
+  .fc-pbar{position:relative;height:24px;background:var(--bd);border-radius:6px;overflow:hidden}
+  .fc-zl{position:absolute;left:0;top:0;bottom:0;background:rgba(184,74,42,.20)}
+  .fc-zg{position:absolute;top:0;bottom:0;background:rgba(232,126,40,.45)}
+  .fc-zs{position:absolute;top:0;bottom:0;background:rgba(5,150,105,.28)}
+  .fc-zn{position:absolute;inset:0;display:flex;align-items:center;font-size:9px;font-weight:600}
+  .fc-zn span{text-align:center}
+  .fc-nl{color:#b84a2a}.fc-ng{color:#8a5a1e}.fc-ns{color:#047857}
+
+  .fc-note{margin-top:26px;padding:18px 20px;background:#fff;border:1px solid var(--bd);border-radius:12px}
+  .fc-note h3{font-size:13px;margin:0 0 8px;color:#3A3632}
+  .fc-note ol{margin:0;padding-left:18px}
+  .fc-note li{font-size:12px;color:var(--dim);line-height:1.75;margin-bottom:4px}
+  .fc-empty{padding:48px 0;text-align:center;color:var(--faint);font-size:13px}
+  .fc-more{display:block;width:100%;margin:16px 0 0;padding:12px;border:1px solid var(--bd);
+           border-radius:10px;background:#fff;color:var(--g);font-size:13px;cursor:pointer}
+  /* 必须显式声明：.fc-more 的 display:block 会覆盖 hidden 属性的默认 display:none */
+  .fc-more[hidden]{display:none}
+  .fc-more:hover{background:#FDFBF8;border-color:rgba(232,126,40,.45)}
+</style>
+<script>
+(function() {
+
+  var $=function(id){return document.getElementById(id);};
+  var DATA=[], SHOWN=0, PAGE=60;
+  function money(v){return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function money0(v){return '$'+Math.round(Number(v)).toLocaleString('en-US');}
+  function pct(v,d){var n=(d===undefined?1:d);return (Number(v)*100).toFixed(n)+'%';}
+  function disc(r){return (Number(r)*10).toFixed(1)+'折';}
+  function num(v){return Number(v).toLocaleString('en-US');}
+
+  var expanded={};
+
+  function kv(k,v,cls,sub){
+    return '<div class="fc-kv"><div class="fc-kv-k">'+k+'</div><div class="fc-kv-line"></div>'
+         + '<div class="fc-kv-v'+(cls?' '+cls:'')+'">'+v+(sub?'<span class="fc-kv-s">'+sub+'</span>':'')+'</div></div>';
+  }
+
+  function priceBar(d){
+    var LOSS=13,rest=100-LOSS;
+    var gold=Math.min(rest-12,Math.max(6,(d.k-d.cost)/(d.spot-d.cost)*rest));
+    var green=100-LOSS-gold,p1=LOSS,p2=LOSS+gold;
+    return '<div class="fc-bar-wrap">'
+      + '<div class="fc-bar-above"><div class="fc-ba" style="left:'+p2+'%">'
+      +   '<div class="fc-bk">② 触发价</div><div class="fc-bv" style="color:#b84a2a">'+money(d.k)+'</div></div></div>'
+      + '<div class="fc-linkrow"><div class="fc-link" style="left:'+p2+'%">'
+      +   '<div class="fc-ln" style="background:#b84a2a"></div>'
+      +   '<div class="fc-ar" style="border-top-color:#b84a2a"></div></div></div>'
+      + '<div class="fc-pbar">'
+      +   '<div class="fc-zl" style="width:'+p1+'%"></div>'
+      +   '<div class="fc-zg" style="left:'+p1+'%;width:'+gold+'%"></div>'
+      +   '<div class="fc-zs" style="left:'+p2+'%;right:0"></div>'
+      +   '<div class="fc-zn"><span class="fc-nl" style="width:'+p1+'%">亏损</span>'
+      +     '<span class="fc-ng" style="width:'+gold+'%">缓冲</span>'
+      +     '<span class="fc-ns" style="width:'+green+'%">安全</span></div>'
+      + '</div>'
+      + '<div class="fc-linkrow">'
+      +   '<div class="fc-link" style="left:'+p1+'%"><div class="fc-ln" style="background:#E87E28"></div>'
+      +     '<div class="fc-ar" style="border-top-color:#E87E28"></div></div>'
+      +   '<div class="fc-link" style="left:100%"><div class="fc-ln" style="background:#059669"></div>'
+      +     '<div class="fc-ar" style="border-top-color:#059669"></div></div>'
+      + '</div>'
+      + '<div class="fc-bar-below">'
+      +   '<div class="fc-bb" style="left:'+p1+'%"><div class="fc-bk">① 接货成本</div>'
+      +     '<div class="fc-bv" style="color:#E87E28">'+money(d.cost)+'</div></div>'
+      +   '<div class="fc-bb r" style="left:100%"><div class="fc-bk">③ 当前市价</div>'
+      +     '<div class="fc-bv" style="color:#059669">'+money(d.spot)+'</div></div>'
+      + '</div></div>';
+  }
+
+  function bodyHtml(d){
+    var flags=d.flags.map(function(f){return '<span class="fc-flag">'+f+'</span>';}).join('');
+    var evc=(d.evc===null||d.evc===undefined)?'—':((d.evc>=0?'+':'')+money0(d.evc));
+    return ''
+      + (flags?'<div class="fc-flags">'+flags+'</div>':'')
+      + '<div class="fc-sec"><div class="fc-sec-t">核心条款</div><div class="fc-kvs">'
+      +   kv('期限（到期日）',d.dte+' 天',null,d.exp)
+      +   kv('接货成本（盈亏平衡）',money(d.cost),'gold','触发价 '+money(d.k))
+      +   kv('投资门槛',money0(d.cap))
+      + '</div></div>'
+      + '<div class="fc-sec"><div class="fc-sec-t">模型参考</div><div class="fc-kvs">'
+      +   kv('IV / HV30',pct(d.iv)+' / '+pct(d.hv))
+      +   kv('波动率溢价 VRP',(d.vrp>=0?'+':'')+pct(d.vrp),'gold')
+      +   kv('σ* 容错波动',d.sigma?pct(d.sigma,0):'—')
+      +   kv('EV 期望值（参考）',(d.ev>=0?'+':'')+money(d.ev))
+      +   kv('EV（保守 HV）',evc)
+      +   kv('盈利概率 POP',pct(d.pop))
+      +   kv('Delta / 被指派概率',d.delta.toFixed(3)+' / '+pct(d.pa))
+      +   kv('流动性','OI '+num(d.oi)+' · 量 '+num(d.vol),null,'价差 '+pct(d.spread))
+      + '</div></div>'
+      + '<div class="fc-sec" style="margin-bottom:0"><div class="fc-sec-t">价格结构</div>'+priceBar(d)+'</div>';
+  }
+
+  function rowHtml(d){
+    var key=d.sym+'-'+d.exp+'-'+d.k;
+    var open=!!expanded[key];
+    var flags=d.flags.map(function(f){return '<span class="fc-tag">'+f+'</span>';}).join('');
+    return '<div class="fc-row'+(open?' open':'')+'">'
+      + '<div class="fc-rowhead" data-key="'+key+'">'
+      +   '<div class="fc-rowleft"><div class="fc-sym">'+d.sym+'</div>'
+      +     '<div class="fc-rowmain">'
+      +       '<div class="fc-rowtitle">'+d.sym+' 结构化票据 '+flags+'</div>'
+      +       '<div class="fc-rowsub">'+d.sym+'-'+d.exp.replace(/-/g,'')+'-'+Math.round(d.k)+'PUT · '+d.exp+' · '+d.dte+' 天</div>'
+      +     '</div></div>'
+      +   '<div class="fc-rowmetrics">'
+      +     '<div class="fc-m"><div class="fc-mk">接货折扣</div><div class="fc-mv gold">'+disc(d.cr)+'</div></div>'
+      +     '<div class="fc-m"><div class="fc-mk">年化票息</div><div class="fc-mv gold">'+pct(d.ann)+'</div></div>'
+      +     '<div class="fc-m hide-sm"><div class="fc-mk">胜率</div><div class="fc-mv">'+pct(d.win,0)+'</div></div>'
+      +     '<div class="fc-m hide-sm"><div class="fc-mk">接货成本</div><div class="fc-mv gold">'+money(d.cost)+'</div></div>'
+      +     '<div class="fc-chev">'+(open?'▴':'▾')+'</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="fc-rowbody"'+(open?'':' hidden')+'>'+bodyHtml(d)+'</div>'
+      + '</div>';
+  }
+
+  function current(){
+    var sym=$('fcSym').value;
+    var minAnn=parseFloat($('fcAnn').value)||0;
+    var minWin=parseFloat($('fcWin').value)||0;
+    var sort=$('fcSort').value;
+    var onlyEV=$('fcEV').checked;
+    var noEarn=$('fcNoEarn').checked;
+    var rows=DATA.filter(function(d){
+      if(sym&&d.sym!==sym)return false;
+      if(d.ann<minAnn)return false;
+      if(d.win<minWin)return false;
+      if(onlyEV&&d.ev<=0)return false;
+      if(noEarn&&d.flags.indexOf('跨财报')>=0)return false;
+      return true;
+    });
+    var cmp={
+      radj:function(a,b){return b.ann*b.win-a.ann*a.win;},
+      ann:function(a,b){return b.ann-a.ann;},
+      disc:function(a,b){return a.cr-b.cr;},
+      win:function(a,b){return b.win-a.win;},
+      dte:function(a,b){return a.dte-b.dte;}
+    }[sort];
+    rows.sort(cmp);
+    return rows;
+  }
+
+  function render(reset){
+    if(reset) SHOWN=PAGE;
+    var rows=current();
+    var view=rows.slice(0,SHOWN);
+    $('fcCount').textContent='共 '+rows.length+' 条'
+      + (rows.length!==DATA.length?'（已筛选 · 全部 '+DATA.length+' 条）':'');
+    $('fcList').innerHTML=view.length?view.map(rowHtml).join('')
+      :'<div class="fc-empty">当前筛选条件下没有匹配的合约，放宽条件试试。</div>';
+    var more=$('fcMore');
+    if(more){
+      var left=rows.length-SHOWN;
+      if(left>0){
+        more.textContent='加载更多（还有 '+left+' 条）';
+        more.hidden=false;
+      }else{
+        // 筛选后结果变少时必须同时清空文案，否则隐藏不了会显示上一次的旧数字
+        more.textContent='加载更多';
+        more.hidden=true;
+      }
+    }
+  }
+
+  document.addEventListener('click',function(e){
+    var h=e.target.closest?e.target.closest('.fc-rowhead'):null;
+    if(!h)return;
+    var key=h.getAttribute('data-key');
+    expanded[key]=!expanded[key];
+    render(false);
+  });
+
+  ['fcSym','fcAnn','fcWin','fcSort','fcEV','fcNoEarn'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    el.addEventListener('input',function(){render(true);});
+    el.addEventListener('change',function(){render(true);});
+  });
+  var r=$('fcReset');
+  if(r)r.addEventListener('click',function(){
+    $('fcSym').value='';$('fcAnn').value='0';$('fcWin').value='0';
+    $('fcSort').value='radj';$('fcEV').checked=false;$('fcNoEarn').checked=false;
+    $('fcAnnOut').textContent='不限';$('fcWinOut').textContent='不限';
+    render(true);
+  });
+  ['fcAnn','fcWin'].forEach(function(id){
+    var el=$(id),out=$(id+'Out');
+    if(!el||!out)return;
+    var upd=function(){var v=parseFloat(el.value)||0;out.textContent=v>0?(v*100).toFixed(0)+'%':'不限';};
+    el.addEventListener('input',upd);upd();
+  });
+  var mb=$('fcMore');
+  if(mb)mb.addEventListener('click',function(){SHOWN+=PAGE;render(false);});
+
+  // 全量数据单独存放，页面骨架先加载，数据到达后渲染
+  fetch('data/options-snapshot.json',{cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){
+      DATA=(j.items||[]);
+      $('fcCount').textContent='加载 '+DATA.length+' 条…';
+      render(true);
+    })
+    .catch(function(e){
+      $('fcCount').textContent='数据加载失败：'+e.message;
+      $('fcList').innerHTML='<div class="fc-empty">快照数据未能加载，请刷新页面重试。</div>';
+    });
+
+})();
+</script>
+</body>
+</html>

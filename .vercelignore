@@ -1,0 +1,10 @@
+# 草稿和内部资料，不发布到网站
+_drafts/
+
+# 产品源图（SVG 已经嵌在代码里了，源图不需要对外）
+content/tiger.jpg
+content/IB.png
+content/产品梳理表.md
+
+# 本地开发服务器（不发布）
+dev-server.cjs

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马一喵期权实战驾驶舱 | 终极完全版</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #d35400; /* 马一喵犀利橙 */
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --risk-bg: #fef2f2;
+            --risk-border: #fca5a5;
+            --risk-text: #b91c1c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航 */
+        header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 1px; }
+        header .subtitle { font-size: 1rem; opacity: 0.9; margin-top: 0.5rem; font-weight: 300; }
+        header .brand-tag { background: var(--accent); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-left: 10px; vertical-align: middle; }
+
+        /* 主布局 */
+        .app-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* 左侧控制台 */
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .control-group { margin-bottom: 2rem; }
+        .control-title { font-weight: bold; margin-bottom: 1rem; display: block; color: var(--primary); border-left: 4px solid var(--accent); padding-left: 10px; }
+
+        /* 身份切换开关 */
+        .role-switch {
+            display: flex;
+            background: #e5e7eb;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .role-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .role-btn[data-role="owner"].active { border-top: 3px solid #10b981; color: #065f46; }
+        .role-btn[data-role="hunter"].active { border-top: 3px solid #ef4444; color: #991b1b; }
+
+        /* 场景按钮 */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+        }
+
+        .scenario-btn {
+            text-align: left;
+            padding: 12px 15px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .scenario-btn span { margin-right: 10px; font-size: 1.2em; }
+
+        .scenario-btn:hover { background: #f3f4f6; border-color: #d1d5db; transform: translateX(5px); }
+        .scenario-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px rgba(44, 62, 80, 0.2);
+        }
+
+        /* 右侧结果区 */
+        .results-area h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .strategy-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-left: 6px solid transparent;
+            animation: slideIn 0.4s ease-out;
+            border-top: 1px solid #eee;
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .strategy-card.level-basic { border-left-color: #10b981; } /* 基础-绿 */
+        .strategy-card.level-adv { border-left-color: #f59e0b; }   /* 进阶-黄 */
+        .strategy-card.level-pro { border-left-color: #ef4444; }   /* 专家-红 */
+        .strategy-card.level-god { border-left-color: #6366f1; }   /* 神级-紫 */
+
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card-title { font-size: 1.3rem; font-weight: bold; color: var(--primary); margin: 0; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-level { background: #e2e8f0; color: #475569; }
+
+        .card-body { padding: 1.5rem; }
+
+        .section-block { margin-bottom: 1.5rem; }
+        .section-label { 
+            display: flex; 
+            align-items: center; 
+            font-weight: 800; 
+            color: var(--primary); 
+            font-size: 0.9rem; 
+            margin-bottom: 0.8rem; 
+            text-transform: uppercase; 
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+
+        .user-script {
+            font-style: italic;
+            color: #4b5563;
+            background: #fffbeb;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #f59e0b;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 核心操作列表 */
+        .action-steps {
+            list-style: none;
+            padding: 0;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        .action-steps li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .action-steps li:last-child { margin-bottom: 0; }
+        .action-steps li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: white;
+            background: var(--accent);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+        }
+
+        .miaos-insight {
+            background: #eff6ff;
+            padding: 1.2rem;
+            border-radius: 8px;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            line-height: 1.7;
+        }
+        
+        .miaos-insight strong { color: var(--accent); display: block; margin-bottom: 5px; font-size: 1.05rem; }
+
+        .example-box {
+            background: #1e293b;
+            color: #a7f3d0; /* Terminal Green */
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, monospace;
+            white-space: pre-wrap;
+            border-left: 4px solid #10b981;
+            font-size: 0.9rem;
+        }
+
+        /* 风险警告样式 */
+        .risk-box {
+            background: var(--risk-bg);
+            border: 1px solid var(--risk-border);
+            color: var(--risk-text);
+            padding: 1.2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+        .risk-box::before {
+            content: "⚠️ 风险与劣势";
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; margin-bottom: 2rem; }
+            header h1 { font-size: 1.5rem; }
+        }
+    </style>
+    <meta name="description" content="马一喵期权实战驾驶舱 — 庄园主与猎人双视角，覆盖 30+ 种期权策略的交互式工具。">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header>
+        <h1>马一喵的博客</h1>
+        <p>学习、实践、思考、分享、链接、成人、达己</p>
+    </header>
+
+    <nav>
+        <a href="../home.html">首页</a>
+        <a href="../about.html">关于我</a>
+        <a href="../contact.html">联系我</a>
+    </nav>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="control-group">
+            <span class="control-title">STEP 1: 确认你的身份</span>
+            <div class="role-switch">
+                <div class="role-btn active" id="btn-owner" onclick="setRole('owner')">🏡 庄园主 (有持仓)</div>
+                <div class="role-btn" id="btn-hunter" onclick="setRole('hunter')">🔫 猎人 (持现金)</div>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <span class="control-title">STEP 2: 你遇到了什么情况？</span>
+            <div class="scenario-grid" id="scenario-list">
+                </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; font-size: 0.8rem; color: #aaa;">
+            © 2026 马一喵 | 策略仅供参考<br>市场有风险，决策需独立
+        </div>
+    </aside>
+
+    <main class="results-area">
+        <h2 id="result-header">等待指令...</h2>
+        <div id="strategy-container">
+            <div style="text-align: center; color: #9ca3af; padding: 4rem; background: white; border-radius: 12px; border: 2px dashed #e5e7eb;">
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">👋 欢迎来到驾驶舱</p>
+                <p>请在左侧选择您的<b>身份</b>和当前的<b>市场剧本</b>。</p>
+                <p style="font-size: 0.9rem; margin-top: 20px;">马一喵将为您拆解每一步操作，并揭示背后的风险。</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // === 核心数据：马一喵的策略库 (完全拆解版) ===
+    const strategies = {
+        owner: [
+            // --- 收租类 ---
+            {
+                id: 'o1', tags: ['income', 'flat'], name: 'Covered Call (备兑看涨)', level: '基础',
+                script: '“觉得横盘或微涨，想赚点外快买菜钱。”',
+                action: [
+                    '持有 100 股正股',
+                    '卖出 1 张虚值 (OTM) Call (比如选择比现价高10%的行权价)'
+                ],
+                miao: '这是庄园主的入门手艺。既然你看不到暴涨，就把“暴涨的梦”卖给别人。',
+                example: '现价$100。卖出下月$110 Call，收入$2。\n结果：只要股价不超过$110，这$2就是白捡的。',
+                risk: '卖飞风险。如果股价突然暴涨到$130，你依然只能按$110卖出，少赚了$20的利润。'
+            },
+            {
+                id: 'o7', tags: ['income', 'bullish'], name: 'Covered Strangle (备兑宽跨式)', level: '进阶',
+                script: '“我想双倍收租，跌了我也愿意加仓。”',
+                action: [
+                    '持有 100 股正股',
+                    '卖出 1 张虚值 Call (上方收租)',
+                    '卖出 1 张虚值 Put (下方收租)'
+                ],
+                miao: '贪婪房东模式。两头吃，前提是你手里有钱（准备接盘）且手里有货（准备止盈）。',
+                example: '现价$100。卖$110 Call (收$2) + 卖$90 Put (收$2)。总收$4。\n在90-110之间全赚。跌破90则加仓。',
+                risk: '暴跌风险。如果股价跌到$70，你的正股亏损，同时你必须按$90再买100股，等于双倍仓位被套。'
+            },
+            {
+                id: 'o10', tags: ['income', 'high_iv'], name: 'Covered Jade Lizard (持仓玉蜥蜴)', level: '庄家',
+                script: '“波动率很高，想收租，还想构建一个无风险区间。”',
+                action: [
+                    '持有 100 股正股',
+                    '卖出 1 张虚值 Call (上方)',
+                    '卖出 1 张虚值 Put (下方，价格A)',
+                    '买入 1 张更低价 Put (保护，价格B)'
+                ],
+                miao: '这是数学的胜利。通过精算，让收到的总权利金 > 下方价差(A-B)的最大亏损。实现“怎么跌都不亏期权的钱”。',
+                example: '卖Call收$3，下方Put价差最大亏损$2。\n哪怕跌到0，期权组合净赚$1，用来补贴正股亏损。',
+                risk: '正股亏损风险。虽然期权部分无风险，但正股本身会随股价下跌而亏损，这招只是减少了亏损幅度，不能完全避险。'
+            },
+            {
+                id: 'o11', tags: ['income', 'whale'], name: 'Option Laddering (期权阶梯)', level: '庄家',
+                script: '“仓位太大，不知道选哪个月，怕一次性卖飞。”',
+                action: [
+                    '将持仓分成多份 (如3:3:4)',
+                    '卖出 近月 Call (收快钱)',
+                    '卖出 下月 Call (占位)',
+                    '卖出 远月 Call (博大肉)'
+                ],
+                miao: '别把鸡蛋放在同一个时间篮子里。平滑时间风险，建立永续现金流传送带。',
+                example: '300股卖本周$105，300股卖下月$110，400股卖下季度$120。',
+                risk: '管理成本高。需要频繁操作和计算，如果不善于管理，容易造成持仓混乱。'
+            },
+            
+            // --- 保护类 ---
+            {
+                id: 'o2a', tags: ['protect', 'fear'], name: 'Protective Put (保护性看跌)', level: '基础',
+                script: '“感觉要大跌（如财报雷），想买全险。”',
+                action: [
+                    '买入 (Buy) 1 张 Put (行权价选在你不能接受的底线)'
+                ],
+                miao: '这是最昂贵的保险，但也是最让人安心的。适合防黑天鹅。',
+                example: '现价$100。花$3买入$95 Put。\n无论跌到哪里，你最多只亏$5 (100-95) + $3保费。',
+                risk: '保费拖累业绩。如果股价不跌，这$3的保费就白扔了。长期买会大幅拉低你的总回报。'
+            },
+            {
+                id: 'o2b', tags: ['protect', 'cost'], name: 'Collar (领口策略)', level: '基础',
+                script: '“想防大跌，但不想花钱。我可以接受上涨空间被封顶。”',
+                action: [
+                    '买入 1 张虚值 Put (防守，价格较低)',
+                    '卖出 1 张虚值 Call (融资，价格较高)'
+                ],
+                miao: '羊毛出在猪身上。用卖出上涨空间的钱，去买下跌的保险。',
+                example: '卖$110 Call收$3，买$90 Put花$3。零成本构建。',
+                risk: '上涨被锁死。如果股价涨到$150，你依然只能赚到$110，完全错失$110以上的涨幅。'
+            },
+            {
+                id: 'o6', tags: ['protect', 'complex'], name: 'Seagull (海鸥策略)', level: '进阶',
+                script: '“想做领口，但钱不够买Put，愿意在深跌接盘。”',
+                action: [
+                    '买入 1 张 Put (防守A)',
+                    '卖出 1 张 Call (融资)',
+                    '卖出 1 张更低价 Put (补贴，价格B)'
+                ],
+                miao: '三条腿走路。相比领口，多卖了一个深虚值Put来凑钱。防得住“常规大跌”，防不住“毁灭性崩盘”。',
+                example: '买$95 Put，卖$110 Call，卖$85 Put。\n在85-95之间有保护。跌破85后保护失效，且需接盘。',
+                risk: '尾部风险。如果股价跌到$50，你不仅保护失效，还要在$85接盘双倍股票，亏损巨大。'
+            },
+            {
+                id: 'o17', tags: ['protect', 'longterm'], name: 'Calendar Put Hedge (日历对冲)', level: '金融工程',
+                script: '“想长期防守，嫌长期Put太贵。”',
+                action: [
+                    '买入 1 张 远期 Put (比如6个月后)',
+                    '卖出 1 张 近期 Put (比如下周到期，行权价相同)'
+                ],
+                miao: '利用时间流逝的速度差。用短期瀑布般的衰减，供养长期涓流般的保险。',
+                example: '买明年$90 Put，卖下周$90 Put。每周收租来抵消长期保费。',
+                risk: '防不了急跌。如果下周突然闪崩，你卖出的短期Put会亏损，抵消掉长期Put的盈利。'
+            },
+            {
+                id: 'o21', tags: ['protect', 'blackswan'], name: 'Broken Wing Butterfly (折翼蝴蝶)', level: '特种部队',
+                script: '“我是铁公鸡，不想花钱，但要防崩盘。”',
+                action: [
+                    '买入 1 张 Put (行权价A)',
+                    '卖出 2 张 Put (行权价B)',
+                    '买入 1 张 Put (行权价C, 距离较远)'
+                ],
+                miao: '不对称的结构。平时不花钱，中度下跌赚钱，只有超级崩盘才接盘。',
+                example: '零成本构建一个防范 15%-20% 下跌的气囊。',
+                risk: '区间亏损。如果股价恰好停在结构中最不利的点位，会有少量亏损。且超级崩盘时仍有接盘义务。'
+            },
+
+            // --- 修复/解套类 ---
+            {
+                id: 'o3', tags: ['repair', 'stuck'], name: 'Stock Repair (股票修复)', level: '基础',
+                script: '“被套牢了！想加速回本。”',
+                action: [
+                    '买入 1 张 Call (行权价较低)',
+                    '卖出 2 张 Call (行权价较高)',
+                    '注：这就是 1:2 的比例价差'
+                ],
+                miao: '别死拿装死。这招能让你回本速度加倍！只要一个温和反弹就能解套。',
+                example: '成本$100，现价$80。构建后，股价只要回到$90，账户就回本了，不用等到$100。',
+                risk: '裸卖风险。卖出了2张Call，只有100股保护。如果股价瞬间暴涨突破高行权价，你有一张Call是裸奔的，会亏损。'
+            },
+            {
+                id: 'o12', tags: ['repair', 'roll'], name: 'Rolling Up and Out (向上向后滚单)', level: '庄家',
+                script: '“卖飞了！Call被击穿，但我不想交出筹码。”',
+                action: [
+                    '买入平仓：当前亏损的 Call',
+                    '卖出开仓：下个月、行权价更高的 Call'
+                ],
+                miao: '拿时间换空间。虽然你欠了债（价差亏损），但通过延长还款期（卖远期），你保住了房子（股票）。',
+                example: '把本月$100卖出的义务平仓，换成下个月$105卖出的义务。',
+                risk: '如果股价持续疯涨，你可能永远在“填坑”，且行权价很难追上股价，最终还是可能亏损。'
+            },
+            {
+                id: 'o24', tags: ['repair', 'tax'], name: 'Tax Harvesting Swap (税务置换)', level: '特种部队',
+                script: '“亏太多了，想抵税，但又怕卖了就涨。”',
+                action: [
+                    '卖出亏损正股 (确认亏损，生成抵税额度)',
+                    '立刻买入深实值 LEAPS Call (Delta > 0.9)'
+                ],
+                miao: '合规的障眼法。在税务局眼里你离场了，在市场上你还在车上。',
+                example: '卖股确认$5000亏损，买入LEAPS Call保留上涨机会。',
+                risk: '税务合规风险（需咨询当地会计师是否触犯Wash Sale规则）以及LEAPS的点差成本。'
+            },
+
+            // --- 增强/杠杆类 ---
+            {
+                id: 'o5', tags: ['bullish', 'leverage'], name: 'Sell Put (持仓加注)', level: '基础',
+                script: '“我有持仓，还想加仓，想低吸。”',
+                action: [
+                    '持有正股',
+                    '卖出 1 张 Put (行权价是你愿意加仓的位置)'
+                ],
+                miao: '两头赢思维。涨了赚双份（股票+权利金），跌了低价摊低成本。',
+                example: '现价$100，卖出$90 Put。如果不跌，白赚权利金；跌到$90，你如愿加仓。',
+                risk: '接飞刀。如果公司基本面恶化股价跌到$50，你必须按$90加仓，那是接在半山腰。'
+            },
+            {
+                id: 'o14', tags: ['bullish', 'leverage'], name: 'Risk Reversal (风险逆转)', level: '庄家',
+                script: '“死多头！想加倍做多，但没钱付利息。”',
+                action: [
+                    '卖出 1 张 Put (收钱)',
+                    '买入 1 张 Call (花钱)'
+                ],
+                miao: '零成本杠杆。用你的信用（接盘承诺）换取了一张彩票。',
+                example: '卖Put收$5，买Call花$5。股价暴涨赚双倍。',
+                risk: '双重打击。如果股价暴跌，正股亏损，同时Put被指派接盘（亏损），Call归零，你会死得很惨。'
+            },
+            {
+                id: 'o15', tags: ['bullish', 'fomo'], name: 'Covered Call Spread (备兑看涨价差)', level: '金融工程',
+                script: '“想收租，但最怕卖飞妖股的主升浪。”',
+                action: [
+                    '卖出 1 张 Call (行权价A, 比如110)',
+                    '买入 1 张 Call (行权价B, 比如120)'
+                ],
+                miao: '给火箭装二级推进器。普通暴涨你收租，史诗级暴涨你买入的Call被激活，重新参与上涨。',
+                example: '涨到115你赚不到钱，但涨到130，你重新开始赚钱。',
+                risk: '少赚了租金。你需要花一部分权利金去买那张保护Call，这会降低你的日常收租收益。'
+            },
+            {
+                id: 'o9', tags: ['liquidity', 'swap'], name: 'Stock Replacement (移花接木)', level: '进阶',
+                script: '“想腾出资金干别的，不想卖飞。”',
+                action: [
+                    '卖出所有正股 (套现)',
+                    '买入 深实值 LEAPS Call (Delta 0.8以上)'
+                ],
+                miao: '释放现金流的终极奥义。用 20% 的钱控制 100% 的市值。',
+                example: '卖出市值1万的股票，花2000买LEAPS。释放8000现金。',
+                risk: '归零风险。正股拿着怎么都不会归零，但期权有到期日，如果长期阴跌，LEAPS Call会价值归零。'
+            },
+            {
+                id: 'o25', tags: ['exit', 'profit'], name: 'House Money Call (赌场资金)', level: '特种部队',
+                script: '“翻倍了，想落袋为安，又怕错过10倍股。”',
+                action: [
+                    '卖出正股 (收回本金)',
+                    '用利润买入 远期 OTM Call'
+                ],
+                miao: '用市场的钱跟市场赌。心态无敌，因为本金已经要在口袋里了。',
+                example: '本金拿走，剩下的利润买彩票。',
+                risk: '利润回吐。如果股价随后下跌，你的利润（Call）会全部归零，虽然本金安全，但白忙活一场。'
+            },
+            {
+                id: 'o13', tags: ['special', 'div'], name: 'Dividend Capture (分红捕获)', level: '庄家',
+                script: '“想拿分红，怕除息日股价跌。”',
+                action: [
+                    '除息日前夕 卖出 深实值 Call'
+                ],
+                miao: '计算题。只要期权的时间价值 < 分红金额，你就能白嫖分红且对冲下跌。',
+                example: '利用期权定价公式的漏洞。',
+                risk: '被提前行权。如果计算失误，对方可能会在除息日前行权，把股票拿走，你就拿不到分红了。'
+            },
+            {
+                id: 'o20', tags: ['special', 'zebra'], name: 'ZEBRA (零外在价值策略)', level: '特种部队',
+                script: '“讨厌期权的时间损耗，就像持有正股一样。”',
+                action: [
+                    '买入 2 张 实值 Call (Delta ~0.7)',
+                    '卖出 1 张 平值 Call (Delta ~0.5)'
+                ],
+                miao: '通过配比抵消掉 Theta 损耗，造出一个“不贬值的期权”。',
+                example: '用正股一半的钱，模拟正股走势，且没有时间磨损。',
+                risk: '资金门槛高。相比买一张Call，这个策略需要买两张实值Call，资金占用较大。且流动性不如正股好。'
+            },
+            {
+                id: 'o22', tags: ['special', 'crazy'], name: 'The Texas Hedge (德州对冲)', level: '特种部队',
+                script: '“我有内幕消息（误），肯定暴涨，我要梭哈！”',
+                action: [
+                    '持有正股',
+                    '卖出 Put',
+                    '买入 Call'
+                ],
+                miao: '这不是对冲，这是叠Buff。不成功便成仁。',
+                example: '三重做多。',
+                risk: '核毁灭。如果方向错了（暴跌），你会遭受三重打击，账户可能瞬间归零甚至穿仓。'
+            },
+            {
+                id: 'o23', tags: ['special', 'loan'], name: 'Short Box (低息贷款)', level: '特种部队',
+                script: '“急需现金，不想卖股。”',
+                action: [
+                    '构建 Bull Call Spread',
+                    '构建 Bear Put Spread (同行权价)'
+                ],
+                miao: '向市场借低息贷款。警告：只能用欧式期权（指数），否则会被提前行权搞死！',
+                example: '仅限高阶玩家融资使用。',
+                risk: '如果在美式期权（个股）上使用，一旦被提前行权，你会面临巨大的资金缺口和利息损失（著名的1R0NYMAN事件）。'
+            }
+        ],
+
+        hunter: [
+            // --- 建仓类 ---
+            {
+                id: 'h1', tags: ['buy', 'basic'], name: 'CSP (现金担保卖出)', level: '基础',
+                script: '“想买这只股，但嫌贵，想打折买。”',
+                action: [
+                    '准备好足额现金',
+                    '卖出 1 张 Put (行权价=你想买的价格)'
+                ],
+                miao: '巴菲特最爱。跌到了打折买，跌不到收利息。猎人最稳健的陷阱。',
+                example: '现价$100，卖$90 Put收$2。\n若跌到$88，你接盘，实际成本$88。没跌则白赚$2。',
+                risk: '接盘侠风险。如果股价崩盘到$50，你依然要按$90买入，还没买就亏了40%。'
+            },
+            {
+                id: 'h2', tags: ['buy', 'cheap'], name: 'Bull Put Spread (牛市看跌价差)', level: '基础',
+                script: '“想做CSP，但没那么多保证金。”',
+                action: [
+                    '卖出 1 张 Put (行权价A, 高)',
+                    '买入 1 张 Put (行权价B, 低, 用于保护)'
+                ],
+                miao: '加了保险杠的CSP。锁定了最大亏损，也降低了保证金要求。',
+                example: '卖$90 Put，买$80 Put。保证金只需$1000 ($10差价 x 100)。',
+                risk: '亏损是实打实的。虽然锁定了亏损，但如果股价跌破$80，你会亏损掉全部保证金。'
+            },
+            
+            // --- 看涨投机 ---
+            {
+                id: 'h3', tags: ['bullish', 'lever'], name: 'Risk Reversal (空手套白狼)', level: '基础',
+                script: '“觉得是底部，想抄底，不想花钱。”',
+                action: [
+                    '卖出 1 张 Put (收钱，承诺接盘)',
+                    '买入 1 张 Call (花钱，博取暴涨)'
+                ],
+                miao: '用“我愿接盘”的承诺，换一张“暴富”的彩票。',
+                example: '零成本建立多头仓位。',
+                risk: '接盘风险。如果抄底抄在半山腰，你需要接盘下跌的股票，且买入的Call变成废纸。'
+            },
+            {
+                id: 'h4', tags: ['bullish', 'sub'], name: 'LEAPS Call (合成正股)', level: '基础',
+                script: '“想长期持有，资金不够。”',
+                action: [
+                    '买入 1 张 深实值远期 Call (Delta > 0.8, 1年以上)'
+                ],
+                miao: '穷人版正股。资金利用率极高，风险可控。',
+                example: '用 1/4 的钱享受正股同样的涨幅。',
+                risk: '杠杆反噬。正股跌20%你可能还能扛，LEAPS Call跌20%可能价值腰斩。'
+            },
+            {
+                id: 'h11', tags: ['bullish', 'free'], name: 'Ratio Call Spread (比例价差)', level: '特种',
+                script: '“看涨，但嫌Call太贵，想白嫖。”',
+                action: [
+                    '买入 1 张 ATM Call (平值)',
+                    '卖出 2 张 OTM Call (虚值)'
+                ],
+                miao: '借鸡生蛋。用卖远端机会的钱，支付近端机会的成本。',
+                example: '温和上涨最赚。',
+                risk: '暴涨亏损。因为你卖了2张只买了1张，如果股价暴涨突破高位，你有一张裸卖Call会产生无限亏损。'
+            },
+
+            // --- 看跌/做空 ---
+            {
+                id: 'h5', tags: ['bearish', 'safe'], name: 'Bear Call Spread (熊市看涨价差)', level: '基础',
+                script: '“涨太疯了，想做空，怕无限亏损。”',
+                action: [
+                    '卖出 1 张 Call (行权价A, 低)',
+                    '买入 1 张 Call (行权价B, 高, 保护)'
+                ],
+                miao: '有限风险的做空。别直接融券做空，会破产的。用这个，最大亏损你说了算。',
+                example: '看空英伟达，卖出顶部的Call Spread。',
+                risk: '如果股价继续疯涨，你会亏损掉两个行权价之间的差价。'
+            },
+            {
+                id: 'h6', tags: ['bearish', 'big'], name: 'Long Put (买入看跌)', level: '基础',
+                script: '“赌它崩盘（暴雷）。”',
+                action: [
+                    '买入 1 张 Put'
+                ],
+                miao: '简单粗暴。以小博大，损失有限（权利金），收益无限。',
+                example: '财报前赌暴雷。',
+                risk: '胜率极低。如果股价横盘或跌得不够深，你的权利金会随着时间全部归零。'
+            },
+            {
+                id: 'h12', tags: ['bearish', 'long'], name: 'PMCP (穷人备兑看跌)', level: '特种',
+                script: '“想长期做空大盘。”',
+                action: [
+                    '买入 1 张 长期 深实值 Put',
+                    '定期卖出 短期 虚值 Put'
+                ],
+                miao: '永续做空机器。用收租来抵消做空的成本。',
+                example: '做空 SPY 的利器。',
+                risk: '大盘长期是上涨的。做空本身就是逆势操作，且如果大盘暴涨，LEAPS Put会亏损惨重。'
+            },
+
+            // --- 波动率/震荡类 ---
+            {
+                id: 'h7', tags: ['vol', 'unkown'], name: 'Long Straddle (买入跨式)', level: '基础',
+                script: '“要出大事（财报），方向不知道，动静肯定大。”',
+                action: [
+                    '买入 1 张 ATM Call',
+                    '买入 1 张 ATM Put'
+                ],
+                miao: '这就叫“我全都要”。只要波动够大，两边总有一边赚翻。',
+                example: '赌财报日暴涨或暴跌。',
+                risk: '双杀。如果股价横盘不动，Call和Put的时间价值会同时疯狂缩水，导致两头亏。'
+            },
+            {
+                id: 'h8', tags: ['vol', 'range'], name: 'Iron Condor (铁鹰式)', level: '基础',
+                script: '“觉得会横盘震荡，想收租。”',
+                action: [
+                    '卖出 Bear Call Spread (上方阻力位)',
+                    '卖出 Bull Put Spread (下方支撑位)',
+                    '注：一共操作4条腿'
+                ],
+                miao: '上下设防。只要股价在笼子里飞，你就躺着数钱。',
+                example: '最经典的收租策略。',
+                risk: '任何一端的突破都会导致亏损。一旦股价走出单边行情，你会面临最大亏损。'
+            },
+            {
+                id: 'h13', tags: ['vol', 'greedy'], name: 'Jade Lizard (玉蜥蜴)', level: '特种',
+                script: '“只要不暴跌，我就往死里赚。”',
+                action: [
+                    '卖出 1 张 Put (下方)',
+                    '卖出 1 张 Call (上方A)',
+                    '买入 1 张 Call (上方B, 保护)',
+                    '注：上方是一个 Call Spread'
+                ],
+                miao: '做空者的推土机。上方无风险，下方接盘。',
+                example: '比铁鹰更贪婪，容错率在上方更高。',
+                risk: '下方暴跌。如果股价暴跌，你需要在下方履行接盘义务，可能会产生较大浮亏。'
+            },
+            {
+                id: 'h15', tags: ['maker', 'iv'], name: 'Double Diagonal (双重对角)', level: '暗黑兵法',
+                script: '“财报前IV太高，想套利。”',
+                action: [
+                    '卖出 近期 Call & Put (做空高IV)',
+                    '买入 远期 Call & Put (保护)'
+                ],
+                miao: '赚取“恐惧溢价”。利用财报后IV暴跌赚钱。',
+                example: '做市商最爱。',
+                risk: '操作极其复杂，且如果IV没有如期下降，或者股价波动过大超过保护范围，会亏损。'
+            },
+            {
+                id: 'h10', tags: ['spec', 'sniper'], name: 'Long Butterfly (蝶式价差)', level: '特种',
+                script: '“我有预感，股价会钉死在某个价格。”',
+                action: [
+                    '买入 1 张 Call (低)',
+                    '卖出 2 张 Call (中, 目标价)',
+                    '买入 1 张 Call (高)'
+                ],
+                miao: '定点爆破。成本极低，赔率极高（1:10），但很难射中靶心。',
+                example: '极其精准的技术分析者使用。',
+                risk: '很难赚钱。只要股价稍微偏离中间的目标价，利润就会大幅缩水，甚至亏损本金。'
+            },
+            {
+                id: 'h17', tags: ['spec', 'lizard2'], name: 'The Big Lizard (大蜥蜴)', level: '暗黑兵法',
+                script: '“更贪婪的收租。”',
+                action: [
+                    '卖出 1 张 ATM Put (平值，肉厚)',
+                    '买入 1 张 Call Spread (防暴涨)'
+                ],
+                miao: '只要不暴跌，收益惊人。',
+                example: '激进收租。',
+                risk: '高位接盘。因为卖的是平值Put，只要股价微跌，你就要接盘，且没有安全垫。'
+            }
+        ]
+    };
+
+    // === 场景配置 ===
+    const scenarios = {
+        owner: [
+            { id: 'income', icon: '📈', text: '我想赚外快/收租 (看横盘/慢牛)' },
+            { id: 'protect', icon: '🛡️', text: '我怕大跌/寻求保护 (看跌)' },
+            { id: 'repair', icon: '🔧', text: '我被套了/想解套 (修复)' },
+            { id: 'bullish', icon: '🚀', text: '我想加仓/加杠杆 (看大涨)' },
+            { id: 'liquidity', icon: '💧', text: '我想腾出资金 (移花接木)' },
+            { id: 'exit', icon: '💰', text: '我想离场/止盈 (利益最大化)' },
+            { id: 'special', icon: '⚡', text: '特殊操作 (分红/税务/零损耗)' }
+        ],
+        hunter: [
+            { id: 'buy', icon: '🛒', text: '我想买入这只股票 (建仓)' },
+            { id: 'bullish', icon: '🐂', text: '我看涨 (纯投机/不接盘)' },
+            { id: 'bearish', icon: '🐻', text: '我看跌 (做空)' },
+            { id: 'vol', icon: '💥', text: '我看大波动 (财报/方向不明)' },
+            { id: 'maker', icon: '🧛', text: '我是做市商 (IV套利/暗黑兵法)' },
+            { id: 'spec', icon: '🎯', text: '精准狙击 (特种操作)' }
+        ]
+    };
+
+    let currentRole = 'owner';
+
+    // === 初始化 ===
+    function init() {
+        setRole('owner');
+    }
+
+    // === 切换角色 ===
+    function setRole(role) {
+        currentRole = role;
+        
+        // 更新按钮样式
+        document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('btn-' + role).classList.add('active');
+
+        // 渲染左侧场景列表
+        renderScenarios(role);
+        
+        // 重置右侧
+        document.getElementById('result-header').innerText = `👋 欢迎回来，${role === 'owner' ? '庄园主' : '猎人'}`;
+        document.getElementById('strategy-container').innerHTML = `
+            <div style="text-align: center; color: #9ca3af; padding: 4rem; background: white; border-radius: 12px; border: 2px dashed #e5e7eb;">
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">请在左侧选择您的剧本</p>
+                <p>马一喵将为您提供底层的交易逻辑支持</p>
+            </div>
+        `;
+    }
+
+    // === 渲染场景按钮 ===
+    function renderScenarios(role) {
+        const list = document.getElementById('scenario-list');
+        list.innerHTML = '';
+        
+        scenarios[role].forEach(sc => {
+            const btn = document.createElement('div');
+            btn.className = 'scenario-btn';
+            btn.innerHTML = `<span>${sc.icon}</span> ${sc.text}`;
+            btn.onclick = () => showStrategies(sc.id, sc.text, btn);
+            list.appendChild(btn);
+        });
+    }
+
+    // === 展示策略 ===
+    function showStrategies(tag, title, btnElement) {
+        // 高亮当前按钮
+        document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('selected'));
+        btnElement.classList.add('selected');
+
+        // 更新标题
+        const header = document.getElementById('result-header');
+        header.innerHTML = `${title} <span style="font-size:0.6em; color:#666; margin-left:10px;">方案推荐：</span>`;
+
+        // 筛选策略
+        const container = document.getElementById('strategy-container');
+        container.innerHTML = '';
+
+        const matched = strategies[currentRole].filter(s => s.tags.includes(tag));
+
+        if (matched.length === 0) {
+            container.innerHTML = '<p style="padding:20px; color:#666;">暂无完全匹配策略，请尝试其他选项。</p>';
+            return;
+        }
+
+        matched.forEach(s => {
+            const card = document.createElement('div');
+            // 根据等级设置边框颜色
+            let levelClass = 'level-basic';
+            if (s.level === '进阶') levelClass = 'level-adv';
+            if (s.level.includes('庄家')) levelClass = 'level-pro';
+            if (s.level.includes('特种') || s.level.includes('暗黑')) levelClass = 'level-god';
+            
+            card.className = `strategy-card ${levelClass}`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <h3 class="card-title">${s.name}</h3>
+                    <div class="card-badges">
+                        <span class="badge badge-level">${s.level}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <div class="user-script">"${s.script}"</div>
+                    </div>
+                    
+                    <div class="section-block">
+                        <span class="section-label">🛠️ 核心操作 (Step by Step)</span>
+                        <ul class="action-steps">
+                            ${s.action.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="miaos-insight">
+                            <strong>🐱 马一喵认知手术刀：</strong>
+                            ${s.miao}
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <span class="section-label">🧮 马一喵举栗 (Example)</span>
+                        <div class="example-box">${s.example}</div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="risk-box">
+                            ${s.risk}
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // 启动
+    init();
+
+</script>
+
+<nav class="article-nav" style="max-width: 1200px; margin: 0 auto; padding: 0 1rem 2rem;">
+    <a href="006wenjuan.html">
+        <span class="nav-label">&larr; 上一篇</span>
+        <span class="nav-title">家庭资产配置与风险评估</span>
+    </a>
+</nav>
+</body>
+</html>

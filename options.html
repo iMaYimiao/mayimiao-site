@@ -1,0 +1,3159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球证券期权策略指南 | 马一喵</title>
+  <meta name="description" content="全球证券期权策略指南 — 持股现货与现金建仓双重投资维度，覆盖 35 套经典期权策略模型与实操测算。">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      padding-top: 80px;
+    }
+
+    .options-header {
+      padding: 40px 0 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .options-kicker {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .options-title {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .options-subtitle {
+      font-size: 15px;
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin: 0 auto 24px;
+      max-width: 740px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      box-sizing: border-box;
+    }
+
+    /* Cockpit Split Layout */
+    .cockpit-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    /* Responsive Text Utilities */
+    .sc-text-short {
+      display: none;
+    }
+    .sc-text-full {
+      display: inline;
+    }
+    .role-text-short {
+      display: none;
+    }
+    .role-text-full {
+      display: inline;
+    }
+
+    /* Left Control Sidebar */
+    .cockpit-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 90px;
+    }
+
+    /* =========================================================
+       2-Row Decision Selector Card (决策要素配置卡片 - 贴合税务手册)
+       ========================================================= */
+    .selector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .selector-card-header {
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sel-card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .sel-card-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .selector-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .selector-row:hover {
+      background: var(--bg-card-hover);
+    }
+    .selector-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 16px;
+    }
+    .sel-num {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 26px;
+    }
+    .sel-meta {
+      flex: 1;
+      padding: 0 10px;
+      min-width: 0;
+    }
+    .sel-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sel-current {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .role-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .role-dot.dot-owner { background: #059669; }
+    .role-dot.dot-hunter { background: var(--gold); }
+    .sel-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .sel-action svg {
+      transition: transform 0.2s ease;
+    }
+    .selector-row:hover .sel-action svg {
+      transform: translateX(2px);
+    }
+
+    /* Quick Goals Chips Track (快捷目标直达) */
+    .quick-goals-bar {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .quick-goals-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .quick-goals-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .quick-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+    .quick-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+    .quick-chip.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Status Ribbon (当前诊断组合面包屑) */
+    .status-ribbon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .ribbon-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ribbon-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .ribbon-pill.highlight {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+    .ribbon-arrow {
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+    }
+    .ribbon-count {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    /* Step Section Outer Container & Header */
+    .strategy-step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-box-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #292524;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.4;
+      display: inline-flex;
+      align-items: center;
+    }
+    .step-title::before {
+      display: none !important;
+      content: none !important;
+    }
+    .step-desc-text {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Step 2: 自身条件自检 Grid & 01-04 结构化序号 */
+    .suitability-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .suitability-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .suitability-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-card);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .s-item-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .s-num {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--bg);
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      line-height: 1.2;
+    }
+    .s-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .s-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* Card Goal Title Header & Restrained Academic Subtitle */
+    .card-goal-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .card-goal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .card-sub-academic {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 500;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .academic-tag {
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+    .academic-name {
+      color: var(--text-soft);
+      font-weight: 600;
+      font-family: var(--font-sans);
+    }
+
+    /* Drawer Styles (决策要素侧滑/底升抽屉) */
+    .options-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 9, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .options-drawer-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .options-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      z-index: 1001;
+      box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .options-drawer.active {
+      transform: translateX(0);
+    }
+    @media (max-width: 768px) {
+      .options-drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        height: 85vh;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+      }
+      .options-drawer.active {
+        transform: translateY(0);
+      }
+    }
+    .options-drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+    }
+    .options-drawer-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .options-drawer-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+    .options-drawer-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .options-drawer-close-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    .options-drawer-tabs {
+      display: flex;
+      padding: 8px 16px;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .drawer-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--gold);
+      border-color: var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .options-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .drawer-panel {
+      display: none;
+    }
+    .drawer-panel.active {
+      display: block;
+    }
+    .drawer-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-option-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .drawer-option-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+    .drawer-option-card.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+    }
+    .d-opt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .d-opt-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .role-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .role-badge.badge-owner {
+      background: rgba(5, 150, 105, 0.1);
+      color: #059669;
+    }
+    .role-badge.badge-hunter {
+      background: var(--gold-glow);
+      color: var(--gold);
+    }
+    .d-opt-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .drawer-option-card.active .d-opt-check {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFF;
+    }
+    .d-opt-desc {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin: 0 0 8px 0;
+    }
+    .d-opt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .d-opt-tags span {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      background: var(--bg-elevated);
+      border-radius: 4px;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    /* Right Results Area */
+    .results-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .results-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .results-header-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .results-header-tag {
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    .strategy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+    .strategy-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .card-header {
+      padding: 14px 20px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .card-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-level-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+    .card-bias-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Two-Column Analytical Matrix */
+    .strategy-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 768px) {
+      .strategy-matrix {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .matrix-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .matrix-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .matrix-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .matrix-title-num {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--bg);
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .matrix-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .step-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .step-idx {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .matrix-example-text {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+    }
+    .matrix-logic-text {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+    .risk-block {
+      background: #FFFDFB;
+      border-color: rgba(194, 103, 26, 0.22);
+    }
+    .matrix-title.risk-title {
+      color: #9A3412;
+    }
+    .matrix-title-num.risk-num {
+      background: rgba(154, 52, 18, 0.08);
+      border-color: rgba(154, 52, 18, 0.25);
+      color: #9A3412;
+    }
+    .matrix-risk-text {
+      font-size: 12px;
+      color: #7C2D12;
+      line-height: 1.65;
+    }
+
+    /* Action CTA Box */
+    .action-cta-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    @media (max-width: 640px) {
+      .action-cta-box { flex-direction: column; align-items: flex-start; }
+    }
+    .action-cta-text h5 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .action-cta-text p {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .action-cta-btn {
+      padding: 9px 18px;
+      background: var(--gold);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(232,126,40,0.25);
+    }
+    .action-cta-btn:hover {
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Search & Filter Bar */
+    .search-filter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 40px 0 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+      background: #FFF;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+      display: none;
+      align-items: center;
+    }
+    .search-clear-btn:hover { color: var(--text); }
+    .search-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-pill-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .search-pill {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+    .search-pill:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+    .search-pill.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    /* Breakeven & Yield Compass Card */
+    .compass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+    .compass-header {
+      padding: 12px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .compass-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .compass-toggle-btn {
+      font-size: 11px;
+      color: var(--gold-soft);
+      background: var(--gold-glow);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .compass-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .compass-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 768px) {
+      .compass-inputs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .compass-input-group label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .compass-input-group input {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-weight: 600;
+      outline: none;
+      transition: border 0.15s ease;
+    }
+    .compass-input-group input:focus {
+      border-color: var(--gold);
+      background: #FFF;
+    }
+    .compass-results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 768px) {
+      .compass-results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .compass-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .compass-stat-label {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .compass-stat-val {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .compass-stat-val.gold { color: var(--gold-soft); }
+    .compass-stat-val.green { color: #059669; }
+    .compass-stat-sub {
+      font-size: 10px;
+      color: var(--text-faint);
+    }
+
+    /* SOP Copy & Header Controls in Strategy Card */
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-copy-sop {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-copy-sop:hover {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+    .card-bias-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #1c1917;
+      color: #fafaf9;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* =========================================================
+       Responsive Mobile Breakpoints (Placed at bottom of style)
+       ========================================================= */
+    @media (max-width: 900px) {
+      html, body {
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+      body {
+        padding-top: 68px;
+      }
+      .container {
+        width: 100%;
+        max-width: 100vw;
+        padding: 0 14px 40px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+      .cockpit-grid {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        gap: 12px;
+      }
+      .options-header {
+        padding: 12px 0 6px;
+        margin: 0 auto 8px;
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .back-home {
+        margin-bottom: 8px;
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+      .options-kicker {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+      .options-title {
+        font-size: 21px;
+        margin-bottom: 4px;
+        line-height: 1.3;
+      }
+      .options-subtitle {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        color: var(--text-soft);
+      }
+
+      /* Compact Sticky Controller on Mobile */
+      .cockpit-sidebar {
+        position: sticky;
+        top: 68px;
+        z-index: 60;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 10px 0;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+      }
+      .selector-card {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .selector-row {
+        padding: 10px 14px;
+      }
+      .sel-current {
+        font-size: 12px;
+      }
+      .sel-num {
+        font-size: 14px;
+        min-width: 22px;
+      }
+      .quick-goals-bar {
+        display: none; /* Keep mobile super compact! Drawer provides rich choices */
+      }
+
+      /* Results Area Mobile Adaptation */
+      .results-area {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Search & Filter Compact on Mobile */
+      .search-filter-box {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .search-input-wrap {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .search-input {
+        width: 100%;
+        box-sizing: border-box;
+        height: 36px;
+        font-size: 12.5px;
+      }
+      .search-pills {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 6px;
+      }
+      .search-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .search-pill-label {
+        flex-shrink: 0;
+        font-size: 11px;
+      }
+      .search-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+
+      /* Breakeven Compass Mobile */
+      .compass-card {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .compass-header {
+        padding: 10px 12px;
+      }
+      .compass-header-left {
+        font-size: 12px;
+      }
+      .compass-body {
+        padding: 12px;
+        gap: 10px;
+      }
+      .compass-inputs-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .compass-results-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .compass-stat-card {
+        padding: 8px 10px;
+      }
+      .compass-stat-val {
+        font-size: 14px;
+      }
+
+      /* Results Header Smooth Scroll Anchor */
+      .results-header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        scroll-margin-top: 165px;
+      }
+      .results-header-title {
+        font-size: 13px;
+      }
+
+      /* Strategy Card Mobile Styling */
+      .strategy-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .card-header {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .card-header-main {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .card-header-actions {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .card-title {
+        font-size: 15px;
+      }
+      .card-body {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+      .strategy-step-box {
+        padding: 10px 12px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .strategy-thesis {
+        padding: 8px 12px;
+      }
+      .strategy-matrix {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+      .matrix-col {
+        width: 100%;
+        gap: 10px;
+      }
+      .matrix-block {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .matrix-example-text {
+        font-size: 12px;
+        padding: 8px 10px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .matrix-risk-text {
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      /* Action CTA Box */
+      .action-cta-box {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .action-cta-btn {
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding-top: 64px;
+      }
+      .cockpit-sidebar {
+        top: 64px;
+      }
+      .results-header {
+        scroll-margin-top: 155px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 微信分享缩略图：朋友圈抓取页面第一张图（无 JS-SDK 时的标准方案） -->
+  <img src="images/og-wx-v2.jpg" width="0" height="0" alt="马一喵" style="position:absolute;">
+
+
+  <!-- Top Navigation (Identical to Main Site) -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html#top" class="nav-brand" aria-label="马一喵">
+        <img class="nav-brand-logo" src="content/avatar.png" alt="马一喵" width="40" height="40">
+      </a>
+              <a href="optionscanner.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-5 3 3 5-7"/><circle cx="7" cy="14" r="1.4" fill="currentColor"/><circle cx="11" cy="9" r="1.4" fill="currentColor"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="5" r="1.4" fill="currentColor"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">期权卖方机会 · 每日快照</div>
+                  <div class="dropdown-card-desc">每日更新 · 接货折扣 / 年化票息 / 胜率</div>
+                </div>
+              </a>
+      <div class="nav-right">
+        <a href="index.html#services" class="nav-link">服务</a>
+        <a href="index.html#cases" class="nav-link">实战案例</a>
+        <a href="index.html#institutions" class="nav-link">EAM / 机构</a>
+        <div class="nav-item-dropdown">
+          <a href="options.html" class="nav-link nav-link-tool active">
+            <span>工具</span>
+            <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">专业工具与指南</span>
+            </div>
+            <div class="dropdown-grid">
+              <a href="tax.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球跨境证券投资税务手册</div>
+                  <div class="dropdown-card-desc">美股遗产税义务与执行实务 · 港股四大板块股息分红税</div>
+                </div>
+              </a>
+              <a href="options.html" class="dropdown-card active-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球证券期权策略指南</div>
+                  <div class="dropdown-card-desc">持股现货与现金建仓策略 · 35 套经典期权策略模型</div>
+                </div>
+              </a>
+              <a href="immigration.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">香港投资移民作战手册</div>
+                  <div class="dropdown-card-desc">新CIES 3,000万港元全流程 · 资格自查到 7 年永居</div>
+                </div>
+              </a>
+              <a href="riskquiz.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">家庭资产配置与风险评估</div>
+                  <div class="dropdown-card-desc">15 题量化问卷 · 定位风险画像与资金分桶比例</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html#contact" class="nav-link">联系</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container">
+    <div class="options-header">
+      <a href="index.html" class="back-home">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        返回主页
+      </a>
+      <div class="options-kicker">OPTIONS STRATEGY PLAYBOOK</div>
+      <h1 class="options-title">全球证券期权策略指南</h1>
+      <p class="options-subtitle">从持股现货与现金建仓双重投资维度，精选 35 套经典期权策略模型。支持场景化推演、参数输入、损益测算与风险对冲方案。</p>
+    </div>
+
+    <!-- PURE INTERACTIVE WORKBENCH ONLY -->
+    <div class="cockpit-grid">
+      <!-- Left Column: 决策要素配置卡片 (贴合税务手册极简心智) -->
+      <aside class="cockpit-sidebar">
+        <div class="selector-card">
+          <div class="selector-card-header">
+            <span class="sel-card-badge">决策要素配置</span>
+            <span class="sel-card-hint">点击任意维度切换</span>
+          </div>
+
+          <!-- Row 1: 我的持仓现状 (Position) -->
+          <div class="selector-row" onclick="openOptionsDrawer('role')">
+            <div class="sel-num">01</div>
+            <div class="sel-meta">
+              <div class="sel-label">我的持仓现状 (Position)</div>
+              <div class="sel-current" id="sel-role-display">
+                <span class="role-dot dot-owner" id="sel-role-dot"></span>
+                <span id="role-display-text">已有股票底仓 · 追求收益增强与防守</span>
+              </div>
+            </div>
+            <div class="sel-action">
+              <span class="sel-btn-text">切换</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+
+          <div class="selector-divider"></div>
+
+          <!-- Row 2: 我的核心目标 (Goal) -->
+          <div class="selector-row" onclick="openOptionsDrawer('goal')">
+            <div class="sel-num">02</div>
+            <div class="sel-meta">
+              <div class="sel-label">我的核心投资目标 (Goal)</div>
+              <div class="sel-current" id="sel-goal-display">
+                <span id="goal-display-text">底仓稳健收租 · 每月稳稳多赚一笔现金流</span>
+              </div>
+            </div>
+            <div class="sel-action">
+              <span class="sel-btn-text">切换</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 常用目标快捷直达 (Quick Goals Chips) -->
+        <div class="quick-goals-bar">
+          <div class="quick-goals-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>核心目标快捷直达：</span>
+          </div>
+          <div class="quick-goals-track" id="quick-goals-track">
+            <!-- Dynamically populated chips -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Results -->
+      <main class="results-area">
+        <!-- Status Ribbon (当前诊断组合路径) -->
+        <div class="status-ribbon">
+          <span class="ribbon-label">当前诊断目标：</span>
+          <span class="ribbon-pill" id="ribbon-role">已有股票底仓</span>
+          <span class="ribbon-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="ribbon-pill highlight" id="ribbon-goal">每月稳稳收租赚现金流</span>
+          <span class="ribbon-count" id="ribbon-count">共 5 套方案</span>
+        </div>
+        <!-- Search & Filter Bar -->
+        <div class="search-filter-box">
+          <div class="search-input-wrap">
+            <span class="search-input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="strategy-search" class="search-input" placeholder="搜索期权策略模型（如：备兑 / 保护性看跌 / 领口 / 铁鹰 / LEAPS / 跨式 / 蝶式...）" oninput="onSearchInput(this.value)">
+            <button id="search-clear" class="search-clear-btn" onclick="clearSearch()" title="清空搜索">✕</button>
+          </div>
+          <div class="search-pills">
+            <span class="search-pill-label">策略分类：</span>
+            <button class="search-pill active" onclick="filterByTheme('all', this)">全部策略 (35)</button>
+            <button class="search-pill" onclick="filterByTheme('income', this)">现金流收益</button>
+            <button class="search-pill" onclick="filterByTheme('protect', this)">下行风险对冲</button>
+            <button class="search-pill" onclick="filterByTheme('bullish', this)">多头方向策略</button>
+            <button class="search-pill" onclick="filterByTheme('bearish', this)">空头方向策略</button>
+            <button class="search-pill" onclick="filterByTheme('vol', this)">波动率突破</button>
+            <button class="search-pill" onclick="filterByTheme('maker', this)">做市与套利</button>
+          </div>
+        </div>
+
+        <!-- Live Breakeven & Annualized Yield Compass -->
+        <div class="compass-card">
+          <div class="compass-header" onclick="toggleCompass()">
+            <div class="compass-header-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span>期权年化收益率与盈亏平衡点测算</span>
+            </div>
+            <span class="compass-toggle-btn" id="compass-toggle-label">展开测算 ▼</span>
+          </div>
+          <div class="compass-body" id="compass-body" style="display: none;">
+            <div class="compass-inputs-grid">
+              <div class="compass-input-group">
+                <label>标的现价 ($)</label>
+                <input type="number" id="cmp-stock" value="100.00" step="0.5" oninput="calcCompass()">
+              </div>
+              <div class="compass-input-group">
+                <label>行权价 Strike ($)</label>
+                <input type="number" id="cmp-strike" value="105.00" step="0.5" oninput="calcCompass()">
+              </div>
+              <div class="compass-input-group">
+                <label>权利金 Premium ($)</label>
+                <input type="number" id="cmp-premium" value="3.00" step="0.1" oninput="calcCompass()">
+              </div>
+              <div class="compass-input-group">
+                <label>存续天数 DTE (天)</label>
+                <input type="number" id="cmp-dte" value="30" step="1" min="1" oninput="calcCompass()">
+              </div>
+            </div>
+            <div class="compass-results-grid">
+              <div class="compass-stat-card">
+                <span class="compass-stat-label">权利金静态年化收益</span>
+                <span class="compass-stat-val gold" id="cmp-res-yield">36.5%</span>
+                <span class="compass-stat-sub">平盘未被行权年化回报</span>
+              </div>
+              <div class="compass-stat-card">
+                <span class="compass-stat-label">被行权最大总年化</span>
+                <span class="compass-stat-val green" id="cmp-res-max">97.3%</span>
+                <span class="compass-stat-sub">股价涨超行权价止盈年化</span>
+              </div>
+              <div class="compass-stat-card">
+                <span class="compass-stat-label">盈亏平衡保本价</span>
+                <span class="compass-stat-val" id="cmp-res-be">$97.00</span>
+                <span class="compass-stat-sub">现价扣减权利金成本</span>
+              </div>
+              <div class="compass-stat-card">
+                <span class="compass-stat-label">下行安全垫缓冲</span>
+                <span class="compass-stat-val" id="cmp-res-buffer">-3.0%</span>
+                <span class="compass-stat-sub">股价回调容忍度</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <div class="results-header-title" id="result-header">请在左侧选择具体市场场景</div>
+          <div class="results-header-tag" id="result-tag">实时推演</div>
+        </div>
+        <div id="strategy-container" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Action CTA -->
+        <div class="action-cta-box">
+          <div class="action-cta-text">
+            <h5>开通合规期权交易权限 · 享极低保证金与老股领口策略支持</h5>
+            <p>支持老虎证券、富途证券、盈透证券（IBKR）开户指引与投行级大宗交易方案</p>
+          </div>
+          <a href="accounts.html" class="action-cta-btn">
+            查看期权开户支持 ➔
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <strong>【合规与风险免责声明】</strong><br>
+        期权交易具有非线性损益特征与高杠杆属性，并不适合所有投资者，部分组合策略的潜在亏损可能超越初始权利金支出或保证金占用。本指南内所展示的 35 套策略模型、参数测算、案例拆解与投行实操解析仅供专业投资者策略推演与风险认知参考，绝不构成任何具体的买卖建议、交易指令或收益承诺。投资者在实盘执行前应充分评估自身风险承受能力，并详阅券商官方《期权交易风险揭示书》（ODD）。
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 马一喵 · All Rights Reserved</span>
+        <span class="footer-dot">·</span>
+        <span>配置为纲 · 守护财富</span>
+        <span class="footer-dot">·</span>
+        <a href="index.html" style="color:inherit; text-decoration:none; opacity:0.85;">返回官网首页</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const strategies = {
+        owner: [
+            // --- 收租与增收类 ---
+            {
+                id: 'o1', tags: ['income', 'flat'], name: 'Covered Call (备兑看涨)', level: '基础',
+                script: '“研判标的短期处于横盘或温和微涨，希望增强底仓现金流收益。”',
+                action: [
+                    '持有 100 股现货底仓 (正股)',
+                    '卖出 1 张虚值看涨期权 (OTM Call，通常选取 Delta ~0.30 或行权价高于现价 5%~10%)'
+                ],
+                miao: '现货长线投资者的标准增收工具。在预期标的短期缺乏爆发性行情时，通过向市场出售上方超额溢价期权，将时间价值转化为稳定的确定性现金流。',
+                example: '标的现价 $100。卖出下月到期 $110 Call，收入权利金 $2.00。\n结算情形：若到期股价未达 $110，保留全部股票并净赚 $200；若突破 $110 则以 $110 卖出止盈，总回报为 $12 (12%)。',
+                risk: '上方潜在收益封顶风险。若标的股价爆发性跳空上涨（如暴涨至 $130），投资者依然必须按 $110 行权价履行交割义务，错失 $110 以上的超额资本利得。'
+            },
+            {
+                id: 'o7', tags: ['income', 'bullish'], name: 'Covered Strangle (备兑宽跨式)', level: '进阶',
+                script: '“追求双向增强现金流，若标的回调愿在合理估值低位加仓。”',
+                action: [
+                    '持有 100 股现货底仓',
+                    '卖出 1 张虚值看涨期权 (上方止盈增收，行权价 A)',
+                    '卖出 1 张虚值看跌期权 (下方折价接盘，行权价 B)'
+                ],
+                miao: '双倍时间价值收割模式。上方备兑卖出看涨锁定潜在止盈位，下方现金担保卖出看跌设定补仓心理位，两端同时收取时间价值溢价。',
+                example: '现价 $100。卖出 $110 Call (收入 $2) + 卖出 $90 Put (收入 $2)，合计净入账 $4。\n区间运行：若结算在 $90~$110 之间，全额获取 $400 权利金；若跌破 $90，则以 $90 折价承接第二手现货。',
+                risk: '下行双倍敞口风险。若标的遭遇深度回撤，原持仓现货产生浮亏，同时卖出的看跌期权被强制指派按 $90 承接额外 100 股，形成双倍多头下行敞口。'
+            },
+            {
+                id: 'o10', tags: ['income', 'high_iv'], name: 'Covered Jade Lizard (持仓玉蜥蜴)', level: '机构做市',
+                script: '“市场隐含波动率（IV）显著高估，希望增厚收益同时构建下行风险缓冲区。”',
+                action: [
+                    '持有 100 股现货底仓',
+                    '卖出 1 张虚值看涨期权 (上方 Call)',
+                    '卖出 1 张虚值看跌期权 (下方 Put A)',
+                    '买入 1 张更深虚值看跌期权 (保护防线 Put B)'
+                ],
+                miao: '结构化做市精算模型。通过使收取的总权利金大于下方牛市看跌价差 (A - B) 的最大亏损额，构建出“即便下方击穿保护，期权组合端仍无净亏损”的数学安全垫。',
+                example: '卖 Call 收 $3，下方构建 $90/$85 Put 价差净亏损上限 $2。期权净收入 $1 且上方无风险。',
+                risk: '现货底层资产下行风险。虽然期权组合部分消除了单向击穿亏损，但持有的现货股票仍会承受单边下跌带来的市值回撤。'
+            },
+            {
+                id: 'o11', tags: ['income', 'whale'], name: 'Option Laddering (期权阶梯阶梯展期)', level: '机构做市',
+                script: '“底仓头寸体量庞大，防范单一行权期与行权价的集中度踏空风险。”',
+                action: [
+                    '将现货底仓拆分为多个梯度份额 (如 3:3:4)',
+                    '卖出 近月看涨期权 (捕获近端极高 Theta 衰减)',
+                    '卖出 次月看涨期权 (锁定中端均衡溢价)',
+                    '卖出 远季看涨期权 (配置远端深度高溢价)'
+                ],
+                miao: '大体量机构底仓的流动性平滑机制。避免将所有现货头寸押注在单一到期日，通过多周期、多维度的阶梯式覆盖，建立永续、可预测的滚动现金流通道。',
+                example: '300 股对应本周 $105 Call，300 股对应下月 $110 Call，400 股对应下季度 $120 Call。',
+                risk: '组合管理复杂度与监控成本较高。需要定期动态评估不同周期的执行率与转仓窗口。'
+            },
+            
+            // --- 风险防守与对冲类 ---
+            {
+                id: 'o2a', tags: ['protect', 'fear'], name: 'Protective Put (保护性看跌)', level: '基础',
+                script: '“重大事件或财报发布前夕，希望为核心现货持仓购买全额下行保险。”',
+                action: [
+                    '持有现货底仓',
+                    '买入 1 张看跌期权 (行权价设定于最大可承受下行风险阈值)'
+                ],
+                miao: '最直接、最具法律确定性的现货保护机制。相当于为现货资产锁定最低保底售价，在遭遇极端黑天鹅事件时将下行亏损严格锁定。',
+                example: '现价 $100。支付 $3 购买 $95 Put。无论股价跌至何处，最大损失严格锁定为 $8 (现货跌幅 $5 + 权利金 $3)。',
+                risk: '保险费成本拖累长期复合收益。若标的未能如期回撤，支出的权利金将作为纯损耗计提，长期频繁买入会侵蚀总投资收益率。'
+            },
+            {
+                id: 'o2b', tags: ['protect', 'cost'], name: 'Collar (领口对冲策略)', level: '基础',
+                script: '“希望为现货资产提供零现金流成本的下行防守，愿意以封顶上方收益为交换。”',
+                action: [
+                    '持有现货底仓',
+                    '买入 1 张虚值看跌期权 (防守底线，价格 A)',
+                    '卖出 1 张虚值看涨期权 (融资出资，价格 B)'
+                ],
+                miao: '非对称零现金流对冲的行业基准方案。通过让渡超出特定目标价的超额上行收益，全额覆盖购买下方下行看跌保护的权利金支出。',
+                example: '卖出 $110 Call 收入 $3.00，同步买入 $90 Put 支出 $3.00。实现 $0 净现金流支出构建。',
+                risk: '上方资本利得上行被锁定。若标的涨幅突破 $110（如升至 $140），持仓仍须按 $110 卖出，无法享受 $110 以上的任何增值。'
+            },
+            {
+                id: 'o6', tags: ['protect', 'complex'], name: 'Seagull (海鸥式对冲策略)', level: '进阶',
+                script: '“希望构建低成本对冲区间，同时愿意在极限深度低估值区域追加承接现货。”',
+                action: [
+                    '买入 1 张虚值看跌期权 (中度回撤保护，行权价 A)',
+                    '卖出 1 张虚值看涨期权 (上方融资腿，行权价 B)',
+                    '卖出 1 张深虚值看跌期权 (下方补贴腿，行权价 C)'
+                ],
+                miao: '三腿结构性对冲。相比传统领口，通过卖出更深虚值的看跌期权获取额外补贴，在防范中度回调（A 至 C 区间）的同时实现净现金流盈余。',
+                example: '买入 $95 Put，卖出 $110 Call，卖出 $85 Put。在 $85~$95 回撤区间获得全额赔付保护。',
+                risk: '极端尾部系统性风险。若标的发生灾难性崩盘跌破 $85，保护功能在 $85 处失效，且需按 $85 额外被动承接现货。'
+            },
+            {
+                id: 'o17', tags: ['protect', 'longterm'], name: 'Calendar Put Hedge (日历对冲)', level: '复合结构',
+                script: '“希望建立长期现货对冲防线，但单次购买长期保护性 Put 成本过高。”',
+                action: [
+                    '买入 1 张 远期深度看跌期权 (如 6~12 个月到期，充当长期保护资产)',
+                    '卖出 1 张 短期平值/虚值看跌期权 (如 1~2 周到期，同行权价，收取快速衰减)'
+                ],
+                miao: '利用跨期期限结构与时间衰减速度差。以短期期权剧烈的瀑布式 Theta 衰减收益，持续资助远期期权的缓慢时间价值折损。',
+                example: '买入明年 6 月 $90 Put，按周滚动卖出本周五到期的 $90 Put，以高频周租补贴长期年费。',
+                risk: '超短期极速断崖下跌风险。若短期内标的即刻遭遇断崖式崩盘，卖出的短期看跌期权面临行权指派，抵消远期期权的增值。'
+            },
+            {
+                id: 'o21', tags: ['protect', 'blackswan'], name: 'Broken Wing Butterfly (折翼蝴蝶对冲)', level: '复合结构',
+                script: '“追求零现金流或微量净贷方构建，针对特定幅度中度回调提供集中缓冲。”',
+                action: [
+                    '买入 1 张看跌期权 (行权价 A)',
+                    '卖出 2 张看跌期权 (行权价 B)',
+                    '买入 1 张更远距离看跌期权 (行权价 C，与 B 间距大于 A 与 B 间距)'
+                ],
+                miao: '非对称翅膀结构。通过非对称价差宽度设计消除初始权利金借方支出，在中度回调（接近 B）时产生最大收益气囊。',
+                example: '以零初始成本构建针对标的 10%~20% 中度回撤的精准对冲气囊。',
+                risk: '极端下行击穿敞口。若标的跌穿最深端保护价位 C，结构将转化为净空头看跌义务，需按行权价承接现货。'
+            },
+
+            // --- 修复与解套类 ---
+            {
+                id: 'o3', tags: ['repair', 'stuck'], name: 'Stock Repair (股票持仓修复)', level: '基础',
+                script: '“持仓出现浮亏，希望在温和反弹中加速降低保本成本。”',
+                action: [
+                    '买入 1 张看涨期权 (低行权价 A，接近现价)',
+                    '卖出 2 张看涨期权 (高行权价 B，接近持仓成本与盈亏平衡点)'
+                ],
+                miao: '现货解套的经典 1:2 比例价差工具。无需标的股价全额重返历史买入成本，仅需温和反弹至行权价 B，即可实现结构性保本退出。',
+                example: '初始成本 $100，现价 $80。买入 1 张 $80 Call，卖出 2 张 $90 Call（零成本）。只要股价反弹至 $90，账户即实现全额回本。',
+                risk: '超额裸看涨敞口。由于卖出 2 张看涨仅有 100 股现货覆盖，若标的极端脉冲暴涨突破行权价 B，超额腿将转为无担保空头敞口。'
+            },
+            {
+                id: 'o12', tags: ['repair', 'roll'], name: 'Rolling Up and Out (向上向后滚单)', level: '机构做市',
+                script: '“标的强势突破行权价，希望在保留核心底仓的前提下延展盈利空间。”',
+                action: [
+                    '买入平仓：当前处于深度实值亏损状态的近期看涨期权',
+                    '卖出开仓：更远到期月份、更高行权价的看涨期权 (争取净贷方)'
+                ],
+                miao: '跨期时间价值置换机制。通过将行权义务向远期时间维度展期，以时间价值补偿行权价上移的成本，延缓现货被指派交割的窗口。',
+                example: '平仓本月到期 $100 Call，转仓为下月到期 $105 Call，实现行权价上移 $5 并尽量争取净权利金盈余。',
+                risk: '单边极速暴涨导致滚单失衡。若标的持续暴涨，远期行权价难以追平市场现价，最终仍可能被迫交出筹码。'
+            },
+            {
+                id: 'o24', tags: ['repair', 'tax'], name: 'Tax Harvesting Swap (税务置换)', level: '复合结构',
+                script: '“持仓亏损希望确认税务亏损抵税，同时不希望错失未来反弹行情。”',
+                action: [
+                    '卖出亏损现货 (法定确认资本亏损，生成抵税额度)',
+                    '同步买入深度实值远期看涨期权 (LEAPS Call，Delta > 0.85)'
+                ],
+                miao: '合规的税务亏损收割（Tax-Loss Harvesting）机制。通过卖出现货锁定资本亏损，同步建立深度实值 LEAPS Call 维持高 Delta 多头敞口。',
+                example: '卖出股票确认 $5,000 账面亏损用于抵冲其他资本利得税，同时配置 LEAPS 维持对标的反弹敞口。',
+                risk: '合规性准则风险。须遵循税收属地的洗售交易规则（Wash Sale Rule），并承担 LEAPS 的买卖买卖点差与少量外在价值磨损。'
+            },
+
+            // --- 多头增强与流动性类 ---
+            {
+                id: 'o5', tags: ['bullish', 'leverage'], name: 'Sell Put (持仓加注 · 折价低吸)', level: '基础',
+                script: '“已有底仓且长期坚定看好，希望在回调目标位以更低成本追加筹码。”',
+                action: [
+                    '持有现货底仓',
+                    '卖出 1 张虚值看跌期权 (行权价选定为理想追加加仓价位)'
+                ],
+                miao: '专业投资者的纪律性低吸工具。若股价未跌，全额赚取权利金收入；若跌至目标价位，则以扣除权利金后的极低有效成本完成加仓。',
+                example: '现价 $100，卖出 $90 Put 收入 $3。未跌则年化增厚收益；跌破 $90 则以有效成本 $87 加仓。',
+                risk: '基本面恶化下行加码风险。若标的遭遇不可逆的基本面崩盘，强制在 $90 加仓可能使组合承受进一步放大的市值缩水。'
+            },
+            {
+                id: 'o14', tags: ['bullish', 'leverage'], name: 'Risk Reversal (风险逆转多头)', level: '机构做市',
+                script: '“强烈看好多头走势，希望在零现金占用下构建高杠杆上行敞口。”',
+                action: [
+                    '卖出 1 张虚值看跌期权 (提供资金来源)',
+                    '买入 1 张虚值看涨期权 (构建上行杠杆)'
+                ],
+                miao: '零初始资金支出杠杆模型。以承担特定低位承接义务收取的权利金，全额覆盖购买上方看涨期权的成本，构建合成多头结构。',
+                example: '卖出 $90 Put 收入 $4，同步买入 $110 Call 支出 $4。实现 $0 初始现金成本博取上方无限爆发力。',
+                risk: '双向下行敞口暴露。若标的深度回撤，现货持仓与被指派行权的看跌将承受双重亏损压力，同时买入看涨权利金归零。'
+            },
+            {
+                id: 'o15', tags: ['bullish', 'fomo'], name: 'Covered Call Spread (备兑看涨价差)', level: '复合结构',
+                script: '“希望通过备兑增强收益，同时防范标的极端主升浪带来的踏空风险。”',
+                action: [
+                    '卖出 1 张看涨期权 (行权价 A，如 110)',
+                    '买入 1 张更高行权价看涨期权 (行权价 B，如 125)'
+                ],
+                miao: '阶梯式上行参与结构。在第一行权价内实现权利金增厚收益，若发生极端脉冲式暴涨，第二买入行权价将重新激活多头参与度。',
+                example: '标的在 $100~$110 稳健增收；若发生爆发性暴涨升至 $140，超过 $125 的涨幅将重新全额捕获。',
+                risk: '净权利金收益有所折减。由于部分权利金被用于购买远端保护 Call，日常备兑收租的绝对收益率会有所降低。'
+            },
+            {
+                id: 'o9', tags: ['liquidity', 'swap'], name: 'Stock Replacement (正股合成替代)', level: '进阶',
+                script: '“希望释放持股现货资金，同时维持标的核心资产的长期多头敞口。”',
+                action: [
+                    '卖出全部现货底仓 (套现资金)',
+                    '买入 深度实值长期看涨期权 (LEAPS Call，Delta > 0.85)'
+                ],
+                miao: '深度实值期权替代现货（Stock Replacement）。以约 20%~25% 的资金量建立 Delta 接近 0.85~0.90 的长期多头，大幅释放资产流动性。',
+                example: '卖出市值 $100,000 的正股，仅需动用 $25,000 配置 LEAPS Call，释放 $75,000 高流动性现金配置固收或套利资产。',
+                risk: '期权有限存续期风险。现货理论上可无限期持有，但 LEAPS 期权具有明确到期日，若标的长期震荡阴跌，期权价值将面临时间折损。'
+            },
+            {
+                id: 'o25', tags: ['exit', 'profit'], name: 'House Money Call (浮盈倍增策略)', level: '复合结构',
+                script: '“累计浮盈丰厚希望收回初始本金，同时保留极端上行爆发力的利润看涨仓位。”',
+                action: [
+                    '卖出部分现货 (全额收回原始投资本金)',
+                    '将已实现的纯利润资金配置为 远期虚值看涨期权 (OTM Call)'
+                ],
+                miao: '浮盈再投资策略。获利卖出现货锁定 100% 原始本金，仅以已实现利润配置虚值远期看涨，实现本金零回撤下的非对称收益。',
+                example: '初始投资 $10,000 已增值至 $20,000。卖出 $10,000 收回本金，剩余 $10,000 利润配置杠杆看涨，彻底立于不败之地。',
+                risk: '权利金衰减损耗。若标的未能持续爆发上行，买入的看涨期权外在价值将随时间归零，已配置利润面临全额折损。'
+            },
+            {
+                id: 'o13', tags: ['special', 'div'], name: 'Dividend Capture (分红捕获套利)', level: '机构做市',
+                script: '“拟获取标的丰厚股息，同时防范除息日后的跳空回撤风险。”',
+                action: [
+                    '在除息日（Ex-Dividend Date）前夕买入正股',
+                    '同步卖出 深度实值看涨期权 (Deep ITM Call)'
+                ],
+                miao: '股息捕获套利机制。在除息日前夕卖出深度实值看涨，当期权外在时间价值低于派息净值时，即可锁定股息差价并对冲除息下跌。',
+                example: '现价 $100，派息 $2.00。卖出 $90 Call 收入 $10.50 (仅含 $0.50 时间价值)。除息后净锁定 $1.50 风险对冲收益。',
+                risk: '提前行权风险（Early Assignment）。若买方在除息日前夕提前行权交割现货，投资者将错失派息资格。'
+            },
+            {
+                id: 'o20', tags: ['special', 'zebra'], name: 'ZEBRA (零外在价值策略)', level: '复合结构',
+                script: '“希望通过期权降低资金占用，同时消除时间价值（Theta）的持续磨损。”',
+                action: [
+                    '买入 2 张 深度实值看涨期权 (Delta ~0.70)',
+                    '卖出 1 张 平值看涨期权 (Delta ~0.50)'
+                ],
+                miao: '零外在价值结构（Zero Extrinsic Back Ratio）。通过 2 张深度实值看涨与 1 张平值看涨的 Delta/Theta 对冲配比，消除组合外在价值衰减。',
+                example: '综合 Delta 约为 0.90 (接近 1 手现货)，但时间价值磨损净值为零，仅需约 50% 资金即可模拟现货。',
+                risk: '资金门槛高于常规买权。需要构建 3 条期权腿，资金占用高于单一买权，且要求标的具有优良的期权链流动性。'
+            },
+            {
+                id: 'o22', tags: ['special', 'crazy'], name: 'The Texas Hedge (同向强化 / 德州对冲)', level: '复合结构',
+                script: '“对标的具备极高胜率把握，追求极致单向多头杠杆爆发力。”',
+                action: [
+                    '持有 100 股现货底仓',
+                    '卖出 1 张看跌期权 (提供额外资金)',
+                    '买入 1 张看涨期权 (增加额外多头)'
+                ],
+                miao: '同向杠杆叠加架构。现货、卖出看跌与买入看涨同向共振，形成近乎 3 倍杠杆的极速资金效率。',
+                example: '标的每上涨 $1，组合产生约 $3 的复合增益，实现极端行情下的超额爆发力。',
+                risk: '极致下行穿仓风险。若标的反向暴跌，现货亏损、被动接盘与买权归零将产生毁灭性三重回撤，面临严重的追加保证金与穿仓风险。'
+            },
+            {
+                id: 'o23', tags: ['special', 'loan'], name: 'Short Box (利率套利 / 资金拆借)', level: '复合结构',
+                script: '“需要高效低成本现金拆借，且不希望平仓现有资产组合。”',
+                action: [
+                    '卖出 1 组 牛市看涨价差 (Bull Call Spread)',
+                    '卖出 1 组 熊市看跌价差 (Bear Put Spread，同行权价与到期日)'
+                ],
+                miao: '利率市场化资金拆借（Box Spread）。利用欧式指数期权的平价公式（Put-Call Parity）合成无风险借贷，融资利率显著低于传统券商融资融券。',
+                example: '在欧式 SPX 指数期权上构建借款结构，按 SOFR 无风险利率基准实现超低成本资金过桥。',
+                risk: '美式个股提前行权风险（Early Assignment）。若在美式个股期权上操作，深实值腿面临提前被指派风险，可能导致巨额保证金缺口。必须且仅能在欧式期权（如 SPX）操作。'
+            }
+        ],
+
+        hunter: [
+            // --- 结构化建仓类 ---
+            {
+                id: 'h1', tags: ['buy', 'basic'], name: 'CSP (现金担保卖出看跌)', level: '基础',
+                script: '“拟建仓目标优质标的，但目前估值偏高，希望设定折扣目标价逐步承接。”',
+                action: [
+                    '在账户中足额预留 100% 现金保证金',
+                    '卖出 1 张虚值看跌期权 (行权价设定为目标理想买入价位)'
+                ],
+                miao: '机构级折扣建仓标准策略。在设定目标心理价位卖出担保看跌，若标的回落则以折价买入建仓，若未触及则全额保留权利金作为现金增益。',
+                example: '现价 $100，在 $90 卖出 Put 收入 $2.50。\n结算：若回撤至 $88，以 $90 执行买入，综合持仓成本为 $87.50；若未跌破 $90，年化现金收益率显著。',
+                risk: '极端尾部接盘风险。若标的遭遇基本面黑天鹅导致深度崩盘，投资者仍须按既定行权价全额承接现货，面临不可忽视的账面浮亏。'
+            },
+            {
+                id: 'h2', tags: ['buy', 'cheap'], name: 'Bull Put Spread (牛市看跌价差)', level: '基础',
+                script: '“希望通过卖出看跌折价建仓或赚取溢价，但希望严密锁定保证金占用与最大亏损。”',
+                action: [
+                    '卖出 1 张虚值看跌期权 (高行权价 A，收入权利金)',
+                    '买入 1 张更深虚值看跌期权 (低行权价 B，锁定最大回撤防线)'
+                ],
+                miao: '风险封顶的看跌价差结构。在卖出看跌的同时买入更深虚值看跌作为兜底防线，将最大潜在回撤与保证金占用严格限制在固定区间内。',
+                example: '卖出 $90 Put 收入 $3，买入 $80 Put 支出 $1，净收入 $2。最大可能损失锁定为 $800 ($10 价差 - $2 权利金)。',
+                risk: '下行突破固定全额损失。若标的股价深度跌破行权价 B，组合将产生预设的最大封顶亏损。'
+            },
+            
+            // --- 纯多头投机类 ---
+            {
+                id: 'h3', tags: ['bullish', 'lever'], name: 'Risk Reversal (零现金敞口逆转)', level: '基础',
+                script: '“研判标的估值处于历史底部区间，希望以极低资金成本构建左侧建仓敞口。”',
+                action: [
+                    '卖出 1 张虚值看跌期权 (下方兜底承诺)',
+                    '买入 1 张虚值看涨期权 (上方爆发参与)'
+                ],
+                miao: '零现金流底部反转结构。通过让渡下方合理承接义务所收取的权利金，全额覆盖上方看涨期权的购入成本。',
+                example: '以 $0 净现金支出构建多头头寸，标的一旦反转上行，买入的 Call 将产生等同现货的放大杠杆收益。',
+                risk: '阶段性阴跌风险。若标的持续单边下跌未见反弹，将触发下方看跌期权现货接盘义务，同时上方买入看涨权利金归零。'
+            },
+            {
+                id: 'h4', tags: ['bullish', 'sub'], name: 'LEAPS Call (长期资本优化合成现货)', level: '基础',
+                script: '“拟长期持有核心标的，希望以更高资本周转效率构建长期结构性多头。”',
+                action: [
+                    '买入 1 张 深度实值远期看涨期权 (Delta > 0.80，到期期限 1 年以上)'
+                ],
+                miao: '长期资本优化合成现货（LEAPS Diagnostic）。买入 1 年期以上深度实值看涨期权（Delta > 0.80），仅需占用现货约 20%~30% 资金即可实现几乎等同现货的长期资本收益。',
+                example: '仅需支付 $2,500 权利金即可控制价值 $10,000 的现货资产，充分享受同等绝对涨幅。',
+                risk: '杠杆波动敏感性。尽管具备长期存续期，但期权价值对标的回撤的百分比敏感度显著高于现货，回撤幅度将被按杠杆比例放大。'
+            },
+            {
+                id: 'h11', tags: ['bullish', 'free'], name: 'Ratio Call Spread (比例看涨价差)', level: '进阶',
+                script: '“看好标的适度温和上涨，希望通过结构对冲将看涨期权买入成本降至零甚至净收益。”',
+                action: [
+                    '买入 1 张 平值看涨期权 (ATM Call)',
+                    '卖出 2 张 虚值看涨期权 (OTM Call)'
+                ],
+                miao: '比例看涨价差（Ratio Call Spread）。买入 1 张平值看涨，同时卖出 2 张虚值看涨，以虚值溢价覆盖平值成本，在温和涨幅区间实现收益最大化。',
+                example: '零初始资金借方构建，标的在目标价格区间内实现极高盈亏比收益。',
+                risk: '上行极端突破敞口。由于卖出张数多于买入张数，若标的出现史诗级超预期暴涨，突破上边界后将产生净空头亏损风险。'
+            },
+
+            // --- 下行做空与防守类 ---
+            {
+                id: 'h5', tags: ['bearish', 'safe'], name: 'Bear Call Spread (熊市看涨价差)', level: '基础',
+                script: '“研判标的短期严重超买，希望实施下行防守或做空，同时严格杜绝无限亏损隐患。”',
+                action: [
+                    '卖出 1 张虚值看涨期权 (低行权价 A，收取权利金)',
+                    '买入 1 张更高虚值看涨期权 (高行权价 B，严格限定上行最大损失)'
+                ],
+                miao: '风险限定型熊市价差。取代传统融券做空面临的无限上行逼空风险，通过买入与卖出看涨组合，将最大潜在亏损锁定在价差净支出范围之内。',
+                example: '卖出 $110 Call 收 $3，买入 $120 Call 支 $1，净入 $2。最大潜在亏损严格锁死为 $800。',
+                risk: '单边极端逼空损失。若标的持续暴涨突破行权价 B，组合将产生封顶的最大亏损。'
+            },
+            {
+                id: 'h6', tags: ['bearish', 'big'], name: 'Long Put (买入单腿看跌)', level: '基础',
+                script: '“预期标的将遭遇重大黑天鹅或财报重大下修，追求不对称下行杠杆保护。”',
+                action: [
+                    '买入 1 张 虚值/平值看跌期权 (Put)'
+                ],
+                miao: '经典非对称下行保护。以固定的权利金支出为代价，构建在标的发生急跌、跳空或闪崩时的巨额非对称对冲赔率。',
+                example: '支出 $2.00 购买看跌期权，若标的跳空重挫 25%，期权价值可飙升数倍至数十倍。',
+                risk: '时间价值 Theta 持续磨损。若标的走势温和震荡或跌幅未能超越盈亏平衡点，全部投入的权利金将归零。'
+            },
+            {
+                id: 'h12', tags: ['bearish', 'long'], name: 'PMCP (类备兑合成看跌 / 资本优化)', level: '复合结构',
+                script: '“需要针对宏观周期性下行进行长期持续的宏观组合对冲。”',
+                action: [
+                    '买入 1 张 远期深度实值看跌期权 (LEAPS Put，长期做空底仓)',
+                    '按月/按周滚动卖出 短期虚值看跌期权 (收取短期高额时间价值)'
+                ],
+                miao: '长期资本优化看跌组合（Poor Man\'s Covered Put）。持有长期远期深度实值看跌作为战略防守底仓，按周/月卖出短期虚值看跌持续收取时间价值补贴。',
+                example: '做空大盘指数 ETF 时，以持续卖出的短期虚值看跌权利金，有效摊薄长期空头底仓的时间持有成本。',
+                risk: '宏观长期均值回归阻力。股票大盘指数长期具备向上漂移趋势，逆势对冲底仓面临时间磨损与强劲反弹时的价值回撤。'
+            },
+
+            // --- 波动率与事件驱动类 ---
+            {
+                id: 'h7', tags: ['vol', 'unkown'], name: 'Long Straddle (买入跨式组合)', level: '基础',
+                script: '“标的面临重大事件发布（财报/决议），方向未定但预期将产生巨大单日真实波动。”',
+                action: [
+                    '买入 1 张 平值看涨期权 (ATM Call)',
+                    '买入 1 张 同到期日同行权价平值看跌期权 (ATM Put)'
+                ],
+                miao: '波动率爆发经典买入跨式（Long Straddle）。平价同时买入平值看涨与平值看跌，不押注具体涨跌方向，只要实际波动幅度超越隐含波动率（IV）定价即可盈利。',
+                example: '财报前平值跨式总成本 $5。只要财报后单日涨跌幅绝对值超过 $5，无论暴涨还是暴跌皆可实现纯利。',
+                risk: 'IV 崩溃（Volatility Crush）与时间磨损双杀。若事件落地后标的波动不及预期，期权隐含波动率骤降伴随 Theta 衰减将导致双边权利金同步大幅缩水。'
+            },
+            {
+                id: 'h8', tags: ['vol', 'range'], name: 'Iron Condor (市场中性铁鹰组合)', level: '基础',
+                script: '“研判标的将进入箱体窄幅震荡区间，希望通过四腿组合全方位赚取时间价值与波动率溢价。”',
+                action: [
+                    '在上方阻力位构建 熊市看涨价差 (Bear Call Spread)',
+                    '在下方支撑位构建 牛市看跌价差 (Bull Put Spread)'
+                ],
+                miao: '经典市场中性铁鹰组合（Iron Condor）。上方构建熊市看涨价差，下方构建牛市看跌价差，标的只要收在预设安全通道内，即可将四腿权利金净收入全额转化为利润。',
+                example: '标的在 $90~$110 箱体内平稳运行，到期四腿期权价值全部归零，全额收获初始净权利金。',
+                risk: '单边大幅突破风险。若标的出现超预期的单边趋势性单边突破，组合将有一侧承受最大封顶亏损。'
+            },
+            {
+                id: 'h13', tags: ['vol', 'greedy'], name: 'Jade Lizard (无上行风险玉蜥蜴)', level: '复合结构',
+                script: '“整体偏中性偏多，希望收割高隐含波动率，同时完全消除上方单边暴涨的踏空风险。”',
+                action: [
+                    '卖出 1 张虚值看跌期权 (下方 Put)',
+                    '构建上方 熊市看涨价差 (卖出 Call A + 买入 Call B)'
+                ],
+                miao: '无上行风险玉蜥蜴结构（Jade Lizard）。通过精算使卖出下方看跌与上方卖出看涨价差的总收入大于上方价差宽度，彻底消除上方暴涨亏损风险。',
+                example: '总权利金净收入 $2.50，上方看涨价差宽度为 $2.00。若标的暴涨，期权组合端不仅不亏，仍产生 $0.50 纯利。',
+                risk: '下方单边暴跌风险。若标的发生深幅单边下挫，下方卖出的裸看跌仍须履行以固定行权价承接现货的义务。'
+            },
+            {
+                id: 'h15', tags: ['maker', 'iv'], name: 'Double Diagonal (双重对角波动率套利)', level: '高阶套利',
+                script: '“财报前夕隐含波动率（IV）严重超买高估，希望利用近远期期限结构进行期限波动率套利。”',
+                action: [
+                    '卖出 近期虚值看涨与看跌期权 (做空极度高估的事件 IV)',
+                    '买入 远期对应虚值看涨与看跌期权 (锁定长端低 IV 保护)'
+                ],
+                miao: '波动率期限套利双重对角结构（Double Diagonal）。做空近月极度高估的事件 IV，买入远月低波动对角作为保护，精准捕获事件落地后的期限结构坍塌收益。',
+                example: '机构做市商在业绩发布会前夕布局，赚取财报后近月 IV 断崖式暴跌（IV Crush）与远月价值稳定的价差红利。',
+                risk: '多腿管理极度复杂。若事件落地后实际跳空涨跌幅度极大超出远期翅膀保护范围，可能产生非对称亏损。'
+            },
+            {
+                id: 'h10', tags: ['spec', 'sniper'], name: 'Long Butterfly (买入蝶式价差)', level: '复合结构',
+                script: '“技术研判标的将在到期日高概率收敛于某一特定核心锚定位，追求极高赔率结构。”',
+                action: [
+                    '买入 1 张低行权价看涨期权',
+                    '卖出 2 张中间目标锚定行权价看涨期权',
+                    '买入 1 张高行权价看涨期权'
+                ],
+                miao: '买入蝶式价差（Long Butterfly）。在目标行权价卖出 2 张平值期权，并在两侧对称买入 1 张翅膀保护，以极微量的净权利金支出博取高倍数精准收敛赔率。',
+                example: '初始成本仅支出 $1.00，若到期标的恰好收在中间行权价，最大可获取高达 1:9 以上的超额倍数赔率。',
+                risk: '概率敏感度极高。若标的偏离中间收敛区间，投入的微量权利金将转化为纯成本，实操中需要极高精度的盘面收敛判断。'
+            },
+            {
+                id: 'h17', tags: ['spec', 'lizard2'], name: 'The Big Lizard (激进型大蜥蜴)', level: '高阶套利',
+                script: '“在极高隐含波动率环境下，追求平值极高时间价值衰减收益，同时控制上方风险。”',
+                action: [
+                    '卖出 1 张 平值看跌期权 (ATM Put，获取最丰厚 Theta)',
+                    '构建上方 熊市看涨价差 (锁定上方无单边风险)'
+                ],
+                miao: '激进型大蜥蜴结构（Big Lizard）。卖出平值（ATM）看跌以最大化捕获 Theta 衰减，上方配置看涨价差消除上行无限风险。',
+                example: '平值看跌权利金极为丰厚，结合上方价差，为温和上行或平盘提供无风险收益缓冲。',
+                risk: '平值下行敏感度高。由于卖出的是平值看跌期权，若标的发生微弱回调即可进入实值状态，对资金管理要求严苛。'
+            }
+        ]
+    };
+
+    const goalsData = {
+      owner: [
+        {
+          id: 'income',
+          title: '底仓稳健收租 · 每月稳稳多赚一笔现金流',
+          shortTitle: '稳健收租增收',
+          badge: '每月收租',
+          academic: 'Covered Call / 备兑看涨增收',
+          desc: '手头有长线看好不打算卖出的股票底仓，通过卖出高位虚值看涨期权，持续收取租金权利金，年化增厚 8%~15% 现金流。',
+          tag: 'income'
+        },
+        {
+          id: 'protect',
+          title: '零成本防暴跌 · 锁定持仓最大下跌风险',
+          shortTitle: '持仓防范暴跌',
+          badge: '防暴跌对冲',
+          academic: 'Collar / Protective Put / 领口防弹衣',
+          desc: '大盘动荡或财报临近，担心股票大幅回撤，通过买入看跌保单或建立零成本领口对冲，将最大下跌亏损锁死在安全红线内。',
+          tag: 'protect'
+        },
+        {
+          id: 'repair',
+          title: '深套加速回本 · 股价反弹 15% 即可保本出局',
+          shortTitle: '被套加速回本',
+          badge: '被套修复',
+          academic: 'Stock Repair / 持仓解套修复',
+          desc: '持仓股票深度被套 30% 以上，无需追加新资金，利用 1:2 垂直牛市价差结构，把保本回本点大幅提前，加速平本脱困。',
+          tag: 'repair'
+        },
+        {
+          id: 'bullish',
+          title: '主升浪多头强化 · 低成本杠杆放大超额收益',
+          shortTitle: '主升浪多头强化',
+          badge: '多头杠杆',
+          academic: 'Long Call / Bull Spread / 多头强化',
+          desc: '判断手头持仓股票即将迎来主升浪行情，在正股底仓基础上配合虚值看涨期权，以极低资本占用博取爆发性贝塔收益。',
+          tag: 'bullish'
+        },
+        {
+          id: 'liquidity',
+          title: '释放重仓正股资金 · 90% 现金归还做无风险理财',
+          shortTitle: '释放资金买美债',
+          badge: '资金置换',
+          academic: 'Synthetic Long / 正股合成替代',
+          desc: '将单价昂贵的大额正股持仓卖出，用极少资金买入深度实值看涨期权（LEAPS）复制正股涨幅，释放 90% 闲置现金买美债赚息。',
+          tag: 'liquidity'
+        },
+        {
+          id: 'exit',
+          title: '高位锁定浮盈 · 到达目标心理价位纪律止盈',
+          shortTitle: '高位纪律止盈',
+          badge: '锁定浮盈',
+          academic: 'Covered Strangle / 分批止盈兑现',
+          desc: '股票已累积丰厚浮盈，既想继续享有部分上涨红利，又想在目标心理价位纪律分批落袋，并额外收取高额权利金利息。',
+          tag: 'exit'
+        },
+        {
+          id: 'special',
+          title: '特殊财税安排与套利 · 分红捕获与跨年税收抵扣',
+          shortTitle: '分红财税套利',
+          badge: '财税优化',
+          academic: 'Dividend Capture / Tax Swap / 特殊结构',
+          desc: '围绕上市公司除息日高额分红安全捕获、年末大额资本利得税合法冲抵（Wash-Sale 规避），以及无风险借贷利率套利等高级需求。',
+          tag: 'special'
+        }
+      ],
+      hunter: [
+        {
+          id: 'buy',
+          title: '纪律打折低吸抄底 · 挂单买不到也能白赚利息',
+          shortTitle: '打折抄底赚息',
+          badge: '打折抄底',
+          academic: 'Cash-Secured Put (CSP) / 现金担保卖跌',
+          desc: '手上持有闲置现金，看好优质公司但嫌现价贵，在理想心理买入价卖出看跌期权。若跌到则打折接盘，若不跌则白赚高额权利金利息。',
+          tag: 'buy'
+        },
+        {
+          id: 'bullish',
+          title: '小资金以小博大 · 享有无限上行且最大亏损锁定',
+          shortTitle: '小资金无限做多',
+          badge: '有限风险做多',
+          academic: 'Long Call / Bull Call Spread / 纯多头投机',
+          desc: '看好标的短期爆发但不想承担正股直接暴跌的本金风险，用极少权利金买入看涨期权，享有无限上行弹性，最大亏损锁死为投入本金。',
+          tag: 'bullish'
+        },
+        {
+          id: 'bearish',
+          title: '下行单边做空防守 · 锁定最大亏损绝不爆仓',
+          shortTitle: '安全做空防逼空',
+          badge: '安全做空',
+          academic: 'Bear Call Spread / Long Put / 下行做空',
+          desc: '预判标的进入下行破位通道，不通过券商融券借券（杜绝逼空爆仓风险），使用看跌期权组合在锁定最大亏损的前提下赚取下跌收益。',
+          tag: 'bearish'
+        },
+        {
+          id: 'vol',
+          title: '财报大事件双向突破 · 不管暴涨暴跌只要剧烈震荡即赢',
+          shortTitle: '财报双向大波动',
+          badge: '波动率突破',
+          academic: 'Long Straddle / Strangle / 波动率突破',
+          desc: '面对财报公布、FDA 审批、地缘局势等重大事件，无法预测涨跌方向，但确定会有剧烈单边行情，通过跨式组合押注双向暴动。',
+          tag: 'vol'
+        },
+        {
+          id: 'maker',
+          title: '箱体震荡做市收租 · 每天睁眼稳定赚取时间价值',
+          shortTitle: '横盘震荡做市',
+          badge: '时间价值做市',
+          academic: 'Iron Condor / Jade Lizard / 做市套利',
+          desc: '股票进入垃圾时间或箱体横盘震荡，在高低两端卖出期权构建护城河，只要股价在区间内晃荡，时间价值每天自动流进账户。',
+          tag: 'maker'
+        },
+        {
+          id: 'spec',
+          title: '目标点位定点狙击 · 极小本金博取 5~10 倍非对称暴利',
+          shortTitle: '极高赔率点杀',
+          badge: '高赔率狙击',
+          academic: 'Long Butterfly / Condor / 蝶式套利',
+          desc: '精准预判标的在期权到期日会收敛停留在特定价位区间，用极微小的资金买入蝶式价差，博取 5~10 倍非对称极端盈亏比。',
+          tag: 'spec'
+        }
+      ]
+    };
+
+    let currentRole = 'owner';
+    let currentGoalId = 'income';
+
+    function getHumanGoalTitle(s) {
+      const titles = {
+        'o1': '底仓收租现金流策略 · 闲置股票月月生息',
+        'o7': '双向收租与折价加仓 · 震荡行情双重权利金',
+        'o10': '无上行风险进阶收租 · 单侧防火墙高胜率策略',
+        'o11': '阶梯式到期日分散收租 · 熨平波动平滑现金流',
+        'o2a': '全额买保险防暴跌 · 锁定最大下行亏损',
+        'o2b': '零成本防弹衣对冲 · 牺牲暴涨收益换绝对安全',
+        'o6': '海鸥式零成本对冲 · 保留部分上行收益的折中护甲',
+        'o17': '跨期日历时间差对冲 · 低成本防御短期黑天鹅',
+        'o21': '非对称折翼蝴蝶对冲 · 无下行成本防范极值崩塌',
+        'o3': '深套加速回本解套法 · 股票反弹 15% 即可保本出局',
+        'o12': '动态滚单调仓技术 · 股价大涨避免正股被动卖出',
+        'o24': '跨年浮亏税务冲抵置换 · 保留多头敞口抵扣资本利得税',
+        'o5': '大跌逢低加注增持 · 越跌越买锁定极佳建仓成本',
+        'o14': '零现金成本多头杠杆 · 卖虚值 Put 资助买虚值 Call',
+        'o15': '防卖飞收益扩容策略 · 底仓收租同时预留主升浪利润',
+        'o9': '正股资金置换腾挪法 · 释放 90% 现金买美债赚无风险收益',
+        'o25': '庄家筹码浮盈乘胜追击 · 零本金敞口博取指数级暴利',
+        'o13': '除息日前夕精准套利 · 安全收割上市公司高额分红',
+        'o20': '零外在价值纯粹替代 · 彻底免疫时间价值衰减的正股杠杆',
+        'o22': '德州同向狂暴加杠杆 · 极端自信行情下的单边重注',
+        'o23': '无风险利率套利与超低成本借贷 · 绕过券商高利息自建流动性',
+        'h1': '纪律打折挂单买入法 · 挂单买不到也能躺收利息',
+        'h2': '低保证金折价护栏低吸 · 锁定最大风险的稳健做多',
+        'h3': '零现金投入多头博弈 · 用卖 Put 换取的权利金免费买入暴涨看涨',
+        'h4': '远期深度实值牛市底仓 · 30% 本金撬动 100% 长期上涨红利',
+        'h11': '零成本小涨赚大钱策略 · 股票温和上涨获超额收益',
+        'h5': '安全做空收租防逼空 · 锁定最大亏损的理智看跌',
+        'h6': '纯粹下行单边做空 · 捕捉黑天鹅与暴跌主跌浪',
+        'h12': '长期合成做空与资本优化 · 无需借券利息的高阶做空',
+        'h7': '双向大波动押注 · 不管暴涨暴跌只要剧烈震荡即盈利',
+        'h8': '横盘宽幅箱体做市 · 股价在区间内震荡就能持续躺赢',
+        'h13': '无上行风险做市收租 · 单侧暴涨不赔钱的精巧结构',
+        'h15': '双重跨期对角波动率套利 · 赚取短期时间衰减与远期多头保护',
+        'h10': '目标点位精准狙击 · 极小本金博取 5~10 倍非对称赔率',
+        'h17': '平值激进型大蜥蜴做市 · 权利金最大化高风险高收益结构'
+      };
+      return titles[s.id] || s.name;
+    }
+
+    function getStrategySuitability(s) {
+      const map = {
+        'o1': {
+          threshold: '持有对应美股现货 ≥ 100 股（美股以 100 股为 1 手合约单位）',
+          permission: 'Level 1 基础备兑权限（现金账户与保证金账户均可，不额外冻结资金）',
+          mindset: '愿意在设定的高位目标价止盈卖出股票；若股价后续暴涨不后悔眼红',
+          whoFor: '中长线看好、长期持股吃息、希望每年增厚 8%~15% 稳健现金流的投资者'
+        },
+        'o7': {
+          threshold: '正股 ≥ 100 股 + 账户备有额外买入 100 股的富余现金',
+          permission: 'Level 2 / 保证金账户（涉及现金担保卖出看跌期权）',
+          mindset: '对公司长期基本面极具信心，哪怕股价再跌 10% 也乐于低吸加仓',
+          whoFor: '希望提高闲置资金利用率、愿意在低位分批逢低加码的坚定看多者'
+        },
+        'o10': {
+          threshold: '正股 ≥ 100 股 + 保证金账户可用额度',
+          permission: 'Level 3（垂直价差与卖出组合权限）',
+          mindset: '理解价差对冲原理，能够安心享有单边暴涨完全不亏损的非对称优势',
+          whoFor: '标的隐含波动率（IV）处于历史高位、希望极限压榨时间价值的高阶玩家'
+        },
+        'o11': {
+          threshold: '正股 ≥ 300~500 股（需分批匹配 3~5 个不同到期周期的合约）',
+          permission: 'Level 1 备兑权限',
+          mindset: '接受多周期精细化管理，追求类似“按月发工资”的极致平滑现金流',
+          whoFor: '重仓单一优质蓝筹股、资金量较大且注重净值稳定性的大户与家族账户'
+        },
+        'o2a': {
+          threshold: '正股 ≥ 100 股 + 愿意支付 2%~5% 权利金保费支出',
+          permission: 'Level 2（允许买入单腿看跌期权）',
+          mindset: '把权利金当做买车险的消费性支出，即使风平浪静保费归零也不心疼',
+          whoFor: '重要财报发布前、地缘突发事件前，担心黑天鹅但坚决不愿斩仓正股者'
+        },
+        'o2b': {
+          threshold: '正股 ≥ 100 股（且持仓浮盈丰厚，直接清仓会面临大额资本利得税）',
+          permission: 'Level 2 / Level 3（卖出 Call 换取权利金资助买入 Put）',
+          mindset: '对短期后市谨慎，愿意放弃行权价以上的超额涨幅换取下行绝对安全',
+          whoFor: '上市公司高管限制性股票持有人、获利丰厚且需安全渡过动荡期的大股东'
+        },
+        'o6': {
+          threshold: '正股 ≥ 100 股 + 能接受极深下跌位置的承接底线',
+          permission: 'Level 3（三腿期权复合结构）',
+          mindset: '认同公司中长期估值底线，允许适度良性回调，防范中度暴跌风险',
+          whoFor: '具备期权组合实操经验、对领口策略收益封顶不甘心的进阶投资者'
+        },
+        'o17': {
+          threshold: '正股 ≥ 100 股 + 保证金账户',
+          permission: 'Level 3（跨期日历价差交易权限）',
+          mindset: '洞察短期事件性波动率飙升，利用近月与远月时间价值衰减速度差套利',
+          whoFor: '希望以极低净现金成本应对为期 1~2 个月短期动荡的专业投资人'
+        },
+        'o21': {
+          threshold: '正股 ≥ 100 股 + 较高保证金信用额度',
+          permission: 'Level 3 / Level 4（做市商级复杂结构）',
+          mindset: '深刻理解不对称行权价赔率，能严格执行到期日前按纪律调仓平仓',
+          whoFor: '量化团队与专业对冲基金，在低波动环境下提前埋伏极端黑天鹅防御'
+        },
+        'o3': {
+          threshold: '正股 ≥ 100 股且处于被套浮亏状态（无需追加任何额外现金本金）',
+          permission: 'Level 2 / Level 3（1:2 垂直牛市价差构建）',
+          mindset: '目标仅为“保本平局出局”，放弃后续暴富幻想，到了保本位果断清仓',
+          whoFor: '浮亏 20%~40% 的被套持仓者，希望用时间换空间、提早 50% 距离回本脱困'
+        },
+        'o12': {
+          threshold: '已有卖出的看涨期权即将被行权，且极度渴望继续保留正股筹码',
+          permission: 'Level 1 / Level 2',
+          mindset: '对公司长期超级看好，宁愿推迟权利金利润也要拿稳正股核心资产',
+          whoFor: '执行备兑策略但遇到正股超预期大涨，面临交出廉价筹码风险的投资者'
+        },
+        'o24': {
+          threshold: '美股个人纳税人或公司账户，当年有大额其他投资盈利需税务冲抵',
+          permission: 'Level 2',
+          mindset: '严格遵循美国 IRS 30 天洗售规则（Wash-Sale Rule），严禁同标的违规买回',
+          whoFor: '高净值投资人，在每年 11~12 月需要合法合规优化当年资本利得税负'
+        },
+        'o5': {
+          threshold: '账户留有充足富余现金（足以在被行权时全额买入 100 股正股）',
+          permission: 'Level 1 现金担保 / Level 2 保证金',
+          mindset: '对标的公司内在价值极度确信，大盘泥沙俱下时坚信这是捡黄金的机会',
+          whoFor: '长线价值投资者，手握现金等待市场恐慌性错杀时分批打折建仓'
+        },
+        'o14': {
+          threshold: '账户有较高保证金借贷额度，且拥有极度坚定的多头反转信仰',
+          permission: 'Level 3（无担保卖出看跌期权以资助买入看涨）',
+          mindset: '彻底摒弃防守思维，能够全额承担若股票继续深跌必须全额接盘的责任',
+          whoFor: '对重磅催化剂（如财报爆发、重磅审批）有高确定性把握的进阶交易员'
+        },
+        'o15': {
+          threshold: '正股 ≥ 100 股 + 愿意用部分收取的租金买入更高行权价 Call',
+          permission: 'Level 2（垂直价差）',
+          mindset: '既想稳稳拿走基础收租现金流，又害怕错失主升浪超级大行情的纠结心态',
+          whoFor: '持有高弹性成长股（英伟达、特斯拉等）但希望兼顾收租与弹性的投资者'
+        },
+        'o9': {
+          threshold: '持有单价高昂的重仓正股，占用资金极大影响了整体资产流动性',
+          permission: 'Level 2（买入长期深度实值期权 LEAPS）',
+          mindset: '理解 Delta ≈ 0.90 的期权替代效应，习惯使用现代金融工具管理现金',
+          whoFor: '希望释放 90% 重仓资金投入 4%~5% 美债保本赚息的高净值稳健大户'
+        },
+        'o25': {
+          threshold: '正股持仓已积累 50% 以上丰厚浮盈（利润垫极为充足）',
+          permission: 'Level 2',
+          mindset: '坚决不动用初始本金，仅用市场赏赐的“庄家的钱”去博取不对称暴利',
+          whoFor: '捕获到超级长牛股早期红利、希望以零本金敞口博取数十倍爆发力的投资者'
+        },
+        'o13': {
+          threshold: '正股 ≥ 100 股 + 严密追踪派息除息日（Ex-Dividend Date）日历',
+          permission: 'Level 2 / 深度实值期权交易权限',
+          mindset: '精通美股除权扣税机制与对手方提前行权（Early Assignment）风险',
+          whoFor: '专注高股息蓝筹股（能源、公用事业、REITs）的收益增强型专业投资者'
+        },
+        'o20': {
+          threshold: '充足现金或保证金（买入 2 张深度实值 Call + 卖出 1 张平值 Call）',
+          permission: 'Level 3',
+          mindset: '极度厌恶期权时间价值（Theta）每日损耗，追求 100 Delta 净现货复制',
+          whoFor: '精算敏感型交易者，用 50% 资金复制 100% 正股表现且下行风险死锁'
+        },
+        'o22': {
+          threshold: '已有正股 + 大量风险准备金（非普通投资者可用）',
+          permission: 'Level 3 / 机构专业权限',
+          mindset: '具备顶尖风控自律与秒级止损反应，一旦趋势掉头瞬间断臂离场',
+          whoFor: '高频动量交易员或对突破走势具有极致信仰的超激进投机者'
+        },
+        'o23': {
+          threshold: '必须且仅限使用欧式现金交割指数期权（SPX / NDX，杜绝美式个股）',
+          permission: 'Level 4（做市商四腿组合借贷权限）',
+          mindset: '绝对严禁在美式个股上使用！必须确认欧式无提前指派风险',
+          whoFor: '高净值家族办公室与对冲基金，绕过券商自建超低成本借贷流动性'
+        },
+        'h1': {
+          threshold: '100% 准备好在行权时买入 100 股正股所需的现金本金',
+          permission: 'Level 1 现金担保权限（完全无爆仓或追加保证金风险）',
+          mindset: '如果股价跌破设定行权价，你真心乐意按这个折价买入并长期当股东',
+          whoFor: '手握现金、看中心仪优质标的但嫌现价偏高、想打折建仓的价值定投客'
+        },
+        'h2': {
+          threshold: '仅需缴纳两道行权价差额的有限保证金（远低于直接买入 100 股正股）',
+          permission: 'Level 2 / Level 3（垂直价差交易权限）',
+          mindset: '不奢求股票暴涨，只要股价不跌穿下限安全护栏，即可稳稳拿走全额利润',
+          whoFor: '资金体量适中、希望将每次交易最大可能风险死死锁死在固定金额的投资者'
+        },
+        'h3': {
+          threshold: '保证金账户拥有足够的可用信用额度',
+          permission: 'Level 3',
+          mindset: '坚定看好反弹！一旦判断失误跌破行权价，有资金和心理准备接盘正股',
+          whoFor: '激进型交易者，在标的估值处于绝对历史底部区间时发动零成本反转突袭'
+        },
+        'h4': {
+          threshold: '仅需准备正股股价 20%~35% 的资本（买入 1 年期以上、Delta > 0.8 的 Call）',
+          permission: 'Level 2（普通买入单腿期权即可）',
+          mindset: '能承受远期合约买卖点差稍大的特点，持有耐心在半年至 2 年以上',
+          whoFor: '坚信标的未来 1~2 年发展前景，但手上现金有限、希望最大化资金效率的跑者'
+        },
+        'h11': {
+          threshold: '需具备保证金做空 1 张虚值期权的权限与风险准备金',
+          permission: 'Level 3',
+          mindset: '精准锚定温和上涨目标区，若股票单边无限暴涨则需及时平仓或展期调整',
+          whoFor: '技术分析派，预测股票会温和反弹到特定压力位但不会瞬间破天荒暴涨'
+        },
+        'h5': {
+          threshold: '仅需缴纳两腿行权价差额的保证金',
+          permission: 'Level 2 / Level 3',
+          mindset: '坚决不裸卖 Call（防范逼空无限亏损），买入上方保护 Call 死锁最大风险',
+          whoFor: '看跌或看平标的，认为上方存在难以逾越的强阻力位、股票涨不上去的防守者'
+        },
+        'h6': {
+          threshold: '极低资金门槛（仅需支付购买 Put 的单笔权利金支出）',
+          permission: 'Level 2',
+          mindset: '最大亏损仅为投入的权利金，绝无爆仓风险；但需战胜时间损耗与波动率回落',
+          whoFor: '捕捉短期突发暴跌、财报暴雷、做空研报发布等单边大单边主跌浪'
+        },
+        'h12': {
+          threshold: '买入远期深度实值 Put 替代底仓，配合滚动卖出近期虚值 Put 收租',
+          permission: 'Level 3（日历对角价差）',
+          mindset: '对标的处于长期下行通道有深入研判，不被短期剧烈反弹所扰动',
+          whoFor: '机构交易员与专业做空者，规避高昂融券借券利息（Hard to Borrow Fee）'
+        },
+        'h7': {
+          threshold: '需同时买入平值 Call 与 Put，双倍权利金支出成本',
+          permission: 'Level 2',
+          mindset: '标的涨跌幅度必须超过双倍权利金之和，否则面临双重时间价值损耗（IV Crush）',
+          whoFor: '重大财报、大选决议、重磅发布会前夕，预判必有惊天动地行情的突破型交易员'
+        },
+        'h8': {
+          threshold: '仅需冻结单侧最大价差的保证金占用',
+          permission: 'Level 3（四腿复合中性价差）',
+          mindset: '只要股价在到期日前没有冲破上下两条护城河，权利金即全部落袋为安',
+          whoFor: '大盘指数 ETF（SPY、QQQ）常态化做市收益，追求高胜率与稳定现金流的量化交易员'
+        },
+        'h13': {
+          threshold: '保证金账户 + 具备在下方行权价按打折价被动接盘现货的心理准备',
+          permission: 'Level 3',
+          mindset: '收取的总权利金必须大于上方垂直价差宽度，确保单边暴涨时盈利绝对锁定',
+          whoFor: '在隐含波动率极高（IV Percentile > 50%）但中长期偏多头的环境下赚取暴利'
+        },
+        'h15': {
+          threshold: '专业账户资金，需同时跨月管理 4 条腿不同月份合约',
+          permission: 'Level 3 / Level 4',
+          mindset: '对波动率期限结构（Term Structure）有深刻理解，严密跟踪 Greek 变化',
+          whoFor: '衍生品做市商与量化团队，在低波动向高波动转折期获取曲率不对称收益'
+        },
+        'h10': {
+          threshold: '极低资本门槛（通常只需几十到两百美元即可开立一手）',
+          permission: 'Level 3',
+          mindset: '胜率约 20%~30%，但单笔赔率高达 5~10 倍，以小博大，心态极稳',
+          whoFor: '期权行权日末日彩票、期权最大痛点（Max Pain）聚集处的精准点杀高手'
+        },
+        'h17': {
+          threshold: '充沛的保证金实力与极强的盘中风控止损纪律',
+          permission: 'Level 3',
+          mindset: '完全知晓平值 Put 的下行高敏感度，绝不盲目重仓裸奔',
+          whoFor: '全职日内/波段交易高手，在股票剧烈回调后的短期超卖反弹中快速捞取高额权利金'
+        }
+      };
+
+      return map[s.id] || {
+        threshold: '视具体期权腿与保证金规则而定',
+        permission: 'Level 2 / Level 3',
+        mindset: '严格执行止损纪律与仓位管理，不盲目加杠杆',
+        whoFor: '具备一定期权实操基础的成熟投资者'
+      };
+    }
+
+    // Auto-scroll to results container on mobile with sticky offset
+    function scrollToResults() {
+      const targetElem = document.querySelector('.results-header');
+      if (!targetElem) return;
+      const rect = targetElem.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const offset = window.innerWidth <= 600 ? 70 : 80;
+      window.scrollTo({ top: Math.max(0, rect.top + scrollTop - offset), behavior: 'smooth' });
+    }
+
+    // Drawer Controls
+    function openOptionsDrawer(tab = 'role') {
+      const backdrop = document.getElementById('optionsDrawerBackdrop');
+      const drawer = document.getElementById('optionsDrawer');
+      if (!backdrop || !drawer) return;
+      backdrop.classList.add('active');
+      drawer.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      switchDrawerTab(tab);
+    }
+
+    function closeOptionsDrawer() {
+      const backdrop = document.getElementById('optionsDrawerBackdrop');
+      const drawer = document.getElementById('optionsDrawer');
+      if (backdrop) backdrop.classList.remove('active');
+      if (drawer) drawer.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function switchDrawerTab(tab) {
+      document.querySelectorAll('.drawer-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.drawer-panel').forEach(p => p.classList.remove('active'));
+
+      const btn = document.getElementById('tab-btn-' + tab);
+      const panel = document.getElementById('panel-' + tab);
+      if (btn) btn.classList.add('active');
+      if (panel) panel.classList.add('active');
+
+      const subtitle = document.getElementById('drawerSubtitle');
+      const title = document.getElementById('drawerTitle');
+
+      if (tab === 'role') {
+        if (subtitle) subtitle.innerText = '01 · 决策要素选择';
+        if (title) title.innerText = '确认你的当前持仓现状';
+      } else {
+        if (subtitle) subtitle.innerText = '02 · 核心目标选择';
+        if (title) title.innerText = '你希望通过期权实现什么目标？';
+      }
+    }
+
+    // Select Role (Owner vs Hunter)
+    function selectRole(role, autoAdvance = true) {
+      currentRole = role;
+
+      const optOwner = document.getElementById('opt-role-owner');
+      const optHunter = document.getElementById('opt-role-hunter');
+      if (optOwner) optOwner.classList.toggle('active', role === 'owner');
+      if (optHunter) optHunter.classList.toggle('active', role === 'hunter');
+
+      const roleText = document.getElementById('role-display-text');
+      const roleDot = document.getElementById('sel-role-dot');
+      if (roleText) {
+        roleText.innerText = role === 'owner' 
+          ? '已有股票底仓 · 追求收益增强与防守 (21 套策略)' 
+          : '手持闲置现金 · 寻找买点与做市套利 (14 套策略)';
+      }
+      if (roleDot) {
+        roleDot.className = `role-dot ${role === 'owner' ? 'dot-owner' : 'dot-hunter'}`;
+      }
+
+      const ribbonRole = document.getElementById('ribbon-role');
+      if (ribbonRole) {
+        ribbonRole.innerText = role === 'owner' ? '已有股票底仓' : '手持闲置现金';
+      }
+
+      renderGoalsInDrawer(role);
+      renderQuickGoals(role);
+
+      const firstGoal = goalsData[role][0];
+      if (firstGoal) {
+        currentGoalId = firstGoal.id;
+        updateGoalDisplay(firstGoal);
+        renderMatchedStrategies(firstGoal);
+      }
+
+      if (autoAdvance) {
+        switchDrawerTab('goal');
+      }
+    }
+
+    // Select Goal
+    function selectGoal(goalId, fromDrawer = false) {
+      currentGoalId = goalId;
+      const goals = goalsData[currentRole];
+      const goal = goals.find(g => g.id === goalId) || goals[0];
+      if (!goal) return;
+
+      updateGoalDisplay(goal);
+      renderMatchedStrategies(goal);
+
+      document.querySelectorAll('.quick-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.id === goalId);
+      });
+      document.querySelectorAll('.drawer-goal-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.id === goalId);
+      });
+
+      if (fromDrawer) {
+        closeOptionsDrawer();
+      }
+
+      if (window.innerWidth <= 900) {
+        scrollToResults();
+      }
+    }
+
+    function updateGoalDisplay(goal) {
+      const goalText = document.getElementById('goal-display-text');
+      if (goalText) goalText.innerText = goal.title;
+
+      const ribbonGoal = document.getElementById('ribbon-goal');
+      if (ribbonGoal) ribbonGoal.innerText = goal.shortTitle || goal.title;
+    }
+
+    function renderGoalsInDrawer(role) {
+      const container = document.getElementById('drawer-goals-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const goals = goalsData[role];
+      goals.forEach(g => {
+        const count = strategies[role].filter(s => s.tags.includes(g.tag)).length;
+        const card = document.createElement('div');
+        card.className = `drawer-option-card drawer-goal-card ${g.id === currentGoalId ? 'active' : ''}`;
+        card.dataset.id = g.id;
+        card.onclick = () => selectGoal(g.id, true);
+
+        card.innerHTML = `
+          <div class="d-opt-header">
+            <div class="d-opt-title">
+              <span class="role-badge ${role === 'owner' ? 'badge-owner' : 'badge-hunter'}">${g.badge}</span>
+              <strong>${g.title}</strong>
+            </div>
+            <span class="d-opt-check">✓</span>
+          </div>
+          <div class="card-sub-academic" style="margin-bottom: 6px; font-size: 11.5px;">${g.academic}</div>
+          <p class="d-opt-desc">${g.desc}</p>
+          <div class="d-opt-tags">
+            <span>匹配 ${count} 套精选方案</span>
+            <span>实战推演</span>
+            <span>风控与自检</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderQuickGoals(role) {
+      const container = document.getElementById('quick-goals-track');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const goals = goalsData[role];
+      goals.forEach(g => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `quick-chip ${g.id === currentGoalId ? 'active' : ''}`;
+        chip.dataset.id = g.id;
+        chip.innerText = g.shortTitle || g.title;
+        chip.onclick = () => {
+          selectGoal(g.id, false);
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        };
+        container.appendChild(chip);
+      });
+    }
+
+    function renderMatchedStrategies(goal) {
+      const matched = strategies[currentRole].filter(s => s.tags.includes(goal.tag));
+      renderStrategyList(matched, goal.title);
+    }
+
+    // Strategy Bias Badge Resolver
+    function getBiasBadge(s) {
+      const t = s.tags.join(' ');
+      if (t.includes('income') || t.includes('flat')) return '看涨增收';
+      if (t.includes('protect') || t.includes('safe') || t.includes('fear')) return '下行对冲';
+      if (t.includes('bearish') || t.includes('short')) return '看跌防守';
+      if (t.includes('bullish') || t.includes('sub') || t.includes('lever')) return '杠杆多头';
+      if (t.includes('vol') || t.includes('unkown')) return '波动率突破';
+      if (t.includes('maker') || t.includes('arb') || t.includes('lizard') || t.includes('range')) return '中性套利';
+      if (t.includes('repair')) return '持仓修复';
+      if (t.includes('liquidity')) return '资金置换';
+      if (t.includes('exit')) return '获利兑现';
+      if (t.includes('special')) return '财税优化';
+      return '结构化策略';
+    }
+
+    // Render Strategy Cards into Container with 3-Step Humanized Hierarchy
+    function renderStrategyList(matched, title) {
+      const header = document.getElementById('result-header');
+      if (header) header.innerText = `${title} · 共 ${matched.length} 套方案`;
+
+      const tagElem = document.getElementById('result-tag');
+      if (tagElem) tagElem.innerText = `匹配 ${matched.length} 套`;
+
+      const ribbonCount = document.getElementById('ribbon-count');
+      if (ribbonCount) ribbonCount.innerText = `共 ${matched.length} 套方案`;
+
+      const container = document.getElementById('strategy-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (matched.length === 0) {
+        container.innerHTML = '<div style="padding: 40px 20px; text-align: center; color: var(--text-dim); background: var(--bg-card); border-radius: 12px; border: 1px dashed var(--border);">未检索到匹配的策略方案，请调整关键词或选择上方常用目标分类。</div>';
+        return;
+      }
+
+      matched.forEach(s => {
+        const card = document.createElement('div');
+        let levelClass = 'level-basic';
+        if (s.level === '进阶') levelClass = 'level-adv';
+        if (s.level.includes('做市') || s.level.includes('机构')) levelClass = 'level-pro';
+        if (s.level.includes('复合') || s.level.includes('金融工程')) levelClass = 'level-eng';
+        if (s.level.includes('套利')) levelClass = 'level-arb';
+
+        card.className = `strategy-card ${levelClass}`;
+
+        const stepsHtml = s.action.map((act, i) => `
+          <li class="step-item"><span class="step-idx">${i+1}</span><span class="step-text">${act}</span></li>
+        `).join('');
+
+        const cleanScript = s.script.replace(/^[“"'\s]+|[”"'\s]+$/g, '');
+        const humanTitle = getHumanGoalTitle(s);
+        const suit = getStrategySuitability(s);
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-goal-wrap">
+                <h3 class="card-goal-title">${humanTitle}</h3>
+                <div class="card-sub-academic">
+                  <span class="academic-tag">标准称谓：</span>
+                  <span class="academic-name">${s.name}</span>
+                </div>
+              </div>
+              <div class="card-tags">
+                <span class="card-bias-tag">${getBiasBadge(s)}</span>
+                <span class="card-level-badge">${s.level}</span>
+              </div>
+            </div>
+            <div class="card-header-actions">
+              <button class="btn-copy-sop" onclick="copySOP('${s.id}')" title="复制完整操作SOP与风控清单">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制 SOP</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- 第一步 · 看投资目标与痛点场景 -->
+            <div class="strategy-step-box">
+              <div class="step-box-header">
+                <span class="step-num-pill">第一步</span>
+                <span class="step-title">看投资目标与痛点场景</span>
+              </div>
+              <p class="step-desc-text">${cleanScript}</p>
+            </div>
+
+            <!-- 第二步 · 看自身是否符合 (自检卡片 01-04) -->
+            <div class="strategy-step-box">
+              <div class="step-box-header">
+                <span class="step-num-pill">第二步</span>
+                <span class="step-title">看自身是否符合 · 投资者资格与心理自检</span>
+              </div>
+              <div class="suitability-grid">
+                <div class="suitability-item">
+                  <div class="s-item-header">
+                    <span class="s-num">01</span>
+                    <span class="s-label">资金门槛</span>
+                  </div>
+                  <div class="s-text">${suit.threshold}</div>
+                </div>
+                <div class="suitability-item">
+                  <div class="s-item-header">
+                    <span class="s-num">02</span>
+                    <span class="s-label">账户权限</span>
+                  </div>
+                  <div class="s-text">${suit.permission}</div>
+                </div>
+                <div class="suitability-item">
+                  <div class="s-item-header">
+                    <span class="s-num">03</span>
+                    <span class="s-label">心理底线测试</span>
+                  </div>
+                  <div class="s-text">${suit.mindset}</div>
+                </div>
+                <div class="suitability-item">
+                  <div class="s-item-header">
+                    <span class="s-num">04</span>
+                    <span class="s-label">适用人群画像</span>
+                  </div>
+                  <div class="s-text">${suit.whoFor}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 第三步 · 看策略实操执行与风控方案 (1-4) -->
+            <div class="strategy-step-box">
+              <div class="step-box-header">
+                <span class="step-num-pill">第三步</span>
+                <span class="step-title">看策略实操执行与风控方案</span>
+              </div>
+              <div class="strategy-matrix">
+                <!-- Left Column: Execution & Pricing -->
+                <div class="matrix-col">
+                  <div class="matrix-block">
+                    <div class="matrix-title">
+                      <span class="matrix-title-num">1</span>
+                      <span>期权买卖腿实操配比</span>
+                    </div>
+                    <ul class="matrix-steps">
+                      ${stepsHtml}
+                    </ul>
+                  </div>
+                  <div class="matrix-block">
+                    <div class="matrix-title">
+                      <span class="matrix-title-num">2</span>
+                      <span>参数设定与精算案例</span>
+                    </div>
+                    <div class="matrix-example-text">${s.example}</div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Logic & Risk -->
+                <div class="matrix-col">
+                  <div class="matrix-block">
+                    <div class="matrix-title">
+                      <span class="matrix-title-num">3</span>
+                      <span>投行实战逻辑拆解</span>
+                    </div>
+                    <div class="matrix-logic-text">${s.miao}</div>
+                  </div>
+                  <div class="matrix-block risk-block">
+                    <div class="matrix-title risk-title">
+                      <span class="matrix-title-num risk-num">4</span>
+                      <span>核心风险与敞口警示</span>
+                    </div>
+                    <div class="matrix-risk-text">${s.risk}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // One-Click Copy SOP Function
+    function copySOP(id) {
+      const all = strategies.owner.concat(strategies.hunter);
+      const s = all.find(item => item.id === id);
+      if (!s) return;
+
+      const isOwner = strategies.owner.some(item => item.id === id);
+      const roleText = isOwner ? '持有股票底仓 (做大收益 / 防守对冲)' : '手持闲置现金 (打折抄底 / 做市套利)';
+      const humanTitle = getHumanGoalTitle(s);
+      const suit = getStrategySuitability(s);
+
+      const text = `【期权实战策略 SOP】${humanTitle}
+标准称谓：${s.name} · ${s.level} · ${getBiasBadge(s)}
+适用视角：${roleText}
+
+【第一步 · 投资目标与痛点场景】
+${s.script}
+
+【第二步 · 自身条件与心理自检】
+01 资金门槛：${suit.threshold}
+02 账户权限：${suit.permission}
+03 心理底线测试：${suit.mindset}
+04 适用人群画像：${suit.whoFor}
+
+【第三步 · 实操执行与风控方案】
+1. 期权买卖腿实操配比：
+${s.action.map((act, i) => `   (${i+1}) ${act}`).join('\n')}
+
+2. 参数设定与精算案例：
+${s.example}
+
+3. 投行实战逻辑拆解：
+${s.miao}
+
+4. 核心风险与敞口警示：
+${s.risk}
+
+----------------------------------------
+马一喵 · 全球证券期权策略指南
+配置为纲 · 守护财富
+https://imayimiao.github.io/options.html`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('✓ 完整策略 SOP 与资格自检已复制到剪贴板，可随时用于下单风控核对');
+        }).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ 完整策略 SOP 与资格自检已复制到剪贴板，可随时用于下单风控核对');
+      } catch (err) {
+        showToast('复制失败，请手动选取内容');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Toast Notification Helper
+    function showToast(msg) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E87E28" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span>${msg}</span>`;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Compass Toggle & Calculation
+    function toggleCompass() {
+      const body = document.getElementById('compass-body');
+      const label = document.getElementById('compass-toggle-label');
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'flex' : 'none';
+      label.innerText = isHidden ? '收起测算 ▲' : '展开测算 ▼';
+      if (isHidden) calcCompass();
+    }
+
+    function calcCompass() {
+      const stock = parseFloat(document.getElementById('cmp-stock').value) || 100;
+      const strike = parseFloat(document.getElementById('cmp-strike').value) || 105;
+      const premium = parseFloat(document.getElementById('cmp-premium').value) || 3;
+      let dte = parseInt(document.getElementById('cmp-dte').value) || 30;
+      if (dte <= 0) dte = 1;
+
+      const staticYield = ((premium / stock) * (365 / dte) * 100).toFixed(1);
+      const maxReturn = (((strike - stock + premium) / stock) * (365 / dte) * 100).toFixed(1);
+      const breakeven = (stock - premium).toFixed(2);
+      const buffer = ((premium / stock) * 100).toFixed(1);
+
+      document.getElementById('cmp-res-yield').innerText = staticYield + '%';
+      document.getElementById('cmp-res-max').innerText = maxReturn + '%';
+      document.getElementById('cmp-res-be').innerText = '$' + breakeven;
+      document.getElementById('cmp-res-buffer').innerText = '-' + buffer + '%';
+    }
+
+    // Search and Fast Tag Filters
+    function onSearchInput(val) {
+      const query = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('search-clear');
+      if (!query) {
+        clearBtn.style.display = 'none';
+        const goals = goalsData[currentRole];
+        const curGoal = goals.find(g => g.id === currentGoalId) || goals[0];
+        if (curGoal) {
+          updateGoalDisplay(curGoal);
+          renderMatchedStrategies(curGoal);
+        }
+        return;
+      }
+      clearBtn.style.display = 'inline-flex';
+
+      document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.search-pills .search-pill').forEach(b => b.classList.remove('active'));
+
+      const all = strategies.owner.concat(strategies.hunter);
+      const matched = all.filter(s => {
+        const human = getHumanGoalTitle(s).toLowerCase();
+        const suit = getStrategySuitability(s);
+        const suitStr = `${suit.threshold} ${suit.permission} ${suit.mindset} ${suit.whoFor}`.toLowerCase();
+        return s.name.toLowerCase().includes(query) ||
+               human.includes(query) ||
+               suitStr.includes(query) ||
+               s.script.toLowerCase().includes(query) ||
+               s.miao.toLowerCase().includes(query) ||
+               s.example.toLowerCase().includes(query) ||
+               s.risk.toLowerCase().includes(query) ||
+               s.action.some(a => a.toLowerCase().includes(query)) ||
+               s.tags.some(t => t.toLowerCase().includes(query));
+      });
+
+      const ribbonRole = document.getElementById('ribbon-role');
+      if (ribbonRole) ribbonRole.innerText = '全局全量检索';
+      const ribbonGoal = document.getElementById('ribbon-goal');
+      if (ribbonGoal) ribbonGoal.innerText = `“${val}”`;
+
+      renderStrategyList(matched, `🔍 全局搜索: “${val}”`);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('strategy-search');
+      input.value = '';
+      document.getElementById('search-clear').style.display = 'none';
+      const goals = goalsData[currentRole];
+      const curGoal = goals.find(g => g.id === currentGoalId) || goals[0];
+      if (curGoal) {
+        updateGoalDisplay(curGoal);
+        renderMatchedStrategies(curGoal);
+      }
+    }
+
+    function filterByTheme(theme, btnElem) {
+      document.querySelectorAll('.search-pills .search-pill').forEach(b => b.classList.remove('active'));
+      if (btnElem) btnElem.classList.add('active');
+
+      const input = document.getElementById('strategy-search');
+      input.value = '';
+      document.getElementById('search-clear').style.display = 'none';
+
+      if (theme === 'all') {
+        const goals = goalsData[currentRole];
+        const curGoal = goals.find(g => g.id === currentGoalId) || goals[0];
+        if (curGoal) {
+          updateGoalDisplay(curGoal);
+          renderMatchedStrategies(curGoal);
+        }
+        return;
+      }
+
+      document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+      const all = strategies.owner.concat(strategies.hunter);
+      const matched = all.filter(s => s.tags.some(t => t.includes(theme)));
+      const themeTitles = {
+        income: '稳健收租策略',
+        protect: '下行对冲与防守策略',
+        bullish: '多头杠杆与替代策略',
+        bearish: '下行做空与黑天鹅保护',
+        vol: '波动率与事件驱动策略',
+        maker: '做市与套利策略'
+      };
+      const title = themeTitles[theme] || '分类矩阵';
+      const ribbonRole = document.getElementById('ribbon-role');
+      if (ribbonRole) ribbonRole.innerText = '按分类筛选';
+      const ribbonGoal = document.getElementById('ribbon-goal');
+      if (ribbonGoal) ribbonGoal.innerText = title;
+
+      renderStrategyList(matched, title);
+      if (window.innerWidth <= 900) {
+        scrollToResults();
+      }
+    }
+
+    function initOptionsApp() {
+      selectRole('owner', false);
+    }
+
+    // Init Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initOptionsApp();
+      calcCompass();
+    });
+  </script>
+
+  <!-- Options Selector Drawer Backdrop & Container -->
+  <div class="options-drawer-backdrop" id="optionsDrawerBackdrop" onclick="closeOptionsDrawer()"></div>
+  <aside class="options-drawer" id="optionsDrawer">
+    <div class="options-drawer-header">
+      <div>
+        <span class="options-drawer-subtitle" id="drawerSubtitle">01 · 决策要素选择</span>
+        <h3 class="options-drawer-title" id="drawerTitle">确认你的当前持仓现状</h3>
+      </div>
+      <button class="options-drawer-close-btn" onclick="closeOptionsDrawer()" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Navigation Tabs -->
+    <div class="options-drawer-tabs">
+      <button class="drawer-tab-btn active" id="tab-btn-role" onclick="switchDrawerTab('role')">01 持仓现状</button>
+      <button class="drawer-tab-btn" id="tab-btn-goal" onclick="switchDrawerTab('goal')">02 核心目标</button>
+    </div>
+
+    <div class="options-drawer-body">
+      <!-- Panel 1: Position / Role Selection -->
+      <div class="drawer-panel active" id="panel-role">
+        <div class="drawer-options-list">
+          <!-- Option 1: Owner -->
+          <div class="drawer-option-card active" id="opt-role-owner" onclick="selectRole('owner')">
+            <div class="d-opt-header">
+              <div class="d-opt-title">
+                <span class="role-badge badge-owner">持有股票底仓</span>
+                <strong>已有股票 · 追求收益增强与防守</strong>
+              </div>
+              <span class="d-opt-check">✓</span>
+            </div>
+            <p class="d-opt-desc">手头已持有对应公司的股票（通常 ≥ 100 股），中长期看好不想轻易卖出。希望用期权收房租增收、锁定大跌风险、解套回本或零成本锁定浮盈。</p>
+            <div class="d-opt-tags">
+              <span>覆盖 21 套经典策略</span>
+              <span>备兑收租</span>
+              <span>防弹衣对冲</span>
+              <span>被套修复</span>
+            </div>
+          </div>
+
+          <!-- Option 2: Hunter -->
+          <div class="drawer-option-card" id="opt-role-hunter" onclick="selectRole('hunter')">
+            <div class="d-opt-header">
+              <div class="d-opt-title">
+                <span class="role-badge badge-hunter">手持闲置现金</span>
+                <strong>寻找买点 · 纪律低吸与做市套利</strong>
+              </div>
+              <span class="d-opt-check">✓</span>
+            </div>
+            <p class="d-opt-desc">目前持有现金或保证金，尚未买入正股。希望用期权挂单打折抄底、小资金杠杆替代现货、捕捉双向大波动，或在震荡市中赚取时间价值。</p>
+            <div class="d-opt-tags">
+              <span>覆盖 14 套精选策略</span>
+              <span>打折抄底</span>
+              <span>小资金替代</span>
+              <span>双向波动率</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Goal / Scenario Selection -->
+      <div class="drawer-panel" id="panel-goal">
+        <div class="drawer-options-list" id="drawer-goals-list">
+          <!-- Populated dynamically based on selected role! -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>

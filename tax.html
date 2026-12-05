@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球跨境证券投资税务实战手册 | 马一喵</title>
+  <meta name="description" content="基于「投资主体 + 券商属地 + 交易标的」三维模型的跨境证券税务工具：美股遗产税实务、港股四大板块分红税、美债 QII 退税、中概股与货币基金税务处理。">
+  <meta property="og:title" content="全球跨境证券投资税务实战手册 · 马一喵">
+  <meta property="og:description" content="美股遗产税分水岭 · 港股四大板块分红税 · 美债 QII 退税 · 中概股与货币基金税务处理">
+  <meta property="og:image" content="https://mayimiao.com/images/og-wx-v2.jpg">
+  <meta property="og:image:secure_url" content="https://mayimiao.com/images/og-wx-v2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="500">
+  <meta property="og:image:height" content="500">
+  <meta property="og:type" content="website">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+
+    /* Page Container */
+    body {
+      padding-top: 80px;
+    }
+    .tax-page-header {
+      padding: 40px 0 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .tax-kicker {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tax-title {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .tax-subtitle {
+      font-size: 15px;
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin: 0 auto 24px;
+      max-width: 740px;
+    }
+    .page-pills {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .pill-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .pill-btn.active {
+      background: #FFFFFF;
+      color: var(--gold);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    /* Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    .ctrl-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 3-Row List Selector Card */
+    .selector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+    .selector-card-header {
+      padding: 12px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sel-card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .sel-card-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .selector-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .selector-row:hover {
+      background: var(--bg-card-hover);
+    }
+    .selector-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 18px;
+    }
+    .sel-num {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 28px;
+    }
+    .sel-meta {
+      flex: 1;
+      padding: 0 12px;
+    }
+    .sel-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sel-current {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+    .sel-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sel-action svg {
+      transition: transform 0.2s ease;
+    }
+    .selector-row:hover .sel-action svg {
+      transform: translateX(2px);
+    }
+
+    /* Drawer Styles */
+    .tax-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 9, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .tax-drawer-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .tax-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      z-index: 1001;
+      box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .tax-drawer.active {
+      transform: translateX(0);
+    }
+    @media (max-width: 768px) {
+      .tax-drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        height: 85vh;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+      }
+      .tax-drawer.active {
+        transform: translateY(0);
+      }
+    }
+    .tax-drawer-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+    }
+    .tax-drawer-subtitle {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .tax-drawer-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tax-drawer-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tax-drawer-close-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    .tax-drawer-tabs {
+      display: flex;
+      padding: 8px 20px;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .drawer-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--gold);
+      border-color: var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .tax-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+    .drawer-panel {
+      display: none;
+    }
+    .drawer-panel.active {
+      display: block;
+    }
+    .ctrl-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .ctrl-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-box-title::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .segmented-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 3px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .list-row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .list-row-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+    .list-row-card.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+    }
+    .list-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      background: #EAE6DF;
+      color: var(--text-soft);
+      padding: 2px 5px;
+      border-radius: 4px;
+      min-width: 26px;
+      border: 1px solid #DFD9CF;
+    }
+    .list-row-card.active .flag-badge {
+      background: var(--gold);
+      color: #FFF;
+      border-color: var(--gold);
+    }
+    .icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .list-row-card.active .icon-box {
+      background: #FFF;
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .list-row-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .list-row-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+    .check-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .list-row-card.active .check-mark {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFF;
+    }
+
+    .group-divider {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-faint);
+      margin: 10px 0 4px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .group-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Corporate Panel */
+    .entity-panel {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .entity-field-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .entity-select {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Right Dossier */
+    .dossier-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .status-ribbon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .ribbon-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ribbon-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .ribbon-pill.highlight {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+    .ribbon-arrow {
+      color: var(--text-faint);
+      font-size: 11px;
+    }
+
+    /* 4 Tax Grid Cards */
+    .tax-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .tax-grid { grid-template-columns: 1fr; }
+    }
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+    .report-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .report-card.alert-estate {
+      border-color: rgba(184, 74, 42, 0.35);
+      background: linear-gradient(135deg, rgba(184,74,42,0.03) 0%, #FFFFFF 100%);
+    }
+
+    .rc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .rc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .rc-value {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .rc-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .tag::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tag.green { background: rgba(5,150,105,0.06); color: #059669; border-color: rgba(5,150,105,0.18); }
+    .tag.green::before { background: #059669; }
+    .tag.amber { background: var(--gold-glow); color: var(--gold-soft); border-color: var(--border-gold); }
+    .tag.amber::before { background: var(--gold); }
+    .tag.red { background: rgba(184,74,42,0.06); color: var(--warn); border-color: rgba(184,74,42,0.2); }
+    .tag.red::before { background: var(--warn); }
+    .tag.blue { background: rgba(59,130,246,0.06); color: #2563EB; border-color: rgba(59,130,246,0.2); }
+    .tag.blue::before { background: #2563EB; }
+
+    .takeaway-card {
+      background: linear-gradient(135deg, rgba(232,126,40,0.05) 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .takeaway-icon {
+      background: var(--gold);
+      color: #FFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .takeaway-content h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .takeaway-content p {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    /* Action CTA Box */
+    .action-cta-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .action-cta-text h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .action-cta-text p {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .action-cta-btn {
+      padding: 9px 18px;
+      background: var(--gold);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(232,126,40,0.25);
+    }
+    .action-cta-btn:hover {
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Tables */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-top: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px;
+    }
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-dim);
+      padding: 12px 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-card-hover); }
+    .td-primary { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+    .info-banner {
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.75;
+      margin-top: 18px;
+    }
+    .info-banner strong { color: var(--gold-soft); }
+
+    /* FAQ Cards */
+    .faq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .faq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+    .faq-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-q-badge {
+      background: var(--gold-glow);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .faq-a {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.8;
+    }
+    .faq-a strong { color: var(--text); }
+    .faq-action-box {
+      background: var(--gold-glow);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Tax & Estate Exposure Simulator Card */
+    .tax-calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .tax-calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tax-calc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tax-calc-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scale-presets {
+      display: flex;
+      gap: 4px;
+    }
+    .scale-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .scale-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+    .scale-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFF;
+    }
+    .calc-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .calc-dual-grid { grid-template-columns: 1fr; }
+    }
+    .calc-column {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .calc-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .calc-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .calc-row-item:last-child { border-bottom: none; }
+    .calc-val-mono {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .calc-val-mono.red { color: var(--warn); }
+    .calc-val-mono.green { color: #059669; }
+    .calc-val-mono.gold { color: var(--gold-soft); }
+    .calc-highlight-banner {
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    /* Matrix Filter Bar */
+    .matrix-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .matrix-filter-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .matrix-filter-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+    .matrix-filter-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    /* FAQ Accordion & Quick Jump */
+    .faq-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .faq-quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .faq-pill-anchor {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+    .faq-pill-anchor:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+    .faq-accordion-header {
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .faq-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .faq-card.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-card.open .faq-a {
+      display: block;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .faq-card:not(.open) .faq-a {
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+
+  </style>
+</head>
+<body>
+  <!-- 微信分享缩略图：朋友圈抓取页面第一张图（无 JS-SDK 时的标准方案） -->
+  <img src="images/og-wx-v2.jpg" width="0" height="0" alt="马一喵" style="position:absolute;">
+
+
+  <!-- Top Navigation (Identical to Main Site) -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html#top" class="nav-brand" aria-label="马一喵">
+        <img class="nav-brand-logo" src="content/avatar.png" alt="马一喵" width="40" height="40">
+      </a>
+      <div class="nav-right">
+        <a href="index.html#services" class="nav-link">服务</a>
+        <a href="index.html#cases" class="nav-link">实战案例</a>
+        <a href="index.html#institutions" class="nav-link">EAM / 机构</a>
+        <div class="nav-item-dropdown">
+          <a href="tax.html" class="nav-link nav-link-tool active">
+            <span>工具</span>
+            <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">专业工具与指南</span>
+            </div>
+            <div class="dropdown-grid">
+              <a href="tax.html" class="dropdown-card active-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球跨境证券投资税务手册</div>
+                  <div class="dropdown-card-desc">美股遗产税义务与执行实务 · 港股四大板块股息分红税</div>
+                </div>
+              </a>
+              <a href="options.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">全球证券期权策略指南</div>
+                  <div class="dropdown-card-desc">持股现货与现金建仓策略 · 35 套经典期权策略模型</div>
+                </div>
+              </a>
+              <a href="optionscanner.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-5 3 3 5-7"/><circle cx="7" cy="14" r="1.4" fill="currentColor"/><circle cx="11" cy="9" r="1.4" fill="currentColor"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="5" r="1.4" fill="currentColor"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">期权卖方机会 · 每日快照</div>
+                  <div class="dropdown-card-desc">每日更新 · 接货折扣 / 年化票息 / 胜率</div>
+                </div>
+              </a>
+              <a href="immigration.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">香港投资移民作战手册</div>
+                  <div class="dropdown-card-desc">新CIES 3,000万港元全流程 · 资格自查到 7 年永居</div>
+                </div>
+              </a>
+              <a href="riskquiz.html" class="dropdown-card">
+                <div class="dropdown-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+                </div>
+                <div class="dropdown-card-content">
+                  <div class="dropdown-card-title">家庭资产配置与风险评估</div>
+                  <div class="dropdown-card-desc">15 题量化问卷 · 定位风险画像与资金分桶比例</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html#contact" class="nav-link">联系</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container">
+
+    <!-- Page Header & Pill Tabs (Restrained & Institutional) -->
+    <div class="tax-page-header">
+      <a href="index.html" class="back-home">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        返回主页
+      </a>
+      <div class="tax-kicker">CROSS-BORDER SECURITIES TAX PLAYBOOK</div>
+      <h1 class="tax-title">全球跨境证券投资税务实战手册</h1>
+      <p class="tax-subtitle">基于「投资主体 (Who) + 券商属地 (Where) + 交易标的 (What)」三维决策模型。拆解美国遗产税的「纳税义务」与「执行实务」两条线，并覆盖港股四大板块分红机制、美债 ETF 退税、中概股与货币基金税务处理。</p>
+      
+      <!-- Sub Navigation Pills -->
+      <div class="page-pills">
+        <button class="pill-btn active" onclick="switchTab('simulator', this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          交互诊断与测算
+        </button>
+        <button class="pill-btn" onclick="switchTab('hk-deepdive', this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="22.01"/><line x1="15" y1="22" x2="15" y2="22.01"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/></svg>
+          港股板块税负分析
+        </button>
+        <button class="pill-btn" onclick="switchTab('matrix', this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          全球税负全景表
+        </button>
+        <button class="pill-btn" onclick="switchTab('playbook', this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M15 2a6 6 0 0 0-6 6c0 2 1 3.5 2 4.5V15a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.5c1-1 2-2.5 2-4.5a6 6 0 0 0-6-6z"/></svg>
+          合规实操指南
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Interactive Simulator -->
+    <section id="view-simulator">
+
+      <div class="workbench">
+
+        <!-- Left Column: 3-Row List Selector Controller -->
+        <div class="ctrl-col">
+
+          <!-- 3-ROW LIST SELECTOR (三维列表选择器) -->
+          <div class="selector-card">
+            <div class="selector-card-header">
+              <span class="sel-card-badge">决策要素配置</span>
+              <span class="sel-card-hint">点击任意维度切换</span>
+            </div>
+
+            <!-- Row 1: Who -->
+            <div class="selector-row" onclick="openTaxDrawer('who')">
+              <div class="sel-num">01</div>
+              <div class="sel-meta">
+                <div class="sel-label">投资主体与税籍 (Who)</div>
+                <div class="sel-current" id="sel-who-display">中国大陆居民 · 适用《中美税收协定》</div>
+              </div>
+              <div class="sel-action">
+                <span class="sel-btn-text">切换</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <div class="selector-divider"></div>
+
+            <!-- Row 2: Where -->
+            <div class="selector-row" onclick="openTaxDrawer('where')">
+              <div class="sel-num">02</div>
+              <div class="sel-meta">
+                <div class="sel-label">券商账户属地 (Where)</div>
+                <div class="sel-current" id="sel-where-display">香港持牌券商 · 综合街名托管</div>
+              </div>
+              <div class="sel-action">
+                <span class="sel-btn-text">切换</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <div class="selector-divider"></div>
+
+            <!-- Row 3: What -->
+            <div class="selector-row" onclick="openTaxDrawer('what')">
+              <div class="sel-num">03</div>
+              <div class="sel-meta">
+                <div class="sel-label">投资交易标的 (What)</div>
+                <div class="sel-current" id="sel-what-display">美股普通股 / 优先股 · 美国本土底层资产</div>
+              </div>
+              <div class="sel-action">
+                <span class="sel-btn-text">切换</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Live Tax & Risk Dossier -->
+        <div class="dossier-col">
+
+          <!-- Current Configuration Breadcrumb -->
+          <div class="status-ribbon">
+            <span class="ribbon-label">当前诊断组合：</span>
+            <span class="ribbon-pill" id="ribbon-who">中国大陆居民</span>
+            <span class="ribbon-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+            <span class="ribbon-pill" id="ribbon-where">香港持牌券商</span>
+            <span class="ribbon-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+            <span class="ribbon-pill highlight" id="ribbon-what">美股普通股</span>
+          </div>
+
+          <!-- 4 Core Tax Indicator Cards (Balanced 2x2 Grid) -->
+          <div class="tax-grid">
+
+            <!-- Card 1: Capital Gains -->
+            <div class="report-card" id="card-capgain">
+              <div class="rc-top">
+                <span class="rc-title" id="title-capgain">买卖差价利得税</span>
+                <span class="tag green" id="tag-capgain">来源地免征</span>
+              </div>
+              <div class="rc-value" id="val-capgain">0% (美方) / 20% (法定申报)</div>
+              <div class="rc-desc" id="desc-capgain">来源地自营免税；中国《个人所得税法》财产转让所得法定自行汇算申报 20%。</div>
+            </div>
+
+            <!-- Card 2: Dividend Withholding -->
+            <div class="report-card" id="card-dividend">
+              <div class="rc-top">
+                <span class="rc-title" id="title-dividend">现金分红预提税</span>
+                <span class="tag green" id="tag-dividend">协定优惠</span>
+              </div>
+              <div class="rc-value" id="val-dividend">10% 优惠代扣</div>
+              <div class="rc-desc" id="desc-dividend">凭个人填报 W-8BEN 享受《中美税收协定》第10条优惠，券商派息时代扣。</div>
+            </div>
+
+            <!-- Card 3: Estate & Inheritance Tax -->
+            <div class="report-card" id="card-estate">
+              <div class="rc-top">
+                <span class="rc-title" id="title-estate">资产传承与遗产税</span>
+                <span class="tag green" id="tag-estate">非美 situs · 免美国遗产税</span>
+              </div>
+              <div class="rc-value" id="val-estate">0% 遗产税 (香港本地继承)</div>
+              <div class="rc-desc" id="desc-estate">香港持牌券商采用综合账户街名托管，身故遵循香港特区本地继承程序（0% 遗产税），实务中无美税冻结。</div>
+            </div>
+
+            <!-- Card 4: Compliance & Look-Through -->
+            <div class="report-card" id="card-compliance">
+              <div class="rc-top">
+                <span class="rc-title" id="title-compliance">信息交换与穿透审查</span>
+                <span class="tag blue" id="tag-compliance">CRS 自动交换</span>
+              </div>
+              <div class="rc-value" id="val-compliance">CRS 涉税信息自动交换管辖</div>
+              <div class="rc-desc" id="desc-compliance">香港持牌券商遵循 SFC 与税务局 CRS 尽调准则，每年向非港税收居民母国报送资产净值与流水。</div>
+            </div>
+
+          </div>
+
+          <!-- Action CTA Box (Resolving Dead-End) -->
+          <div class="action-cta-box" id="dynamic-cta-box">
+            <div class="action-cta-text">
+              <h5 id="dynamic-cta-title">换资产，而不是只换券商 · 这才是真正免美国遗产税的解</h5>
+              <p id="dynamic-cta-sub">爱尔兰 UCITS（CSPX / VUAA / IDTL）· 非美国公司 ADR · 直接持有美国国债</p>
+            </div>
+            <a href="accounts.html" class="action-cta-btn" id="dynamic-cta-btn">
+              查看合规开户通道 ➔
+            </a>
+          </div>
+
+          <!-- Bottom: Actionable Golden Advice -->
+          <div class="takeaway-card">
+            <div class="takeaway-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="takeaway-content">
+              <h4>实操避坑建议与战略解法</h4>
+              <p id="takeaway-text">
+                大陆居民持美股正股：分红凭中美协定扣 10%。遗产税要分两层看——纳税义务与券商无关（非美居民免税额仅 $60,000），非美券商只降低「身故被 IRS 前置审查」的执行摩擦。想让义务归零须换标的：爱尔兰 UCITS / 非美 ADR / 直接持有美国国债。
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Interactive Financial Simulator: Scale, Dividend Tax & Estate Tax Exposure -->
+      <div class="tax-calc-card">
+        <div class="tax-calc-header">
+          <div class="tax-calc-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>跨境资产规模税负与省税实测盘 (Live Tax Savings Simulator)</span>
+          </div>
+          <div class="tax-calc-controls">
+            <span style="font-size: 11px; color: var(--text-dim); font-weight: 600;">资产规模预估：</span>
+            <div class="scale-presets">
+              <button class="scale-btn" onclick="setScale(100000, this)">$10万</button>
+              <button class="scale-btn" onclick="setScale(500000, this)">$50万</button>
+              <button class="scale-btn active" onclick="setScale(1000000, this)">$100万</button>
+              <button class="scale-btn" onclick="setScale(3000000, this)">$300万</button>
+              <button class="scale-btn" onclick="setScale(5000000, this)">$500万</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; margin-left: 8px;">
+              <span style="font-size: 11px; color: var(--text-dim); font-weight: 600;">年股息率：</span>
+              <input type="number" id="calc-yield-rate" value="2.0" step="0.5" min="0" max="20" style="width: 58px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 600; text-align: center;" oninput="runTaxCalc()">
+              <span style="font-size: 12px; color: var(--text-soft); font-weight: 600;">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-dual-grid">
+          <!-- Left: Dividend Tax Savings -->
+          <div class="calc-column">
+            <div class="calc-col-title">
+              <span>现金分红预提税 (WHT) 每年损耗对比</span>
+              <span style="font-size: 11px; color: var(--gold-soft); font-weight: 600;">年化现金流</span>
+            </div>
+            <div class="calc-row-item">
+              <span style="color:var(--text-soft);">每年派发分红毛额 (Gross Dividend)</span>
+              <span class="calc-val-mono" id="sim-gross-div">$20,000 / 年</span>
+            </div>
+            <div class="calc-row-item">
+              <span>大陆居民直持美股 (W-8BEN 协定 10%)</span>
+              <span class="calc-val-mono gold" id="sim-cn-div-tax">-$2,000</span>
+            </div>
+            <div class="calc-row-item">
+              <span>港新居民/离岸公司直持 (顶格 30% 代扣)</span>
+              <span class="calc-val-mono red" id="sim-hk-div-tax">-$6,000</span>
+            </div>
+            <div class="calc-row-item">
+              <span>改投爱尔兰 UCITS ETF (美爱协定 15%)</span>
+              <span class="calc-val-mono green" id="sim-ire-div-tax">-$3,000</span>
+            </div>
+            <div class="calc-highlight-banner" id="sim-div-summary">
+              <strong>税务优化建议：</strong>港新居民或离岸公司改选爱尔兰累积型 ETF（如 CSPX / VUAA），每年直接<strong>省下分红税 $3,000</strong>，且股息在基金内自动复利，不产生现金提款应税事件！
+            </div>
+          </div>
+
+          <!-- Right: Estate Tax Exposure Risk -->
+          <div class="calc-column">
+            <div class="calc-col-title">
+              <span>美国遗产税：纳税义务 vs 执行审查</span>
+              <span style="font-size: 11px; color: var(--warn); font-weight: 600;">终极传承防线</span>
+            </div>
+            <div class="calc-row-item">
+              <span style="color:var(--text-soft);">非美居民法定免税额 (IRC § 2102)</span>
+              <span class="calc-val-mono">$60,000</span>
+            </div>
+            <div class="calc-row-item">
+              <span>【美国本土直营券商】身故法定税负敞口</span>
+              <span class="calc-val-mono red" id="sim-us-estate-tax">-$332,800 (33.3% 实缴 / 边际 40%)</span>
+            </div>
+            <div class="calc-row-item">
+              <span>同等持仓改持非美 situs 标的（爱尔兰 UCITS 等）</span>
+              <span class="calc-val-mono green" id="sim-hk-estate-tax">$0 (0% 遗产税)</span>
+            </div>
+            <div class="calc-row-item">
+              <span>实务挽救财富净值 (Estate Value Saved)</span>
+              <span class="calc-val-mono gold" id="sim-estate-saved">可规避敞口 $332,800</span>
+            </div>
+            <div class="calc-highlight-banner" id="sim-estate-summary">
+              <strong>关键区分：</strong>持有 100 万美元<strong>美国 situs 资产</strong>（美股 / 美国注册 ETF）时，无论开在哪个国家，美国遗产税<strong>纳税义务都成立</strong>：免税额仅 $60,000，超出部分法定税额约 <strong>$332,800</strong>（实缴 33.3%，超百万边际 40%）。差别只在<strong>执行路径</strong>——美资券商受 §20.6325-1 约束须凭 Form 5173 解冻，非美券商较少前置审查。<strong>真正让这 $332,800 归零的办法是换标的</strong>：改持爱尔兰 UCITS、非美国公司 ADR 或直接持有美国国债，这些属非美 situs 资产，不落入美国遗产税管辖。
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; padding: 10px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--text-dim); line-height: 1.7;">
+          <strong style="color: var(--text-soft);">测算口径说明：</strong>本模拟器按<strong>美股普通股（美国公司）</strong>假设，股息预扣税分 10%（中美协定）/ 30%（港新无协定）/ 15%（爱尔兰 UCITS 底层）三档。<strong>不适用于以下例外</strong>：美股 REIT 与 MLP 强制 30%、中概股 ADR（开曼注册）为 0%、美国国债 ETF 与货基 ETF 最终为 0%（先扣后退）、直接持有美国国债为 0%。遗产税模块按美国 situs 资产测算，非美注册基金份额不适用。
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Hong Kong Stock Tax Deep Dive -->
+    <section id="view-hk-deepdive" class="hidden">
+      
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>港股类别</th>
+              <th>法定注册地</th>
+              <th>代表股票</th>
+              <th>分红预提税 (WHT)</th>
+              <th>香港人持有税负</th>
+              <th>离岸公司持有税负</th>
+              <th>底层法律与税务本质</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-primary">香港本地股 / 纯外资股</td>
+              <td>中国香港 / 英国 / 百慕大等</td>
+              <td>汇丰控股 (00005)<br>香港交易所 (00388)<br>友邦保险 (01299)<br>长和 (00001)</td>
+              <td><span class="tag green">0% 全额到账</span></td>
+              <td>0%</td>
+              <td>0%</td>
+              <td>香港税法不征收股息预提税。所有投资人持有，分红均 100% 全额到手，纯正高股息现金流。</td>
+            </tr>
+            <tr>
+              <td class="td-primary">民营离岸股 (P筹股)</td>
+              <td>开曼群岛 / 百慕大 (VIE或红筹)</td>
+              <td>腾讯控股 (00700)<br>美团 (03690)<br>小米集团 (01810)<br>阿里巴巴 (09988)<br>网易 (09999)</td>
+              <td><span class="tag green">0% 全额到账</span></td>
+              <td>0%</td>
+              <td>0%</td>
+              <td>公司注册在开曼群岛，开曼不征分红税；未被认定为境内中资企业，上市公司不代扣预提税！在香港券商直接开户持有分红 0%（注：若通过 A 股港股通买入，中登代扣 20% 个税）。</td>
+            </tr>
+            <tr>
+              <td class="td-primary">H 股 (内地注册外资股)</td>
+              <td><strong>中国大陆境内</strong> (如北京/深圳/上海)</td>
+              <td><strong>国企：</strong>工商银行 (01398)<br>中国石油 (00857)<br><strong>民企：</strong>比亚迪股份 (01211)<br>长城汽车 (02333)<br>药明康德 (02359)</td>
+              <td><span class="tag amber">企业 10% / 个人按企业性质分档</span></td>
+              <td>10% (中港安排)</td>
+              <td>10% (企业所得税)</td>
+              <td><strong>【核心澄清】是否代扣，取决于「股东身份」与「企业是否外商投资企业」两个变量，不能一概而论：</strong><br>① 非居民<strong>企业</strong>股东 → 10% 企业所得税，依国税函〔2008〕897号；<br>② <strong>非外商投资企业</strong>的 H 股 + 非居民<strong>个人</strong>股东 → 10%（简化扣缴，视同享协定待遇），依国税函〔2011〕348号；<br>③ <strong>外商投资股份公司</strong>的 H 股 + 外籍个人股东 → 2026-09-01 前依财税字〔1994〕20号第二条第(八)项<strong>暂免（0%）</strong>；2026-09-01 起该免税条款废止，改按 <strong>20%</strong> 代扣，符合协定条件者可享优惠（如内地-香港安排 10%）。依据：财政部 税务总局公告 2026年第27号。<br>④ 内地个人经<strong>港股通</strong>买入 H 股 → 20%，依财税〔2016〕127号。<br><strong>897号管企业所得税、348号管个人所得税，两者不可并列引用。</strong></td>
+            </tr>
+            <tr>
+              <td class="td-primary">央企红筹股</td>
+              <td>中国香港 / 开曼 / 百慕大</td>
+              <td>中国移动 (00941)<br>中国海洋石油 (00883)<br>中国联通 (00762)<br>华润啤酒 (00291)</td>
+              <td><span class="tag green">企业 10% / 自然人 0%</span></td>
+              <td>0% (自然人)</td>
+              <td>10% (非居民企业)</td>
+              <td>虽然注册在境外，但已被国家税务总局依据国税发〔2009〕82号认定为<strong>「实际管理机构在境内的境外中资税收居民企业」</strong>，视同境内企业。<strong>【重要澄清】代扣义务仅针对非居民「企业」股东：</strong>中国移动、中国海洋石油、中国联通等公司派息公告均明确「非居民企业股东代扣 10% 企业所得税，<strong>自然人持有人则不代扣个人所得税</strong>」；华润啤酒 2026-03 公告直接载明「代扣所得税不适用」。<br>⚠️ 经<strong>港股通</strong>买入者口径不同：中国移动公告称港股通投资者「按非居民企业处理（10%）」，而财税〔2016〕127号对非 H 股规定由中登按 20% 代扣。<strong>两者存在张力，请以具体公司每期派息公告为准。</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-banner" style="margin-top: 18px;">
+        <strong>港股投资避坑铁律：</strong><br>
+        1. <strong>H 股分红要分「股东身份」和「企业性质」两刀切</strong>：非居民<strong>企业</strong>股东一律 10%（国税函〔2008〕897号）；非居民<strong>个人</strong>股东则要看发行人是「非外商投资企业」（10%，国税函〔2011〕348号）还是「外商投资股份公司」（2026-09-01 前暂免 0%，之后 20%，见财政部税务总局公告 2026年第27号）；<br>
+        2. <strong>民营企业不等于 0% 分红税，但也不等于一律 10%</strong>：民企若以 <strong>H 股形式（如比亚迪股份 01211.HK）</strong>上市，需按上述第 1 条判断；只有以<strong>开曼离岸公司形式（如腾讯 00700.HK、美团 03690.HK）</strong>上市的民企，分红才是真正的 0% 预提税！<br>
+        3. <strong>央企红筹对「自然人」不代扣个税</strong>：中移动、中海油、联通等公告均写明「非居民企业 10%、自然人 0%」，本条此前被笼统写成「统一 10%」是错的；<br>
+        4. <strong>境外券商直接持有 vs A股港股通</strong>：香港券商直接买腾讯分红 0% 预提税；但通过 A 股账户的「港股通」买入腾讯，中国证券登记结算公司（中登）会强制代扣 20% 个人所得税红利税！
+      </div>
+
+      <div class="info-banner" style="margin-top: 14px; border-color: var(--warn); background: rgba(184,74,42,0.05);">
+        <strong>🆕 2026 年 9 月 1 日起生效：财政部 税务总局公告 2026 年第 27 号</strong><br>
+        该公告规定：外籍个人从<strong>外商投资企业</strong>取得的股息红利所得，按「利息、股息、红利所得」缴纳个人所得税，<strong>适用 20% 税率</strong>，并由企业代扣代缴；同时<strong>废止</strong>《财政部 国家税务总局关于个人所得税若干政策问题的通知》（财税字〔1994〕20号）第二条第(八)项——即自 1994 年起实行的「外籍个人从外商投资企业取得股息红利<strong>暂免征收</strong>个人所得税」。<br>
+        <strong>实际影响：</strong>属于外商投资股份有限公司的 H 股，其外籍个人股东此前不代扣，<strong>此后将被代扣</strong>；符合税收协定或安排条件的股东仍可享优惠（如内地-香港安排下 10%）。非外商投资企业的 H 股一直按国税函〔2011〕348号 10% 简化扣缴，不受本公告影响。<br>
+        <strong>一手实例：</strong>粤运交通（03399.HK）已于 2026-09-14 发布补充公告，据此对 2025 年度末期股息调整代扣安排。
+      </div>
+    </section>
+
+    <!-- VIEW 3: Comparison Matrix Table -->
+    <section id="view-matrix" class="matrix-view hidden">
+      
+      <div class="matrix-filter-bar">
+        <span style="font-size: 11.5px; color: var(--text-dim); font-weight: 600; margin-right: 4px;">矩阵快速筛选：</span>
+        <button class="matrix-filter-btn active" onclick="filterMatrix('all', this)">全部 8 组全景矩阵</button>
+        <button class="matrix-filter-btn" onclick="filterMatrix('cn', this)">中国大陆居民专线</button>
+        <button class="matrix-filter-btn" onclick="filterMatrix('hk_sg', this)">香港 / 新加坡居民专线</button>
+        <button class="matrix-filter-btn" onclick="filterMatrix('nz_jp', this)">新西兰 / 日本券商专线</button>
+        <button class="matrix-filter-btn" onclick="filterMatrix('corp', this)">离岸公司实体 (BVI) 专线</button>
+      </div>
+
+      <div class="table-container">
+        <table id="matrix-table">
+          <thead>
+            <tr>
+              <th>投资主体 (Who)</th>
+              <th>券商开户地 (Where)</th>
+              <th>美股正股买卖利得</th>
+              <th>美股正股分红税</th>
+              <th>美股遗产税（法律义务 / 执行实务）</th>
+              <th>港股本地/腾讯分红税</th>
+              <th>港股 H 股分红税</th>
+              <th>专家简评</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="cn">
+              <td class="td-primary">中国大陆个人</td>
+              <td>香港持牌券商</td>
+              <td>美方 0% / 境内 20%</td>
+              <td><span class="tag green">10%</span> (中美协定)</td>
+              <td><span class="tag amber">义务适用</span> 但无 5173 前置审查</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span> (个人按企业性质)</td>
+              <td>性价比最高的标准个人配置</td>
+            </tr>
+            <tr data-cat="cn">
+              <td class="td-primary">中国大陆个人</td>
+              <td>美国本土券商</td>
+              <td>美方 0% / 境内 20% (自主申报)</td>
+              <td><span class="tag green">10%</span> (中美协定)</td>
+              <td><span class="tag red">极度高危 40%</span> (IRS卡死)</td>
+              <td><span class="tag green">0%*</span></td>
+              <td><span class="tag amber">企业 10%*</span></td>
+              <td>不参与 CRS 自动交换，但依国内税法须自主申报 20%；美股正股遗产税义务成立且最易被 5173 前置审查</td>
+            </tr>
+            <tr data-cat="nz_jp">
+              <td class="td-primary">中国大陆个人 / 华人</td>
+              <td>新西兰 / 日本持牌券商</td>
+              <td>美方 0% / 境内 20%</td>
+              <td><span class="tag green">10%</span> (凭W-8BEN享中美协定)</td>
+              <td><span class="tag amber">义务适用</span> 但无 5173 前置审查</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span> (个人按企业性质)</td>
+              <td>非美综合街名托管，较少触发 5173 前置审查；但纳税义务仍在，严格遵循 CRS 自动交换</td>
+            </tr>
+            <tr data-cat="hk_sg">
+              <td class="td-primary">香港税收居民</td>
+              <td>香港持牌券商</td>
+              <td>美方 0% / 本地 0%</td>
+              <td><span class="tag red">30%</span> (无美港协定)</td>
+              <td><span class="tag amber">义务适用</span> 但无 5173 前置审查</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span> (个人按企业性质)</td>
+              <td>美股正股吃亏，换爱尔兰ETF；港股免税</td>
+            </tr>
+            <tr data-cat="hk_sg">
+              <td class="td-primary">新加坡居民</td>
+              <td>新加坡券商</td>
+              <td>美方 0% / 本地 0%</td>
+              <td><span class="tag red">30%</span> (无美新协定)</td>
+              <td><span class="tag amber">义务适用</span> 但无 5173 前置审查</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span> (个人按企业性质)</td>
+              <td>分红同样被扣 30%，建议美股配 CSPX</td>
+            </tr>
+            <tr data-cat="other">
+              <td class="td-primary">美国纳税人 (US Person)</td>
+              <td>任意券商</td>
+              <td>最高 37% (短) / 20% (长)</td>
+              <td>最高 37% (普通) / 20% (合格)</td>
+              <td>终身免税额 <strong>$1,500 万/人</strong>（2026，OBBBA 永久化并恢复通胀指数化）</td>
+              <td>计入全球所得</td>
+              <td>计入全球所得</td>
+              <td>全球无死角征税；严禁配置海外公募基金/ETF（如2800.HK/CSPX，引爆PFIC最高37%+复利惩罚税）；投资美股正股合格股息享20%长线税率</td>
+            </tr>
+            <tr data-cat="corp">
+              <td class="td-primary">离岸公司 (大陆实控)</td>
+              <td>香港机构账户</td>
+              <td>美方 0% / 离岸 0%</td>
+              <td><span class="tag red">30%</span> (W-8BEN-E顶格)</td>
+              <td><span class="tag green">绝对安全 0%</span> (法人阻断)</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span></td>
+              <td>买美股分红亏损严重；买港股本地/腾讯免税</td>
+            </tr>
+            <tr data-cat="corp">
+              <td class="td-primary">离岸公司 (港新实控)</td>
+              <td>香港机构账户</td>
+              <td>美方 0% / 离岸 0%</td>
+              <td><span class="tag red">30%</span> (W-8BEN-E顶格)</td>
+              <td><span class="tag green">绝对安全 0%</span> (法人阻断)</td>
+              <td><span class="tag green">0%</span></td>
+              <td><span class="tag amber">企业 10%</span></td>
+              <td>高净值跨境家族常见隔离壳，免个人CFC穿透</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matrix-footnote-box" style="margin-top: 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; font-size: 12.5px; color: var(--text-soft); line-height: 1.7;">
+        <strong style="color: var(--text); display: block; margin-bottom: 6px; font-size: 13px;">* 全球税负全景表实务补充说明（关于美国本土券商交易港股）：</strong>
+        <div style="margin-bottom: 6px;">
+          1. <strong>分红税看标的注册地，而非券商开户地</strong>：分红预提税（WHT）由标的上市公司注册地管辖。若通过盈透证券（IBKR）等具备全球多市场交易能力的美资券商直接买入香港联交所正股，分红税率与香港持牌券商完全一致——香港本地股/开曼民营股（如汇丰、腾讯）为 0%，内地注册 H 股（如比亚迪、工行）由源头强制代扣 10%。
+        </div>
+        <div style="margin-bottom: 6px;">
+          2. <strong>主流美资零售券商货架限制</strong>：绝大多数美国纯本土零售券商（如嘉信理财美版、第一证券、Robinhood 等）物理上不支持直接买卖香港联交所原生代码股票，通常仅支持在美股场外市场交易 ADR（如腾讯 TCEHY）。
+        </div>
+        <div>
+          3. <strong>账户属地身故冻结风险</strong>：即便港股本身不属于美国属地资产（免征美税），若开户主体在美国本土金融机构，非美居民身故且账户总额超过 6 万美元时，美国券商仍会出于合规要求冻结账户，要求继承人向美国国税局（IRS）申请 Form 5173（免税证明 Transfer Certificate）方可解冻，实操程序漫长。
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Key FAQs & Playbook -->
+    <section id="view-playbook" class="hidden">
+      
+      <div class="faq-toolbar">
+        <div class="faq-quick-jump">
+          <span style="font-size: 11.5px; color: var(--text-dim); font-weight: 600; margin-right: 4px;">痛点速查：</span>
+          <a href="#faq-1" class="faq-pill-anchor" onclick="openAndScrollTo('faq-1')">#1 H股与民企</a>
+          <a href="#faq-2" class="faq-pill-anchor" onclick="openAndScrollTo('faq-2')">#2 券商二元对立</a>
+          <a href="#faq-3" class="faq-pill-anchor" onclick="openAndScrollTo('faq-3')">#3 遗产税分水岭</a>
+          <a href="#faq-4" class="faq-pill-anchor" onclick="openAndScrollTo('faq-4')">#4 BVI公司避坑</a>
+          <a href="#faq-5" class="faq-pill-anchor" onclick="openAndScrollTo('faq-5')">#5 爱尔兰ETF</a>
+          <a href="#faq-6" class="faq-pill-anchor" onclick="openAndScrollTo('faq-6')">#6 美债退税</a>
+          <a href="#faq-7" class="faq-pill-anchor" onclick="openAndScrollTo('faq-7')">#7 期权税负</a>
+          <a href="#faq-8" class="faq-pill-anchor" onclick="openAndScrollTo('faq-8')">#8 护照伪命题</a>
+          <a href="#faq-9" class="faq-pill-anchor" onclick="openAndScrollTo('faq-9')">#9 中概股分红</a>
+          <a href="#faq-10" class="faq-pill-anchor" onclick="openAndScrollTo('faq-10')">#10 平台货基</a>
+          <a href="#faq-11" class="faq-pill-anchor" onclick="openAndScrollTo('faq-11')">#11 美债ETF遗产税</a>
+        </div>
+        <div>
+          <button class="scale-btn" onclick="toggleAllFaqs(true)">全部展开</button>
+          <button class="scale-btn" onclick="toggleAllFaqs(false)" style="margin-left: 4px;">全部收起</button>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+
+        <div class="faq-card open" id="faq-1">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-1')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 1</span>
+              香港人买 H 股也要交税吗？民营企业和国企的分红税有什么不同？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>这是最容易引起误会的地方！分红税看的是“法定注册地”，而不是看国企还是民企。</strong><br>
+            • <strong>香港本地股（汇丰、港交所）</strong>：注册在香港本地，分红税 <strong>0%</strong>，任何投资人持有都不扣税；<br>
+            • <strong>民营离岸股（腾讯、美团、小米）</strong>：虽然业务在内地，但上市公司注册在<strong>开曼群岛</strong>，非中国居民企业，在香港券商直接持有分红 <strong>0%</strong> 预提税；<br>
+            • <strong>H 股（无论国企还是民营企业！）</strong>：只要公司是在中国大陆境内注册成立的（例如民企<strong>比亚迪股份 01211.HK、长城汽车 02333.HK</strong>，国企<strong>工商银行 01398.HK</strong>），依据国税函〔2008〕897号，派息时一律由上市公司在源头代扣 <strong>10%</strong> 预提税！香港居民持股，凭《中港税收安排》适用 10% 代扣。<strong>民企只要是 H 股架构，绝不免税！</strong><br>
+            • <strong>央企红筹股（中移动、中海油）</strong>：虽在境外注册，但已被国家税务总局依 82 号文认定为境内税收居民企业，派息时视同境内企业代扣 <strong>10%</strong> 预提税。
+            <div class="faq-action-box">
+               避坑法则：香港人或海外华人买港股追求 0% 纯分红现金流，首选香港本地股（汇丰）或开曼离岸民营股（腾讯），避开内地注册的 H 股。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-2">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-2')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 2</span>
+              全球这么多地方开户（香港、新加坡、新西兰、日本、美国），最终结论是不是只需要区分【美国本土券商】和【非美其他地区券商】？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>一半一半——这个洞察抓对了「执行层」，但必须补上「义务层」，否则会把人带进坑里。世界上确实只有两种券商，但它们区分的是「遗产税被执行的难度」，不是「遗产税的有无」。</strong><br>
+            • <strong>在「资产传承与遗产税」上（义务看标的，执行看券商）</strong>：<br>
+              - <strong>义务层（与券商无关）</strong>：美国遗产税按 <strong>IRC §2104 / §2105 + 26 CFR §20.2104-1</strong> 判定资产所在地——美国公司股票属于美国 situs 资产，「irrespective of the location of the certificates」。所以<strong>同样是美股正股，开在香港券商和开在嘉信，纳税义务完全相同</strong>（非美居民免税额仅 $60,000，超出部分 18%~40% 累进，且依 IRC §2102(b) 非美居民统一抵免仅 $13,000）。 executor 的 Form 706-NA 申报义务不因券商属地而豁免。<br>
+              - <strong>执行层（真正的二元对立）</strong>：<strong>美国本土直营券商</strong>受 IRS 直接管辖，继承人取款前券商须依 <strong>§20.6325-1</strong> 取得 Form 5173 完税转让凭证方可解冻，账户实际被「卡死」的概率最高；<strong>非美持牌券商（港/新/新西兰/日）</strong>不受该条直接约束，走本地 Probate 过户，较少被 IRS 前置审查。注意：这是<strong>执行摩擦的差异，不是免税</strong>——没被拦截 ≠ 没有税义务，未申报属于合规风险而非筹划。<br>
+              - <strong>想让义务真正归零的唯一办法是换标的</strong>：爱尔兰 UCITS、非美国公司 ADR、直接持有美国国债（§2105(b)）属非美 situs，不落入美国遗产税网。<br>
+            • <strong>在「日常交易税（资本利得与分红税）」上（非美券商完全无差异）</strong>：<br>
+              国际税收第一铁律是：<strong>税负决定于「投资人税收居所 (Who) + 标的注册地 (What)」，与券商在哪个国家开户无关！</strong> 无论你在香港富途、新加坡老虎、新西兰 Hatch 还是日本乐天证券开户买入美股：大陆人分红统统凭 W-8BEN 扣 10% 协定税率，差价统统 0%；香港/新加坡人分红统统扣 30%，差价统统 0%。券商所在地对日常税负毫无影响。<br>
+            • <strong>在「信息交换 (CRS)」与「自主申报」上（美国不换 CRS，但国内仍有 20% 纳税法定义务）</strong>：<br>
+              - <strong>美国本土直营券商（嘉信理财美版、Firstrade、盈透美国等）</strong>：美国未签署 OECD 共同申报准则（CRS），美国本土券商<strong>绝不向中国税务机关批量自动交换账户资产与利得流水</strong>！但必须明确的事实是：<strong>不交换 CRS ≠ 法律免税！</strong>依据中国《个人所得税法》第 1 条与第 2 条，中国大陆税收居民对全球所得负有法定自行申报纳税义务，境外股票差价利得与未抵扣分红法定税率为 <strong>20%</strong>，纳税人仍须依法主动申报。<br>
+              - <strong>所有非美持牌券商（香港、新加坡、新西兰、日本等）</strong>：全部严格遵循 OECD CRS 准则，每年向非本地居民税籍所属国（如中国国家税务总局）批量自动报送账户年末资产净值与利得收益。
+            <div class="faq-action-box">
+               战略定论：券商二选一解决的是「日常税负无关 + 遗产税执行摩擦」——非美券商确实让身故解冻更顺畅、且全部在 CRS 体系内阳光合规；但遗产税<strong>义务</strong>要靠换标的（UCITS / ADR / 直接持国债）来消除，不存在「换个券商就免税」这回事。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-3">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-3')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 3</span>
+              都说「香港券商买美股就没有美国遗产税」，到底哪里对、哪里错？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>这句话把「不会被当场拦截」说成了「没有税」——前半句是实务真相，后半句是法律误区。</strong><br>
+            • <strong>纳税义务（两种券商下完全相同）</strong>：只要持有美国公司发行的股票/基金份额（美股正股、美国注册 ETF 皆然），非美居民遗产中超过 <strong>$60,000</strong> 的部分即落入美国联邦遗产税，18%~40% 累进，executor 依法应申报 Form 706-NA。这与账户开在哪个法域<strong>无关</strong>（26 CFR §20.2104-1(a)(5)）。<br>
+            • <strong>执行机制（真正的差异所在）</strong>：<strong>美资券商</strong>依 §20.6325-1 在放行非美居民遗产证券前，必须核验 IRS 出具的 <strong>Form 5173 转让凭证</strong>，未核验即放行需承担连带责任——所以账户事实上被冻结，实务处理常以月年计；<strong>香港券商</strong>采用综合街名托管、不受 §20.6325-1 直接约束，身故走香港遗产承办处 Probate，通常不会触发 IRS 前置审查。<br>
+            • <strong>结论的边界</strong>：所以「港券商不被卡死」是对的；「港券商免遗产税」是错的。把执行豁免当筹划依据，等于把合规风险留给家人。
+            <div class="faq-action-box">
+               避坑法则：大资金配置美股正股，两件事分开做——① 开户选非美券商，降低传承执行摩擦；② 标的选非美 situs（UCITS / 外国公司 ADR / 直接持美债），消除遗产税义务本身。两个都做，才叫完整方案。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-4">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-4')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 4</span>
+              为什么开个 BVI 离岸公司炒美股，分红税反而亏惨了？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            许多人以为开 BVI / 开曼公司炒股能全免税，<strong>其实这是一柄双刃剑</strong>。<br>
+            • <strong>损失中美协定红利</strong>：个人持有美股，填报 W-8BEN 可凭《中美税收协定》享受 10% 优惠分红税；但 BVI / 开曼是免税港，与美国没有双边协定，以公司机构开户填报 Form W-8BEN-E 时，<strong>美股分红被美国 IRS 顶格代扣 30%！分红税直接翻了三倍！</strong><br>
+            • <strong>触发 CFC 反避税穿透</strong>：在 CRS 穿透尽调下，仅持有证券的离岸公司属于<strong>消极非金融机构 (Passive NFE)</strong>，必须穿透实际控制人。若实际控制人是中国大陆居民，直接触碰《中国个人所得税法》第 8 条反避税条款，国内税局有权按视同分配追征 20% 个人所得税。
+            <div class="faq-action-box">
+               避坑法则：纯粹为了二级市场炒股，个人切勿盲目设立 BVI 公司；除非资产过千万美元用于配合家族信托阻断遗产税。
+            </div>
+            <p style="font-size:13.5px; color:var(--text-dim); margin-top:8px;">延伸：若你正同步规划香港身份，3,000 万港元投资移民（新CIES）从资格到永居的全流程与避坑清单，见 <a href="immigration.html" style="color:var(--gold); border-bottom:1px dotted var(--gold);">香港投资移民作战手册</a>。</p>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-5">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-5')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 5</span>
+              长期定投标普 500，如何做到分红税砍半且彻底免美国遗产税？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>终极神器：改买爱尔兰注册的 UCITS ETF（代码：CSPX 或 VUAA）。</strong><br>
+            • <strong>分红税锁定 15%</strong>：依据《美爱双边税收协定》，基金底层直接代扣美股分红仅 15%（相较港新居民的 30% 节省一半）；<br>
+            • <strong>累积型（Acc）实现 0 现金分红税</strong>：选择 Accumulating 份额，股息在基金内部自动复利再投资，不派发现金，不触发个人股息应税事件；<br>
+            • <strong>标的注册于爱尔兰（Non-US Situs）</strong>：属非美属地资产，不落入美国联邦遗产税管辖——这才是「连义务一起消除」的做法，而非仅避开执行审查。
+            <div class="faq-action-box">
+               避坑法则：在支持伦敦交易所（LSE）的券商平台，直接以美元买入 CSPX / VUAA，降维打击 SPY / VOO。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-6">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-6')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 6</span>
+              买美债 ETF（如 TLT）被预扣了 30% 分红，能退回来吗？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>可以全额退回！这属于合格利息收入（QII, Qualified Interest Income）。</strong><br>
+            非美居民直接持有美国国债利息是 100% 免税的。虽然美债 ETF 派息时通常先被券商系统统一当成普通股息预扣了 10%~30%，但每年 1~2 月基金公司（如 BlackRock / Vanguard）会正式公布其上一年度的 QII 比例（国债 ETF 通常达 95%~100%）。<br>
+            • <strong>券商自动退税调账</strong>：优质境外券商在次年 2~4 月会启动企业行动重归类（Tax Reclassification），直接将多扣的税款退还到证券账户可用资金中；<br>
+            • <strong>Form 1042-S 核对实务</strong>：这里有两组容易混淆的字段——<br>
+            　　<strong>Box 1「收入代码」(Income Code)</strong>：国债 ETF 的分配应报 <strong>01</strong>（Interest paid by U.S. obligors – general）；若仍被报成 <strong>06</strong>（Dividends paid by U.S. corporations – general），说明券商按普通股息处理了。<br>
+            　　<strong>Box 3a「免税额代码」(Exemption Code)</strong>：QII 的正确代码是 <strong>02</strong>（Exempt under an Internal Revenue Code section, income other than portfolio interest），此时 Box 3b 税率应为 00.00。<br>
+            　　（注：代码 <strong>28</strong> 是「合伙企业分配的非 ECI 收入」，与 QII 毫无关系，不要误引。）<br>
+            　　若结单未自动到账，可凭基金公司 QII 公告联系券商客服发起重新核算补退；券商明确不退的，只能自行申报 1040-NR（非美居民无 SSN 需先申请 ITIN，且 IRS 对含 1042-S 的电子申报支持不佳，通常需纸质申报）。
+            <div class="faq-action-box">
+               避坑法则：美债 ETF 并非真实被征税，重点在于核对每年 3 月前后券商结单中的 QII 自动退税记录与 1042-S 表。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-7">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-7')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 7</span>
+              非美居民炒美股期权，为什么税负极低？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            美股期权交易的是合约权利金差价。在税法属性上，期权买卖差价与行权平仓净收益，<strong>属于纯粹的资本利得（Capital Gains），不属于股息或利息</strong>。因此，只要您是非美税收居民并签署了有效的 W-8BEN，美国国税局依 IRC § 864(b)(2) 对差价完全实行 <strong>0% 来源地征税</strong>。
+            <div class="faq-action-box">
+               避坑法则：期权在美国端无任何预提税，但大额资金仍需遵循母国税法进行合规申报。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-8">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-8')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 8</span>
+              花几十万美元买土耳其或加勒比护照炒股，真的能免税吗？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>这是一个极其普遍的致命伪命题！</strong><br>
+            国际税收的基本原则是**“税收居民管辖权（Tax Residency）”而非“国籍护照管辖权（Nationality）”**。<br>
+            • 就算你拿着土耳其护照，如果你一年有 183 天呆在中国大陆，或者你的习惯性住所、经济利益中心在境内，依据中国税法你<strong>依然是中国税收居民，全球收益法定适用 20% 个税</strong>；<br>
+            • 更要命的是：土耳其税法本身也是<strong>全球征税体制，个人边际税率高达 40%</strong>，且与美分红协定税率为 20%（比中美协定的 10% 还要贵一倍！）。拿一张高税国护照开户不仅不能节税，反而惹来双重税务核查！
+            <div class="faq-action-box">
+               避坑法则：切勿花冤枉钱买护照避税；真正有效的税务筹划是基于居留天数和居住地规则建立真实的低税居民身份。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-9">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-9')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 9</span>
+              在美股买阿里、京东这类中概股，分红要扣美国税吗？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>判断标准只有一条：<u>公司注册在哪里，而不是股票在哪个交易所挂牌。</u></strong><br>
+            • <strong>外国公司（开曼 / 百慕大 / BVI 注册）→ 美国不扣税（0%）</strong>：阿里是开曼群岛豁免公司，京东、拼多多、网易、百度、携程、新东方等绝大多数中概股同理。美国依 IRC §871(a) 只对<strong>美国来源</strong>的股息征预扣税，而开曼公司派息属<strong>外国来源</strong>，美国不征。纳斯达克/纽交所挂牌的只是 ADS（存托凭证），公司本体仍在开曼。阿里 FY2026 股息公告（每股 ADS $1.05）即明确载明「本次股息派发不涉及代扣所得税」。<br>
+            • <strong>例外：在美国注册的中概公司 → 照美股规则扣税</strong>。最典型的是<strong>百胜中国（YUMC）</strong>——它于 2016-04-01 在<strong>美国特拉华州</strong>注册，属美国公司，其股息为美国来源，大陆居民凭 W-8BEN 扣 <strong>10%</strong>，无协定国家/地区则 30%。<br>
+            • <strong>ADR 存托费不是税</strong>：ADS 分红会先扣存托银行的服务费（通常每份 ADS 一两美分，约占股息 0.5%），这是服务费，不是税款，也不能作为「境外已缴税」在中国申报时抵免。<br>
+            • <strong>重要优势</strong>：ADR 是外国公司的股份凭证，<strong>不属于美国 situs 资产</strong>，不落入美国遗产税管辖——这一点与持有美国 ETF（如 TLT/VOO）截然相反。<br>
+            • <strong>但中国这边要全额自付</strong>：美国扣 0，意味着没有任何境外已缴税可抵免，中国税务居民仍须就该项股息按 20% 自行申报。
+            <div class="faq-action-box">
+               避坑法则：买中概股先查 20-F 封面的「Place of incorporation」。开曼注册 → 美国 0%；美国注册（如 YUMC）→ 10%。存托费别当成税。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-10">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-10')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 10</span>
+              券商平台里的「现金宝 / 钱罂」货币基金，分配要扣税吗？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>同样是货币基金，"注册地"决定一切——不要和美国的货币基金 ETF 混为一谈。</strong><br>
+            • <strong>平台现金宝 / 钱罂（富途、老虎等）→ 不扣税</strong>：底层是<strong>香港注册、SFC 认可</strong>的货币市场基金（如高腾微金美元货币基金、易方达（香港）货币市场基金、大成、博时美元货币市场基金等）。两个环节都不扣：① 基金以外国投资者身份收取美国短期国债利息，适用<strong>组合利息豁免（§871(h) / §881(c)）</strong>，美国端 0%；② 香港<strong>不对股息与利息征预扣税</strong>，基金层面亦免香港利得税。因此分配全额到账。<br>
+            • <strong>美国货币基金 ETF（SGOV / BIL / SHV）→ 先扣后退</strong>：属美国注册基金，被视为「股息」发放，需按 QII 规则先扣后退（详见锦囊 6）。<br>
+            • <strong>美国共同基金（SPAXX / VMFXX / SWVXX）</strong>：多数美国券商不让非美居民购买；即使能买，派息会被拆成「股息（扣税）」与「利息（不扣税）」两部分且每月比例不同，处理非常繁琐。<br>
+            • <strong>遗产税差异（关键）</strong>：香港注册基金份额属<strong>非美国 situs 资产</strong>，不计入美国遗产；美国货基 ETF 则是美国公司股份，<strong>计入</strong>。<br>
+            • <strong>中国这边</strong>：香港基金分配对你属「利息、股息、红利所得」，按 20% 申报，且因境外未扣税，<strong>没有可抵免的已缴税</strong>。
+            <div class="faq-action-box">
+               避坑法则：平台现金宝是税务上最干净的现金管理工具之一（美港双端 0 扣税 + 免美国遗产税）。但要留意：部分平台的自动申赎在 CRS 统计中每笔都计入「卖出金额」，年度流水会被放大，建议留存交割记录备用。
+               <br>（注：上述结论依基金结构与两地利得税规则推断，具体税务处理以各基金销售文件及券商确认为准。）
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card open" id="faq-11">
+          <div class="faq-accordion-header" onclick="toggleFaq('faq-11')">
+            <div class="faq-q">
+              <span class="faq-q-badge">锦囊 11</span>
+              买 TLT 这类美国国债 ETF，能免美国遗产税吗？和直接买国债差在哪？
+            </div>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-a">
+            <strong>不能。这是本手册中最容易踩的一个反直觉陷阱：买美国国债 ETF，省了分红税，却把敞口放进了遗产税。</strong><br>
+            • <strong>直接持有美国国债 → 免美国遗产税</strong>：依 IRC <strong>§2105(b)(3)/(b)(4)</strong>，美国国债等合格债务凭证不视为美国境内财产，不计入非美居民的美国应税遗产；同时其利息依 §871(h) 享组合利息豁免，<strong>0% 预扣</strong>。<br>
+            • <strong>持有 TLT（美国注册 ETF）→ 不免</strong>：TLT 是<strong>美国注册投资公司（RIC）的股份</strong>，属美国 situs 资产。曾有一条 §2105(d)「Stock in a RIC」允许按底层资产比例穿透的规则，但该款<strong>第 (3) 项 Termination 已明确规定「不适用于 2011 年 12 月 31 日之后去世的遗产」</strong>，早已失效。因此 TLT 股份<strong>全额</strong>计入美国遗产，$60,000 以上按 18%~40% 累进。<br>
+            • <strong>一句话对比</strong>：直接持债 = 免遗产税 + 0% 预扣 + 无退税扯皮；持 TLT = 分红可退到 0% 但<strong>遗产税敞口全额暴露</strong>；持爱尔兰注册 UCITS 版本（如 IDTL / DTLA）= 底层利息 0% 预扣 + <strong>非美国 situs，免遗产税</strong>，费率还更低（0.07% vs 0.15%）。<br>
+            • <strong>同理适用于所有美国注册 ETF</strong>：VOO、SPY、AGG、SGOV 皆然——它们都是美国公司股份，不是底层资产本身。
+            <div class="faq-action-box">
+               避坑法则：想同时拿到「分红不扣税」和「免美国遗产税」，只有两条路：① 直接持有美国国债；② 买爱尔兰注册的 UCITS 版本。买美国注册的 ETF 拿不到第二个好处，无论你在哪个国家开户。
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Tax Selector Drawer Modal -->
+  <div id="tax-drawer-backdrop" class="tax-drawer-backdrop" onclick="closeTaxDrawer()"></div>
+  <div id="tax-drawer" class="tax-drawer" onclick="event.stopPropagation()">
+    <div class="tax-drawer-header">
+      <div class="tax-drawer-title-group">
+        <span class="tax-drawer-subtitle" id="tax-drawer-subtitle">决策维度配置</span>
+        <h3 class="tax-drawer-title" id="tax-drawer-title">选择投资主体与税籍 (Who)</h3>
+      </div>
+      <button class="tax-drawer-close-btn" onclick="closeTaxDrawer()" aria-label="关闭">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    
+    <div class="tax-drawer-tabs">
+      <button class="drawer-tab-btn active" id="dtab-who" onclick="switchDrawerTab('who')">01 主体税籍</button>
+      <button class="drawer-tab-btn" id="dtab-where" onclick="switchDrawerTab('where')">02 券商属地</button>
+      <button class="drawer-tab-btn" id="dtab-what" onclick="switchDrawerTab('what')">03 交易标的</button>
+    </div>
+
+    <div class="tax-drawer-body">
+      <!-- Panel Who -->
+      <div id="dpanel-who" class="drawer-panel active">
+        <div class="segmented-switch" style="margin-bottom: 14px;">
+          <button class="seg-btn active" id="seg-indiv" onclick="setEntityType('individual')">个人投资者</button>
+          <button class="seg-btn" id="seg-corp" onclick="setEntityType('corporate')">离岸公司实体 (BVI/开曼)</button>
+        </div>
+        <div id="panel-individual" class="item-list"></div>
+        <div id="panel-corporate" class="hidden">
+          <div class="list-row-card active" style="cursor: default;">
+            <div class="list-row-left">
+              <span class="flag-badge">BVI</span>
+              <div>
+                <div class="list-row-name">离岸免税公司 (BVI / 开曼公司)</div>
+                <div class="list-row-sub">机构账户 · 填报 W-8BEN-E · 独立法人阻断遗产税</div>
+              </div>
+            </div>
+            <div class="check-mark" style="background:var(--gold);border-color:var(--gold);color:#FFF;">✓</div>
+          </div>
+          <div class="entity-panel">
+            <div class="entity-field-title">穿透监管：背后实际控制人 (UBO) 税籍</div>
+            <select id="corp-ubo-select" class="entity-select" onchange="onUboChange(this.value)">
+              <option value="cn">中国大陆居民（受控外国企业 CFC 穿透 · 警惕 20% 个税）</option>
+              <option value="hk_sg">香港或新加坡居民（无 CFC 法律穿透 · 利润留存免税）</option>
+              <option value="us">美国税收居民（触发 Subpart F 规则 · 最高 37% 穿透征税）</option>
+            </select>
+            <div style="font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.4;">
+              注：离岸公司在券商开立机构账户时，受 CRS / FATCA 尽调穿透识别最终自然人控制人。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Where -->
+      <div id="dpanel-where" class="drawer-panel">
+        <div class="item-list" id="broker-list"></div>
+      </div>
+
+      <!-- Panel What -->
+      <div id="dpanel-what" class="drawer-panel">
+        <div class="item-list" id="asset-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <strong>【合规与专业免责声明】</strong><br>
+        本手册基于美国《国内税收法典》（IRC §871、§881、§2104、§2105、§2101 及 26 CFR §20.2104-1、§20.6325-1）、IRS Form 1042-S 填报说明、中国《个人所得税法》及其实施条例、国税函〔2008〕897号、国税发〔2009〕82号、国税函〔2011〕348号、财税〔2016〕127号、财政部 税务总局公告 2026 年第 27 号、香港《税务条例》及相关双边税收协定与安排之公开文件整理。<strong>资料核对日期：2026-10-26。</strong><br>
+        ⚠️ <strong>税务规则会变动</strong>（例如 2026-09-01 生效的外籍个人股息 20% 新政、OBBBA 自 2026 年起调整的美国遗产税免税额），具体适用请以最新官方公告为准。工具内所示测算数据与实务分析仅供专业投资者策略推演与跨境架构认知参考，绝不构成任何形式的税务申报承诺、避税筹划方案或具体法律意见。涉及具体投资与税务申报，请务必向具当地执业资质的注册会计师（CPA）或涉税法律顾问独立咨询。
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 马一喵 · All Rights Reserved</span>
+        <span class="footer-dot">·</span>
+        <span>配置为纲 · 守护财富</span>
+        <span class="footer-dot">·</span>
+        <a href="index.html" style="color:inherit; text-decoration:none; opacity:0.85;">返回官网首页</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    // =======================================================
+    // DATA MODEL (Clean separation of Who, Where, What)
+    // =======================================================
+
+    // 1. Natural Person Identities (Who)
+    const INDIVIDUALS = [
+      { id: 'cn', flag: '<span class="flag-badge">CN</span>', name: '中国大陆居民', sub: '全球征税 · 20%利得 · 10%中美协定分红' },
+      { id: 'hk', flag: '<span class="flag-badge">HK</span>', name: '中国香港居民', sub: '属地征税 · 0%利得 · 30%美股分红' },
+      { id: 'sg', flag: '<span class="flag-badge">SG</span>', name: '新加坡居民', sub: '属地征税 · 0%利得 · 30%美股分红' },
+      { id: 'us', flag: '<span class="flag-badge">US</span>', name: '美国税收居民 (US Person)', sub: '全球征税 · 最高37% · 警惕PFIC' },
+      { id: 'ca', flag: '<span class="flag-badge">CA</span>', name: '加拿大居民', sub: '资本利得 50% 纳入计税 · 无美国遗产税风险' },
+      { id: 'au', flag: '<span class="flag-badge">AU</span>', name: '澳大利亚居民', sub: '持有超1年享 50% CGT 折扣' },
+      { id: 'jp', flag: '<span class="flag-badge">JP</span>', name: '日本税收居民', sub: '申告分离课税 20.315%' },
+      { id: 'nz', flag: '<span class="flag-badge">NZ</span>', name: '新西兰居民', sub: 'FIF境外基金规则 · 5%核定收益' },
+      { id: 'tr', flag: '<span class="flag-badge">TR</span>', name: '土耳其居民 (小国代表)', sub: '全球征税 · 边际最高40%' }
+    ];
+
+    // 2. Brokerage Booking Jurisdictions (Where)
+    const BROKERS = [
+      { 
+        id: 'hk_broker', 
+        icon: '<span class="flag-badge">HK</span>', 
+        name: '香港持牌券商 (SFC 监管)', 
+        sub: '富途/老虎/长桥/耀才/辉立 · 综合街名托管 (本地 Probate，较少触发 5173)' 
+      },
+      { 
+        id: 'us_direct', 
+        icon: '<span class="flag-badge">US</span>', 
+        name: '美国本土直营券商 (SEC / IRS 监管)', 
+        sub: '嘉信理财/Firstrade/盈透美国 · 无CRS/自主申报 · 强制5173完税凭证' 
+      },
+      { 
+        id: 'sg_broker', 
+        icon: '<span class="flag-badge">SG</span>', 
+        name: '新加坡持牌券商 (MAS 监管)', 
+        sub: '富途SG/盛宝新加坡/辉立 · 综合托管 (走新加坡本地继承 0% 遗产税)' 
+      },
+      { 
+        id: 'nz_broker', 
+        icon: '<span class="flag-badge">NZ</span>', 
+        name: '新西兰持牌券商 (FMA 监管)', 
+        sub: 'Hatch/Sharesies/盈透新西兰 · 综合托管 (新西兰1992年已废除遗产税 0%)' 
+      },
+      { 
+        id: 'jp_broker', 
+        icon: '<span class="flag-badge">JP</span>', 
+        name: '日本持牌券商 (FSA 监管)', 
+        sub: '野村/乐天证券/SBI/IBSJ · 综合托管 (非日税民走本地继承 0% 遗产税)' 
+      }
+    ];
+
+    // 3. Asset Classes (What) - Categorized cleanly
+    const ASSETS = [
+      // Hong Kong Stocks Group
+      { id: 'hk_local', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="22.01"/><line x1="15" y1="22" x2="15" y2="22.01"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/></svg></span>', group: '港股资产', name: '港股香港本地股', sub: '汇丰/友邦/港交所/长和 · 0% 预提税' },
+      { id: 'hk_pchip', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>', group: '港股资产', name: '港股民营离岸股 (P筹股)', sub: '腾讯/美团/小米/阿里 · 开曼注册 · 0% 预提税' },
+      { id: 'hk_h', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="12 3 2 10 22 10 12 3"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg></span>', group: '港股资产', name: '港股 H 股 (国企与民企)', sub: '工行/中石化/比亚迪01211 · 内地注册 · 代扣 10% 预提税' },
+      { id: 'hk_redchip', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>', group: '港股资产', name: '港股央企红筹股', sub: '中移动/中海油/华润 · 认定居民企业 · 代扣 10% 预提税' },
+
+      { id: 'hk_cash_fund', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-3h12l2 3"/><circle cx="12" cy="13" r="2.2"/></svg></span>', group: '港股资产', name: '平台现金宝 / 货币基金', sub: '富途现金宝 / 老虎钱罂 · 香港注册基金' },
+
+      // US Stocks & ETFs Group
+      { id: 'us_stock', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>', group: '美股及海外资产', name: '美股普通股 (正股)', sub: '苹果/微软/英伟达等美国本土企业' },
+      { id: 'ireland_etf', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>', group: '美股及海外资产', name: '爱尔兰 UCITS ETF', sub: 'CSPX / VUAA (标普500累积型 · 15%分红 · 0%遗产税)' },
+      { id: 'us_adr_cayman', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>', group: '美股及海外资产', name: '美股中概 ADR', sub: '阿里/拼多多 (开曼注册 · 0%分红税 · 0%遗产税)' },
+      { id: 'us_adr_tw', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>', group: '美股及海外资产', name: '美股台企 ADR', sub: '台积电 TSM (台湾代扣 21% 股息税)' },
+      { id: 'us_treasury', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="1.5"/><circle cx="12" cy="12" r="2.2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg></span>', group: '美股及海外资产', name: '直接持有美国国债', sub: 'T-Bill / Note / Bond · 利息 0% 预扣 · 非美 situs 免遗产税' },
+      { id: 'us_mmf', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>', group: '美股及海外资产', name: '美国货币基金 ETF', sub: 'SGOV / BIL / SHV · 先扣后按 QII 退 · 仍属美国资产' },
+      { id: 'us_reit', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18M13 7h8v4h-8"/></svg></span>', group: '美股及海外资产', name: '美股 REITs', sub: '标杆商业地产信托 (强制顶格扣 30%)' },
+      { id: 'us_bond_etf', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span>', group: '美股及海外资产', name: '美债 ETF', sub: 'TLT / SHY (享 QII 免税退税)' },
+      { id: 'us_options', icon: '<span class="icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>', group: '美股及海外资产', name: '美股期权', sub: '买卖权利金差价 (美方 0% 征税)' }
+    ];
+
+    // =======================================================
+    // STATE ENGINE
+    // =======================================================
+    let currentEntityType = 'individual'; // 'individual' or 'corporate'
+    let currentIndividualId = 'cn';
+    let currentCorpUbo = 'cn';
+    let currentBrokerId = 'hk_broker';
+    let currentAssetId = 'us_stock';
+
+    // Switch Top Tabs
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = btnEl || (typeof event !== 'undefined' && event.currentTarget);
+      if (activeBtn && activeBtn.classList) activeBtn.classList.add('active');
+
+      document.getElementById('view-simulator').classList.add('hidden');
+      document.getElementById('view-hk-deepdive').classList.add('hidden');
+      document.getElementById('view-matrix').classList.add('hidden');
+      document.getElementById('view-playbook').classList.add('hidden');
+
+      if (tabId === 'simulator') document.getElementById('view-simulator').classList.remove('hidden');
+      if (tabId === 'hk-deepdive') document.getElementById('view-hk-deepdive').classList.remove('hidden');
+      if (tabId === 'matrix') document.getElementById('view-matrix').classList.remove('hidden');
+      if (tabId === 'playbook') document.getElementById('view-playbook').classList.remove('hidden');
+    }
+
+    // Toggle Entity Type: Individual vs Corporate
+    function setEntityType(type) {
+      currentEntityType = type;
+      if (type === 'individual') {
+        document.getElementById('seg-indiv').classList.add('active');
+        document.getElementById('seg-corp').classList.remove('active');
+        document.getElementById('panel-individual').classList.remove('hidden');
+        document.getElementById('panel-corporate').classList.add('hidden');
+      } else {
+        document.getElementById('seg-corp').classList.add('active');
+        document.getElementById('seg-indiv').classList.remove('active');
+        document.getElementById('panel-corporate').classList.remove('hidden');
+        document.getElementById('panel-individual').classList.add('hidden');
+      }
+      renderDiagnostic();
+    }
+
+    function onUboChange(val) {
+      currentCorpUbo = val;
+      renderDiagnostic();
+    }
+
+    // Render Left Selection Lists
+    function renderSelectors() {
+      // 1. Individual List
+      const indivContainer = document.getElementById('panel-individual');
+      indivContainer.innerHTML = INDIVIDUALS.map(item => `
+        <div class="list-row-card ${item.id === currentIndividualId ? 'active' : ''}" onclick="selectIndividual('${item.id}')">
+          <div class="list-row-left">
+            <span class="list-row-icon">${item.flag}</span>
+            <div>
+              <div class="list-row-name">${item.name}</div>
+              <div class="list-row-sub">${item.sub}</div>
+            </div>
+          </div>
+          <div class="check-mark">${item.id === currentIndividualId ? '✓' : ''}</div>
+        </div>
+      `).join('');
+
+      // 2. Broker List
+      const brokerContainer = document.getElementById('broker-list');
+      brokerContainer.innerHTML = BROKERS.map(item => `
+        <div class="list-row-card ${item.id === currentBrokerId ? 'active' : ''}" onclick="selectBroker('${item.id}')">
+          <div class="list-row-left">
+            <span class="list-row-icon">${item.icon}</span>
+            <div>
+              <div class="list-row-name">${item.name}</div>
+              <div class="list-row-sub">${item.sub}</div>
+            </div>
+          </div>
+          <div class="check-mark">${item.id === currentBrokerId ? '✓' : ''}</div>
+        </div>
+      `).join('');
+
+      // 3. Asset List (Grouped by HK vs US/Overseas)
+      const assetContainer = document.getElementById('asset-list');
+      let assetHtml = '';
+      let lastGroup = '';
+      ASSETS.forEach(item => {
+        if (item.group !== lastGroup) {
+          assetHtml += `<div class="group-divider">${item.group === '港股资产' ? '港股四大板块' : '美股与海外标的'}</div>`;
+          lastGroup = item.group;
+        }
+        assetHtml += `
+          <div class="list-row-card ${item.id === currentAssetId ? 'active' : ''}" onclick="selectAsset('${item.id}')">
+            <div class="list-row-left">
+              <span class="list-row-icon">${item.icon}</span>
+              <div>
+                <div class="list-row-name">${item.name}</div>
+                <div class="list-row-sub">${item.sub}</div>
+              </div>
+            </div>
+            <div class="check-mark">${item.id === currentAssetId ? '✓' : ''}</div>
+          </div>
+        `;
+      });
+      assetContainer.innerHTML = assetHtml;
+    }
+
+    function selectIndividual(id) {
+      currentIndividualId = id;
+      renderSelectors();
+      renderDiagnostic();
+      setTimeout(closeTaxDrawer, 150);
+    }
+
+    function selectBroker(id) {
+      currentBrokerId = id;
+      renderSelectors();
+      renderDiagnostic();
+      setTimeout(closeTaxDrawer, 150);
+    }
+
+    function selectAsset(id) {
+      currentAssetId = id;
+      renderSelectors();
+      renderDiagnostic();
+      setTimeout(closeTaxDrawer, 150);
+    }
+
+    // Drawer Control Functions
+    function openTaxDrawer(step) {
+      const drawer = document.getElementById('tax-drawer');
+      const backdrop = document.getElementById('tax-drawer-backdrop');
+      if (!drawer || !backdrop) return;
+      switchDrawerTab(step || 'who');
+      drawer.classList.add('active');
+      backdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTaxDrawer() {
+      const drawer = document.getElementById('tax-drawer');
+      const backdrop = document.getElementById('tax-drawer-backdrop');
+      if (drawer) drawer.classList.remove('active');
+      if (backdrop) backdrop.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function switchDrawerTab(step) {
+      document.querySelectorAll('.drawer-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.drawer-panel').forEach(p => p.classList.remove('active'));
+      
+      const tabBtn = document.getElementById(`dtab-${step}`);
+      const panel = document.getElementById(`dpanel-${step}`);
+      const title = document.getElementById('tax-drawer-title');
+      const subtitle = document.getElementById('tax-drawer-subtitle');
+      
+      if (tabBtn) tabBtn.classList.add('active');
+      if (panel) panel.classList.add('active');
+      
+      if (step === 'who') {
+        if (title) title.innerText = '选择投资主体与税籍 (Who)';
+        if (subtitle) subtitle.innerText = '维度 01';
+      } else if (step === 'where') {
+        if (title) title.innerText = '选择券商账户属地 (Where)';
+        if (subtitle) subtitle.innerText = '维度 02';
+      } else if (step === 'what') {
+        if (title) title.innerText = '选择投资交易标的 (What)';
+        if (subtitle) subtitle.innerText = '维度 03';
+      }
+    }
+
+    // =======================================================
+    // COMPLETE & ACCURATE TAX DIAGNOSTIC CALCULATION ENGINE
+    // =======================================================
+    function renderDiagnostic() {
+      // Find Objects
+      const broker = BROKERS.find(b => b.id === currentBrokerId);
+      const asset = ASSETS.find(a => a.id === currentAssetId);
+
+      let whoLabel = "";
+      if (currentEntityType === 'individual') {
+        const indiv = INDIVIDUALS.find(i => i.id === currentIndividualId);
+        whoLabel = `${indiv.name} (${indiv.id.toUpperCase()})`;
+      } else {
+        const uboText = currentCorpUbo === 'cn' ? '大陆实控' : (currentCorpUbo === 'hk_sg' ? '港新实控' : '美籍实控');
+        whoLabel = `离岸免税公司 (${uboText})`;
+      }
+
+      // Update Breadcrumbs Ribbon
+      document.getElementById('ribbon-who').innerText = whoLabel;
+      document.getElementById('ribbon-where').innerText = broker.name.split(' ')[0];
+      document.getElementById('ribbon-what').innerText = asset.name.split(' ')[0];
+
+      // Update 3-Row List Selector Display
+      const selWho = document.getElementById('sel-who-display');
+      if (selWho) {
+        if (currentEntityType === 'individual') {
+          const indiv = INDIVIDUALS.find(i => i.id === currentIndividualId);
+          selWho.innerText = `${indiv.name} · ${indiv.sub.split(' · ')[0]}`;
+        } else {
+          const uboText = currentCorpUbo === 'cn' ? '大陆实控' : (currentCorpUbo === 'hk_sg' ? '港新实控' : '美籍实控');
+          selWho.innerText = `离岸免税公司 (${uboText}) · 阻断遗产税`;
+        }
+      }
+      const selWhere = document.getElementById('sel-where-display');
+      if (selWhere) {
+        selWhere.innerText = `${broker.name}`;
+      }
+      const selWhat = document.getElementById('sel-what-display');
+      if (selWhat) {
+        selWhat.innerText = `${asset.name} · ${asset.sub.split(' · ')[0]}`;
+      }
+
+      // Classification Flags
+      const isHkStock = ['hk_local', 'hk_pchip', 'hk_h', 'hk_redchip'].includes(asset.id);
+      const isUsStock = ['us_stock', 'us_reit'].includes(asset.id);
+      const isIrelandEtf = asset.id === 'ireland_etf';
+      const isBondEtf = asset.id === 'us_bond_etf';
+      const isOptions = asset.id === 'us_options';
+      const isAdrCayman = asset.id === 'us_adr_cayman';
+      const isAdrTw = asset.id === 'us_adr_tw';
+
+      // Output Holders
+      let capGainVal = "";
+      let capGainDesc = "";
+      let capGainTag = "green";
+
+      let divVal = "";
+      let divDesc = "";
+      let divTag = "green";
+
+      let estateVal = "绝对安全 · 0% 遗产税";
+      let estateDesc = "";
+      let estateTag = "green";
+      let isEstateRed = false;
+
+      let compVal = "CRS 涉税信息自动交换管辖";
+      let compDesc = "";
+      let compTag = "blue";
+      let compTagText = "CRS 自动交换";
+      let compCardClass = "info";
+
+      let takeaway = "";
+
+      // ----------------------------------------------------
+      // 1. ESTATE & INHERITANCE TAX (SITUS IS THE ONLY TEST)
+      //    关键：美国遗产税看「资产 situs」，不看「券商属地」。
+      //    26 CFR §20.2104-1(a)(5)：美国公司股票为美国资产，
+      //    "irrespective of the location of the certificates"。
+      // ----------------------------------------------------
+      const BROKER_CN = {
+        hk_broker: '香港持牌券商', sg_broker: '新加坡持牌券商',
+        nz_broker: '新西兰持牌券商', jp_broker: '日本持牌券商',
+        us_direct: '美国本土直营券商'
+      };
+      const brokerName = BROKER_CN[currentBrokerId] || '该券商';
+
+      // 非美 situs 资产（法律上不计入美国遗产）
+      const isNonUsSitus = isHkStock || isIrelandEtf || isAdrCayman ||
+                           isAdrTw || asset.id === 'us_treasury' ||
+                           asset.id === 'hk_cash_fund';
+
+      if (currentEntityType === 'corporate') {
+        estateVal = "0% 遗产税 (法人主体阻断)";
+        estateDesc = "投资者持有境外离岸公司股权，而非直接持有底层上市公司股票。个人离世不影响离岸公司法人存续，有效阻断美国联邦遗产税（IRC § 2101）管辖。";
+        estateTag = "green";
+        isEstateRed = false;
+      } else if (isNonUsSitus) {
+        estateVal = "0% 遗产税 (非美 situs 资产)";
+        if (isHkStock) {
+          estateDesc = "港股上市公司股票为非美国属地资产（发行人为香港/开曼/百慕大/内地公司），不落入美国联邦遗产税管辖，与券商开户地无关。";
+        } else if (asset.id === 'us_treasury') {
+          estateDesc = "直接持有的美国国债适用 IRC §2105(b)(3)/(b)(4)：其利息本可享组合利息豁免，故该债务凭证本身不视为美国境内财产，不征美国遗产税。注意：这是「直接持债」才有的待遇。";
+        } else if (asset.id === 'hk_cash_fund') {
+          estateDesc = "香港注册的货币市场基金份额，属于非美国属地资产，不落入美国联邦遗产税管辖。";
+        } else if (isAdrTw) {
+          estateDesc = "台湾企业 ADR 属非美国公司股份凭证，非美国属地资产，不征美国遗产税。";
+        } else {
+          estateDesc = "基金注册地在爱尔兰或开曼群岛，法律性质为非美国属地财产（Non-US Situs），不适用美国联邦遗产税。";
+        }
+        estateTag = "green";
+        isEstateRed = false;
+      } else {
+        // 美国 situs 资产：美股正股 / REIT / 美国 ETF（含美债 ETF、货基 ETF）
+        const isUsDirect = currentBrokerId === 'us_direct';
+        estateVal = "美国 situs 资产 · 免税额仅 $60,000";
+        estateDesc = "【法律义务】该标的为美国属地资产（美国公司股票，或注册于美国的 ETF/基金份额，26 CFR §20.2104-1(a)(5)：irrespective of the location of the certificates）。非美居民免税额仅 $60,000，超出部分按 18%~40% 累进征美国遗产税。" +
+          (asset.id === 'us_bond_etf' || asset.id === 'us_mmf'
+            ? "⚠️ 常见误区：直接持有美国国债免遗产税（§2105(b)(3)），但持有「美国注册的债券 ETF / 货币基金 ETF」是持有美国公司股份，§2105(d) 的 RIC 穿透规则已于 2011-12-31 终止，故不免。"
+            : "") +
+          "【执行实务】" + (isUsDirect
+            ? "美资券商受 §20.6325-1 直接约束，须凭 IRS Form 5173 转让证明方可解冻，实际被前置审查的概率最高。"
+            : "非美券商不受 §20.6325-1 直接约束，实践中较难被前置审查——但这只是执行路径差异，纳税义务并未免除。") +
+          "【正解】换标的，而非只换券商：改持爱尔兰 UCITS、非美国公司 ADR、或直接持有美国国债。";
+        // 美资券商：义务成立 + 执行最严 → 红色告警；非美券商：义务仍成立但执行较宽松 → 琥珀色
+        estateTag = isUsDirect ? "red" : "amber";
+        isEstateRed = isUsDirect;
+      }
+
+      // ----------------------------------------------------
+      // 2. CAPITAL GAINS TAX (BUY / SELL SPREAD)
+      // ----------------------------------------------------
+      if (isHkStock) {
+        // Hong Kong Stock Capital Gains
+        if (currentEntityType === 'corporate') {
+          capGainVal = "0% (香港无资本利得税 · 离岸 0%)";
+          capGainDesc = "香港联交所买卖股票不征收资本利得税（仅买卖双方各收 0.1% 股票印花税）；BVI / 开曼本地税率亦为 0%。";
+          capGainTag = "green";
+        } else {
+          const id = currentIndividualId;
+          if (id === 'hk' || id === 'sg') {
+            capGainVal = "0% (港交所免征 · 港新属地免税)";
+            capGainDesc = "香港联交所不征资本利得税；香港及新加坡实行属地税制，个人买卖港股收益 100% 免税。";
+            capGainTag = "green";
+          } else if (id === 'cn') {
+            capGainVal = "0% (港方免征) / 20% (国内法定义务)";
+            capGainDesc = "香港端不征资本利得税；依据中国《个人所得税法》境外财产转让所得，法定义务为自行申报汇算 20%（境外券商端不代扣）。";
+            capGainTag = "green";
+          } else if (id === 'us') {
+            capGainVal = "最高 37% (短) / 20% (长) + 3.8% NIIT";
+            capGainDesc = "美籍人士全球收益纳税。注意：持有港股个股通常不按 PFIC 处理，但若购买香港 ETF（如盈富基金 2800.HK）则直接引爆 PFIC 惩罚税！";
+            capGainTag = "red";
+          } else {
+            capGainVal = "0% (港方免征) / 依母国法定申报";
+            capGainDesc = "香港端完全不征资本利得税；投资人依据税收居所国法律申报个人资本利得。";
+            capGainTag = "green";
+          }
+        }
+      } else {
+        // US & Overseas Securities Capital Gains
+        if (currentEntityType === 'corporate') {
+          capGainVal = "0% (美方自营免税 · 离岸 0%)";
+          capGainDesc = "离岸公司买卖美股，依美国税法 IRC § 864(b)(2) 自营安全港免税；离岸免税港本地免税。";
+          capGainTag = "green";
+        } else {
+          const id = currentIndividualId;
+          if (id === 'cn') {
+            capGainVal = "0% (美方免税) / 20% (国内法定义务)";
+            capGainDesc = "美国自营安全港免税；中国根据《个人所得税法》第 2 条财产转让所得，海外买卖差价法定义务为自行汇算申报 20%。";
+            capGainTag = "green";
+          } else if (id === 'hk' || id === 'sg') {
+            capGainVal = "0% (美方免税 · 本地免税)";
+            capGainDesc = "美国端依自营安全港 0% 征税；香港与新加坡均为属地税制，个人海外股票差价利得 0% 免税。（注意：资本利得免税与股息预扣税是两回事——港新居民的美股股息仍被扣 30%）";
+            capGainTag = "green";
+          } else if (id === 'us') {
+            capGainVal = "最高 37% (短) / 20% (长) + 3.8% NIIT";
+            capGainDesc = "美国全球征税体制，区分短期与长期利得，高收入加征净投资收入税。";
+            capGainTag = "red";
+          } else if (id === 'ca') {
+            capGainVal = "50% 计入收入申报";
+            capGainDesc = "加拿大现行的资本利得纳入率（inclusion rate）为 50%：即利得的一半计入应税所得，再按边际税率计征。2024 年预算曾提议自 2025-06-25 起把 25 万加元以上部分的纳入率提高至 66.67%，但该方案已两度延期、最终于 2025-03-21 被政府正式取消，现行仍为统一的 50%，且不再有 25 万加元分档。另须警惕美元兑加币升值带来的汇率「虚假利得」。";
+            capGainTag = "amber";
+          } else if (id === 'au') {
+            capGainVal = "超1年享 50% CGT 折扣";
+            capGainDesc = "持有资产超过 12 个月出售享受 50% CGT 折扣（应税利得减半），剩余 50% 并入个人边际税率计征。";
+            capGainTag = "green";
+          } else if (id === 'jp') {
+            capGainVal = "申告分离课税 20.315%";
+            capGainDesc = "日本对上市股票利得实行所得税 15% + 住民税 5% + 复兴特别税 0.315%。";
+            capGainTag = "amber";
+          } else if (id === 'tr') {
+            capGainVal = "综合所得最高 40%";
+            capGainDesc = "土耳其全球征税，境外股票差价并入年度所得按 15%~40% 累进计征。";
+            capGainTag = "red";
+          } else {
+            capGainVal = "0% (美方免税) / 依母国申报";
+            capGainDesc = "美国端依自营安全港免税，母国依当地税法计征。";
+            capGainTag = "green";
+          }
+        }
+      }
+
+      // ----------------------------------------------------
+      // 3. DIVIDEND WITHHOLDING TAX (THE CRITICAL DIVIDE)
+      // ----------------------------------------------------
+      if (asset.id === 'hk_local') {
+        // Hong Kong Local Companies (HSBC, AIA, HKEX)
+        divVal = "0% (香港免征预提税)";
+        divDesc = "香港本地税法对股息免征预提所得税。无论是香港税收居民、大陆个人还是离岸控股实体，派息时均全额到账。";
+        divTag = "green";
+        if (currentBrokerId === 'us_direct') {
+          takeaway = "汇丰、港交所等香港本地股分红免征预提税；但注意美国纯本土零售券商通常不支持直接买卖香港联交所正股，且账户受美国 IRS 直接管辖。";
+        } else {
+          takeaway = `汇丰、港交所、友邦等香港本地股分红免征预提税，在非美持牌券商（${broker.name.split(' ')[0]}）直接持有无代扣折损，适宜搭建离岸稳健现金流组合。`;
+        }
+
+      } else if (asset.id === 'hk_pchip') {
+        // Private Overseas Companies (Tencent, Meituan, Xiaomi, Alibaba)
+        divVal = "0% (开曼注册离岸民企)";
+        divDesc = "腾讯、美团、阿里巴巴等核心民营企业注册于开曼群岛，非中国境内注册实体，且未被认定为境内居民企业。在境外券商直接持有，派息免征预提税。";
+        divTag = "green";
+        if (currentBrokerId === 'us_direct') {
+          takeaway = "腾讯、阿里等开曼注册离岸民企在境外持有免征预提税；但注意美国本土券商账户身故仍存在 5173 冻结风险，且多数美资零售券商仅支持美股 ADR（如 TCEHY）。";
+        } else {
+          takeaway = "开曼注册民营企业在境外券商直接持有享受 0% 预提税；相较通过 A 股港股通买入被代扣 20% 红利税，具备直接持股的税负确定性。";
+        }
+
+      } else if (asset.id === 'hk_h') {
+        // H-Shares (ICBC, Sinopec, BYD 01211) — 需按「股东身份 × 企业性质」两刀切
+        divVal = "企业 10% ／ 个人视企业性质";
+        divDesc = "① 非居民企业股东：10% 企业所得税（国税函〔2008〕897号）；② 非外商投资企业的 H 股 + 非居民个人：10% 简化扣缴（国税函〔2011〕348号，视同享协定待遇）；③ 外商投资股份公司的 H 股 + 外籍个人：2026-09-01 前依财税字〔1994〕20号第二条第(八)项暂免（0%），之后改按 20%（财政部税务总局公告 2026年第27号），符合协定条件者按协定税率；④ 内地个人经港股通：20%（财税〔2016〕127号）。";
+        divTag = "amber";
+        takeaway = "H 股不是「一律 10%」。897号管企业所得税、348号管个人所得税，两者不可混为一谈；2026-09-01 起外商投资股份公司的外籍个人股东由 0% 变为 20%，这是近十年 H 股分红税务最大的一次变动。持有前请查该公司最新派息公告中的「代扣所得税信息」。";
+
+      } else if (asset.id === 'hk_redchip') {
+        // Red Chips (China Mobile, CNOOC, Unicom, CR Beer)
+        divVal = "非居民企业 10% / 自然人 0%";
+        divDesc = "央企红筹依据国税发〔2009〕82号被认定为「境外注册中资控股居民企业」，视同境内企业。但代扣义务只针对非居民「企业」股东：中国移动、中国海洋石油、中国联通等派息公告均载明「非居民企业股东代扣 10% 企业所得税，自然人持有人则不代扣个人所得税」；华润啤酒 2026-03 公告直接载明「代扣所得税不适用」。";
+        divTag = "green";
+        takeaway = "以自然人身份持有央企红筹，分红实际是 0% 预提税——这是港股高股息策略中最被低估的一条。⚠️ 经港股通买入口径不同：中国移动公告称港股通投资者按非居民企业处理（10%），与财税〔2016〕127号对非 H 股由中登按 20% 代扣的规定存在张力，请以具体公司每期派息公告为准。";
+
+      } else if (asset.id === 'us_stock') {
+        // US Native Common Stock (NVDA, AAPL, MSFT)
+        if (currentEntityType === 'corporate') {
+          divVal = "30% (W-8BEN-E 顶格代扣)";
+          divDesc = "离岸免税港实体与美国未签署双边协定，以机构账户填报 W-8BEN-E 时，美股普通股分红由美国 IRS 顶格代扣 30%。";
+          divTag = "red";
+          takeaway = "离岸公司持有美股可阻断个人遗产税，但普通股分红适用 30% 顶格代扣；配置策略上更适宜低息或成长型标的。";
+        } else {
+          const id = currentIndividualId;
+          if (id === 'cn') {
+            divVal = "10% (中美协定优惠代扣)";
+            divDesc = "凭填报 W-8BEN 享《中美税收协定》第10条优惠，券商派息时代扣 10%；中国法定股息税率 20%，依据《个人所得税法》第 7 条已扣美税可依法申请抵免，国内理论补差 10%。";
+            divTag = "green";
+            if (currentBrokerId === 'us_direct') {
+              takeaway = "大陆居民通过美国本土直营券商持有美股超 6 万美元，身故面临最高 40% 联邦遗产税与 5173 完税凭证要求。此外美国本土券商不参与 CRS 自动交换，但依中国《个人所得税法》，纳税人仍负有 20% 境外投资所得自主申报纳税的法定义务。";
+            } else {
+              takeaway = `大陆居民通过非美持牌券商（${broker.name.split(' ')[0]}）配置美股，分红凭中美协定享受 10% 优惠税率。⚠️ 遗产税一项请注意：该标的属美国 situs 资产，纳税义务并不因券商属地而免除——非美券商只是较少触发 IRS 5173 前置审查。正解是改持非美 situs 标的（爱尔兰 UCITS / 非美 ADR / 直接持美国国债）。`;
+            }
+          } else if (id === 'hk') {
+            divVal = "30% (无美港税收协定)";
+            divDesc = "香港与美国未签署所得税协定（只有税务资料交换协定），适用美国法定 30% 顶格代扣。";
+            divTag = "red";
+            takeaway = "香港居民买美股正股分红被扣 30%，税负是大陆居民的三倍；若注重股息现金流，可考虑改选爱尔兰注册之 UCITS ETF（底层预扣降至 15%）。";
+          } else if (id === 'sg') {
+            divVal = "30% (无美新税收协定)";
+            divDesc = "新加坡与美国之间至今没有所得税条约，新加坡居民取得美国来源股息适用 30% 法定顶格税率，无法申请协定减免。";
+            divTag = "red";
+            takeaway = "⚠️ 常见误传：不少资料把新加坡归入「15% 协定」档，这是错的——美新无条约，就是 30%。新加坡居民若追求美股敞口，应优先考虑爱尔兰注册 UCITS ETF。";
+          } else if (id === 'us') {
+            divVal = "普通股息最高 37% / 合格股息 20%";
+            divDesc = "全额计入 1040 表汇总申报个人所得税。";
+            divTag = "red";
+            takeaway = "美国纳税人须留意持股期限超过 60 天以符合合格股息（Qualified Dividends）资格，适用 15%~20% 优惠税率。";
+          } else if (id === 'jp') {
+            divVal = "10% (美日协定组合税率)";
+            divDesc = "依《美日所得税条约》第 10 条：组合投资者的股息预扣上限为 10%；若为持有 10% 以上表决权股份的公司股东则为 5%。（2013 年议定书 2019-08-30 生效，将 0% 档所需的持股期间由 12 个月缩短为 6 个月）";
+            divTag = "green";
+            takeaway = "日本税收居民持有美股正股，股息预扣为 10%，明显优于港新的 30%；但需在日本另行申告（申告分离课税 20.315%）并就美国已扣税申请外国税额抵免。";
+          } else if (id === 'nz') {
+            divVal = "15% (美新<西兰>协定)";
+            divDesc = "新西兰与美国签有所得税条约，股息预扣上限一般为 15%。注意与新加坡区分：新加坡与美国之间并无所得税条约。";
+            divTag = "amber";
+            takeaway = "新西兰居民股息预扣 15%，但还需注意新西兰本地的 FIF 境外基金规则（按 5% 核定收益计税），实际综合税负可能高于预扣税率本身。";
+          } else if (id === 'au') {
+            divVal = "15% (美澳协定)";
+            divDesc = "依《美澳所得税条约》，股息预扣上限一般为 15%。";
+            divTag = "amber";
+            takeaway = "澳大利亚居民股息预扣 15%，同时需在澳洲并入年度所得申报，并就美国已扣税申请外国税收抵免。";
+          } else if (id === 'ca') {
+            divVal = "15% (美加协定)";
+            divDesc = "依《美加所得税条约》，股息预扣上限一般为 15%。";
+            divTag = "amber";
+            takeaway = "加拿大居民股息预扣 15%。遗产税方面加拿大的处境特殊：美加之间是合并的所得税与遗产税条约，加拿大居民在遗产税上可享与美国人同等的免税额保护，故不落入非美居民的 $60,000 低免税额困境。";
+          } else if (id === 'tr') {
+            divVal = "20% (美土协定)";
+            divDesc = "依《美土所得税条约》，组合股息预扣上限为 20%；持股 10% 以上的公司股东可降至 15%。";
+            divTag = "amber";
+            takeaway = "土耳其是美国协定网络中股息税率最高的一档（20%），比中美协定的 10% 还要贵一倍——这正是「买护照避税」反而更亏的原因。";
+          } else {
+            divVal = "依具体协定";
+            divDesc = "请核对税收居民国与美国是否签有所得税条约及对应股息条款。";
+            divTag = "amber";
+            takeaway = "无条约国适用 30% 法定税率；有条约国按协定上限执行。";
+          }
+        }
+
+      } else if (asset.id === 'ireland_etf') {
+        divVal = "15% (底层美爱协定代扣)";
+        divDesc = "基金注册在爱尔兰，享受美爱协定底层代扣 15%；累积型内部自动复利再投资，不派发现金，无个人现金提领应税事件。";
+        divTag = "green";
+        takeaway = "定投标普 500 优先选择爱尔兰注册之 CSPX / VUAA（在盈透等平台直接以美元于伦交所交易），底层分红税锁定 15% 且自动复利；标的注册在爱尔兰，彻底豁免美国联邦遗产税。";
+
+      } else if (asset.id === 'us_bond_etf') {
+        divVal = "最终 0%（先扣 10%~30%，次年按 QII 退）";
+        divDesc = "基金来自美国国债息票的分配属 IRC §871(k)(1)「利息类股息」(interest-related dividend)，对非美居民本应免征预扣。但基金的 QII 比例通常要年度结束后才确定，券商派息当日只能按默认税率（协定 10% / 无协定 30%）先扣，待基金公布 QII 报告后再重算退还。纯国债 ETF（TLT / SHV / SGOV）历年多为 100% 合格。";
+        divTag = "amber";
+        takeaway = "美债 ETF 不是「免税」，而是「先扣后退」。能否拿回取决于券商是否执行 QII 重归类：富途反馈较快、IBKR 一般次年 2 月一次性退还、部分券商不主动退（需自行申报 1040-NR）。开户前应先向客服确认这一点。";
+
+      } else if (asset.id === 'us_treasury') {
+        divVal = "0% (组合利息豁免 IRC §871(h))";
+        divDesc = "直接持有的美国国债利息属「组合利息」，依 IRC §871(h) 对非美居民免征 30% 预扣税，无需退税流程。前提是已向券商提交有效 W-8BEN。";
+        divTag = "green";
+        takeaway = "直接持债是最干净的路径：利息 0% 预扣、免美国遗产税（§2105(b)），且没有 QII 退税的执行不确定性。代价是起投门槛与流动性不如 ETF。";
+
+      } else if (asset.id === 'us_mmf') {
+        divVal = "最终 0%（先扣后按 QII 退）· 同债券 ETF";
+        divDesc = "SGOV / BIL / SHV 等短期国库券 ETF 的分配绝大多数为 QII，最终可退至 0%；但派息当月仍会先被按 10%/30% 预扣，资金被占用至次年。注意：这类 ETF 仍是美国注册基金份额，属美国 situs 资产，不免遗产税。";
+        divTag = "amber";
+        takeaway = "用 ETF 做现金管理要算两笔账：一是 QII 退款的时滞与券商配合度，二是它把「本可免遗产税的美国国债」变成了「不免遗产税的美国基金份额」。金额大时不如直接买 T-Bill。";
+
+      } else if (asset.id === 'hk_cash_fund') {
+        divVal = "0%（美国端 0% + 香港端不征预扣税）";
+        divDesc = "平台「现金宝 / 钱罂」底层为香港注册、SFC 认可的货币市场基金（如高腾微金美元货币基金、易方达（香港）、大成、博时等）。结构上：① 基金以外国投资者身份收取美国短期国债利息，适用组合利息豁免，美国端 0% 预扣；② 香港不对股息/利息征预扣税，基金层面亦免香港利得税。因此分配可全额到账。";
+        divTag = "green";
+        takeaway = "平台货基是本次新增的「税务最干净」品种之一：美港两端均不扣税，且份额属非美国 situs 资产，不计入美国遗产税。⚠️ 上述为依基金结构与两地利得税规则推断，具体税务处理请以各基金销售文件为准。另注意：中国税务居民仍须就该项利息/股息按 20% 自行申报。";
+
+      } else if (asset.id === 'us_options') {
+        divVal = "0% (期权交易不涉及分红)";
+        divDesc = "期权权利金差价属于资本利得，美国端 0% 预提税。";
+        divTag = "green";
+        takeaway = "非美人士交易美股期权，美国端免征预提税，具备清晰的税务效率。";
+
+      } else if (asset.id === 'us_adr_cayman') {
+        divVal = "0% (开曼离岸公司免税)";
+        divDesc = "中概股多注册于开曼群岛，开曼不征分红税（预提税 0%）；存托行仅按季度收取约 $0.01~$0.05/股的 ADR 常规托管服务费（非税收）。";
+        divTag = "green";
+        takeaway = "阿里巴巴、拼多多等开曼注册中概股，分红税与美国遗产税均按非美标的处理（0% 遗产税）。";
+
+      } else if (asset.id === 'us_adr_tw') {
+        divVal = "21% (台湾非居民股息税)";
+        divDesc = "台积电 ADR 股息受台湾税法管辖，存托机构代扣 21% 台湾股息税。";
+        divTag = "amber";
+        takeaway = "台企 ADR 分红税取决于台湾当地税制（代扣 21%），非适用美国本土税法。";
+
+      } else if (asset.id === 'us_reit') {
+        divVal = "30% (不动产租金收益顶格代扣)";
+        divDesc = "穿透为美国本土不动产租金收益，不享受税收协定优惠，一律按 30% 顶格扣除。";
+        divTag = "red";
+        takeaway = "美股 REITs 分红无法享受 10% 优惠税率，名义收益多被 30% 顶格税负侵蚀。";
+      }
+
+      // ----------------------------------------------------
+      // 4. COMPLIANCE & LOOK-THROUGH (CRS / FATCA / SELF-DECLARATION)
+      // ----------------------------------------------------
+      const isUsBroker = currentBrokerId === 'us_direct';
+      
+      let brokerRegulator = '所在地金融监管与税务主管局';
+      if (currentBrokerId === 'hk_broker') brokerRegulator = '香港证监会 (SFC) 与税务局 (IRD)';
+      else if (currentBrokerId === 'sg_broker') brokerRegulator = '新加坡金融管理局 (MAS) 与税务局 (IRAS)';
+      else if (currentBrokerId === 'nz_broker') brokerRegulator = '新西兰金融市场管理局 (FMA) 与税务局 (IRD)';
+      else if (currentBrokerId === 'jp_broker') brokerRegulator = '日本金融厅 (FSA) 与国税厅 (NTA)';
+      else if (currentBrokerId === 'us_direct') brokerRegulator = '美国 SEC 与国税局 (IRS)';
+
+      if (currentEntityType === 'corporate') {
+        if (isUsBroker) {
+          if (currentCorpUbo === 'cn') {
+            compVal = "不参与 CRS 交换 · 依国内 CFC 规则申报 20%";
+            compDesc = "美国未加入 OECD CRS 体系，美国本土券商不向中国税务机关批量自动报送账户净值与交易流水。但开户填报 Form W-8BEN-E 时已识别登记实际控制人。依据中国《个人所得税法》第 8 条受控外国企业（CFC）反避税规则，利润留存仍须由股东依法自主申报 20% 境外投资所得。";
+            compTag = "amber";
+            compTagText = "无 CRS · 自主申报";
+            compCardClass = "warn";
+            if (isHkStock) {
+              takeaway = "离岸公司持有港股虽为 0% 分红且阻断了遗产税，但美国本土券商账户受美法律管辖；且依国内税法，大陆实控人利润留存仍须遵守 CFC 反避税申报规则。";
+            } else {
+              takeaway = "离岸公司开立美国本土券商账户：美股分红适用 30% 顶格代扣；虽美国不参与 CRS 自动交换，但开户已登记 UBO，大陆实控人依据国内税法第 8 条仍负有 20% CFC 境外投资所得自主申报法定义务。";
+            }
+          } else if (currentCorpUbo === 'hk_sg') {
+            compVal = "境外留存免税 · 无 CRS 与 CFC 穿透";
+            compDesc = "美国本土券商不参与 OECD CRS 交换；香港及新加坡税法目前对个人离岸控股公司无个人 CFC 规则，公司境外证券投资利润留存免税。";
+            compTag = "green";
+            compTagText = "离岸免税 · 无CFC";
+            compCardClass = "good";
+          } else if (currentCorpUbo === 'us') {
+            compVal = "触发美国 Subpart F · 穿透征税";
+            compDesc = "美籍实控人受控外国公司 (CFC) 投资收益直接划为 FPHCI 收入，当年穿透并入个人税表按最高 37% 普通收入征税。";
+            compTag = "red";
+            compTagText = "Subpart F 穿透";
+            compCardClass = "alert";
+          }
+        } else {
+          // Non-US CRS Brokers (HK, SG, NZ, JP)
+          if (currentCorpUbo === 'cn') {
+            compVal = "Passive NFE 穿透 · 触发 CFC 审查 20%";
+            compDesc = `离岸公司仅持有股票证券，在 CRS 尽调中属于“消极非金融机构 (Passive NFE)”。${broker.name.split(' ')[0]}遵循${brokerRegulator}准则，穿透识别持股 25% 以上的大陆实际控制人并报送税局，触碰中国《个人所得税法》第 8 条受控外国企业（CFC）反避税规则。`;
+            compTag = "amber";
+            compTagText = "CRS 穿透 · CFC 审查";
+            compCardClass = "warn";
+            if (isHkStock) {
+              takeaway = "离岸公司持有港股本地股或开曼民营股，分红虽为 0% 且阻断了遗产税，但 CRS 仍会穿透将流水报送大陆税局，利润留存需留意 CFC 反避税指引。";
+            }
+          } else if (currentCorpUbo === 'hk_sg') {
+            compVal = "境外留存免税 · 港新无个人 CFC 穿透";
+            compDesc = "香港及新加坡税法目前对个人离岸控股公司无个人 CFC 规则，公司境外证券投资利润留存免税。";
+            compTag = "green";
+            compTagText = "离岸免税 · 无CFC";
+            compCardClass = "good";
+          } else if (currentCorpUbo === 'us') {
+            compVal = "触发美国 Subpart F · 穿透征税";
+            compDesc = "美籍实控人受控外国公司 (CFC) 投资收益直接划为 FPHCI 收入，当年穿透并入个人税表按最高 37% 普通收入征税。";
+            compTag = "red";
+            compTagText = "Subpart F 穿透";
+            compCardClass = "alert";
+          }
+        }
+      } else {
+        // Individual Investor
+        const id = currentIndividualId;
+        if (isUsBroker) {
+          if (id === 'cn') {
+            compVal = "不参与 CRS 交换 · 依国内税法主动申报";
+            compDesc = "美国未签署 OECD 共同申报准则（CRS），美国本土券商不向中国税务机关批量自动交换账户净值与交易流水。但依据中国《个人所得税法》第 1 条、第 2 条及境外所得纳税指引，大陆税收居民负有法定纳税义务，应就境外股票买卖差价与分红所得按 20% 自行申报汇算。";
+            compTag = "amber";
+            compTagText = "无 CRS · 自主申报";
+            compCardClass = "warn";
+          } else if (id === 'hk' || id === 'sg') {
+            compVal = "不参与 CRS 交换 · 属地征税保护";
+            compDesc = "美国本土券商不向香港或新加坡税局交换 CRS 账户信息；香港与新加坡实行属地税制，海外股票买卖差价及分红均免征本地税款。";
+            compTag = "green";
+            compTagText = "无 CRS · 属地免税";
+            compCardClass = "good";
+          } else if (id === 'us') {
+            compVal = "IRS 本土直接监管 · 1099 表综合计征";
+            compDesc = "开户填报 Form W-9，美国本土券商每年向纳税人及 IRS 出具 Form 1099-B 及 Form 1099-DIV，全额并入 1040 表计征综合所得税。";
+            compTag = "red";
+            compTagText = "1099 直报 IRS";
+            compCardClass = "alert";
+          } else {
+            compVal = "不参与 CRS 交换 · 依母国税法申报";
+            compDesc = "美国未加入 OECD 共同申报准则（CRS），美国本土券商不向投资者母国税务机关自动报送数据。投资者须根据税收居所国法律，就境外投资收益自行申报纳税。";
+            compTag = "amber";
+            compTagText = "无 CRS · 自主申报";
+            compCardClass = "warn";
+          }
+        } else {
+          // Non-US CRS Brokers (HK, SG, NZ, JP)
+          if (id === 'cn') {
+            compVal = "CRS 涉税信息自动交换管辖";
+            compDesc = `${broker.name.split(' ')[0]}遵循${brokerRegulator} CRS 尽调准则，每年向非本地税收居民账户所属母国税务机关（中国国家税务总局）自动报送账户年末净值及利得流水。`;
+            compTag = "blue";
+            compTagText = "CRS 自动交换";
+            compCardClass = "info";
+          } else if (id === 'hk' || id === 'sg') {
+            const isLocalHome = (id === 'hk' && currentBrokerId === 'hk_broker') || (id === 'sg' && currentBrokerId === 'sg_broker');
+            if (isLocalHome) {
+              compVal = "本地金融监管 · 属地征税保护";
+              compDesc = "本地居民在本地持牌券商开户，受本地金融监管与税法管辖，不向境外税局交换信息，享受属地免税待遇（0% 资本利得税）。";
+              compTag = "green";
+              compTagText = "本地监管 · 属地免税";
+              compCardClass = "good";
+            } else {
+              compVal = "CRS 自动交换 · 本地属地免税";
+              compDesc = `券商依法遵循 OECD CRS 准则向投资者税籍国主管局交换信息。但因香港与新加坡均实行属地税制（对海外股票资本利得不征税），信息交换不产生额外本地税负。`;
+              compTag = "green";
+              compTagText = "CRS 交换 · 属地免税";
+              compCardClass = "good";
+            }
+          } else if (id === 'us') {
+            compVal = "FATCA / FBAR 全球申报管辖";
+            compDesc = `美籍人士开户须签署 Form W-9。${broker.name.split(' ')[0]}依美国 FATCA（海外账户税收合规法案）直接穿透向美国 IRS 报送账户及交易数据。海外金融资产超 1 万美元须申报 FBAR，超额资产填报 Form 8938。`;
+            compTag = "red";
+            compTagText = "FATCA 穿透申报";
+            compCardClass = "alert";
+          } else {
+            const isLocalOther = (id === 'jp' && currentBrokerId === 'jp_broker') || (id === 'nz' && currentBrokerId === 'nz_broker');
+            if (isLocalOther) {
+              compVal = "本地金融监管 · 依法申告纳税";
+              compDesc = "本地税收居民开户受本地金融监管与税法管辖，券商依本国税制出具税单或代扣税款，无需进行跨国 CRS 交换。";
+              compTag = "amber";
+              compTagText = "本地合规监管";
+              compCardClass = "warn";
+            } else {
+              compVal = "CRS 涉税信息自动交换";
+              compDesc = `${broker.name.split(' ')[0]}依法遵循 OECD CRS 准则，每年向投资者税籍国税务主管机关自动报送金融账户信息。`;
+              compTag = "blue";
+              compTagText = "CRS 自动交换";
+              compCardClass = "info";
+            }
+          }
+        }
+      }
+
+      // Update Live UI Elements
+      document.getElementById('val-capgain').innerText = capGainVal;
+      document.getElementById('desc-capgain').innerText = capGainDesc;
+      document.getElementById('tag-capgain').className = `tag ${capGainTag}`;
+      document.getElementById('tag-capgain').innerText = capGainTag === 'green' ? '来源地免征' : (capGainTag === 'red' ? '综合所得计征' : '自行申报汇算');
+      document.getElementById('card-capgain').className = `report-card ${capGainTag === 'green' ? 'good' : (capGainTag === 'red' ? 'alert' : 'warn')}`;
+
+      document.getElementById('val-dividend').innerText = divVal;
+      document.getElementById('desc-dividend').innerText = divDesc;
+      document.getElementById('tag-dividend').className = `tag ${divTag}`;
+      document.getElementById('tag-dividend').innerText = divTag === 'green' ? '协定优惠' : (divTag === 'red' ? '30% 顶格代扣' : '代扣 10%');
+      document.getElementById('card-dividend').className = `report-card ${divTag === 'green' ? 'good' : (divTag === 'red' ? 'alert' : 'warn')}`;
+
+      document.getElementById('val-estate').innerText = estateVal;
+      document.getElementById('desc-estate').innerText = estateDesc;
+      document.getElementById('tag-estate').className = `tag ${estateTag}`;
+      document.getElementById('tag-estate').innerText = estateTag === 'green' ? '非美 situs · 免美国遗产税' : (estateTag === 'red' ? '义务成立 · 5173 前置审查' : '义务成立 · 执行较宽');
+      document.getElementById('card-estate').className = `report-card ${isEstateRed ? 'alert-estate' : 'good'}`;
+
+      document.getElementById('val-compliance').innerText = compVal;
+      document.getElementById('desc-compliance').innerText = compDesc;
+      document.getElementById('tag-compliance').className = `tag ${compTag}`;
+      document.getElementById('tag-compliance').innerText = compTagText;
+      document.getElementById('card-compliance').className = `report-card ${compCardClass}`;
+
+      document.getElementById('takeaway-text').innerText = takeaway;
+
+      // Update Dynamic CTA based on Diagnosis
+      const ctaTitle = document.getElementById('dynamic-cta-title');
+      const ctaSub = document.getElementById('dynamic-cta-sub');
+      const ctaBtn = document.getElementById('dynamic-cta-btn');
+
+      if (isEstateRed) {
+        ctaTitle.innerText = "美资券商持有美国资产 · 遗产税义务成立且最易被 5173 前置审查";
+        ctaSub.innerText = "注意：换到非美券商只降低被前置审查的概率，不改变纳税义务。真正的解法是换标的。";
+        ctaBtn.innerText = "咨询资产结构调整 ➔";
+        ctaBtn.href = "index.html#contact";
+      } else if (currentBrokerId === 'us_direct') {
+        ctaTitle.innerText = "美国本土券商不参与 CRS · 但需依国内税法主动申报 20% 并防范身故冻结";
+        ctaSub.innerText = "如需更高资产灵活性与便捷交易，可合规分仓至香港持牌券商综合账户";
+        ctaBtn.innerText = "查看非美持牌券商通道 ➔";
+        ctaBtn.href = "accounts.html";
+      } else if (currentEntityType === 'corporate' && currentCorpUbo === 'cn') {
+        ctaTitle.innerText = "离岸公司分红被扣 30% 且触发 CFC 穿透 · 搭建信托顶层架构";
+        ctaSub.innerText = "资金体量超 500 万美元？通过「离岸家族信托 + BVI」阻断穿透与遗产税";
+        ctaBtn.innerText = "预约家族信托咨询 ➔";
+        ctaBtn.href = "index.html#contact";
+      } else {
+        ctaTitle.innerText = "用非美券商买非美资产 · 才是「分红不扣税 + 免美国遗产税」的完整解";
+        ctaSub.innerText = "换资产（爱尔兰 UCITS / 非美国 ADR / 直接持美国国债）是税务上的解；非美券商只是执行路径";
+        ctaBtn.innerText = "查看合规开户与标的通道 ➔";
+        ctaBtn.href = "accounts.html";
+      }
+
+    }
+
+    // =======================================================
+    // TAX SAVINGS SIMULATOR & ESTATE EXPOSURE ENGINE
+    // =======================================================
+    let currentScale = 1000000;
+
+    function setScale(scale, btnElem) {
+      currentScale = scale;
+      document.querySelectorAll('.scale-presets .scale-btn').forEach(b => b.classList.remove('active'));
+      if (btnElem) btnElem.classList.add('active');
+      runTaxCalc();
+    }
+
+    function runTaxCalc() {
+      const scale = currentScale;
+      const yieldRate = parseFloat(document.getElementById('calc-yield-rate').value) || 2.0;
+      const grossDiv = Math.round(scale * (yieldRate / 100));
+
+      const cnTax = Math.round(grossDiv * 0.10);
+      const hkTax = Math.round(grossDiv * 0.30);
+      const ireTax = Math.round(grossDiv * 0.15);
+      const divSaved = hkTax - ireTax;
+
+      const fmt = num => '$' + num.toLocaleString('en-US');
+
+      document.getElementById('sim-gross-div').innerText = `${fmt(grossDiv)} / 年`;
+      document.getElementById('sim-cn-div-tax').innerText = `-${fmt(cnTax)}`;
+      document.getElementById('sim-hk-div-tax').innerText = `-${fmt(hkTax)}`;
+      document.getElementById('sim-ire-div-tax').innerText = `-${fmt(ireTax)}`;
+
+      const divSummary = document.getElementById('sim-div-summary');
+      if (divSummary) {
+        divSummary.innerHTML = `<strong>税务优化建议：</strong>港新居民或离岸主体改选爱尔兰累积型 ETF（如 CSPX / VUAA），每年直接<strong>省下分红税 ${fmt(divSaved)}</strong>，且股息在基金内自动复利，不产生现金提款应税事件！`;
+      }
+
+      // Statutory US Federal Estate Tax Calculation for Non-Resident Alien (IRC § 2001(c) & § 2101/§ 2102)
+      // Statutory 12-tier progressive rate schedule minus $13,000 unified credit
+      function calcNraEstateTax(amount) {
+        if (amount <= 60000) return { tax: 0, effRate: '0.0', topRate: 18 };
+        let tentativeTax = 0;
+        let topRate = 40;
+        if (amount <= 80000) { tentativeTax = 13000 + (amount - 60000) * 0.26; topRate = 26; }
+        else if (amount <= 100000) { tentativeTax = 18200 + (amount - 80000) * 0.28; topRate = 28; }
+        else if (amount <= 150000) { tentativeTax = 23800 + (amount - 100000) * 0.30; topRate = 30; }
+        else if (amount <= 250000) { tentativeTax = 38800 + (amount - 150000) * 0.32; topRate = 32; }
+        else if (amount <= 500000) { tentativeTax = 70800 + (amount - 250000) * 0.34; topRate = 34; }
+        else if (amount <= 750000) { tentativeTax = 155800 + (amount - 500000) * 0.37; topRate = 37; }
+        else if (amount <= 1000000) { tentativeTax = 248300 + (amount - 750000) * 0.39; topRate = 39; }
+        else { tentativeTax = 345800 + (amount - 1000000) * 0.40; topRate = 40; }
+        const netTax = Math.max(0, Math.round(tentativeTax - 13000));
+        const effRate = ((netTax / amount) * 100).toFixed(1);
+        return { tax: netTax, effRate, topRate };
+      }
+
+      const estateRes = calcNraEstateTax(scale);
+      const usEstateTax = estateRes.tax;
+      document.getElementById('sim-us-estate-tax').innerText = `-${fmt(usEstateTax)} (${estateRes.effRate}% 实缴 / 边际 ${estateRes.topRate}%)`;
+      document.getElementById('sim-hk-estate-tax').innerText = `$0 (0% 遗产税)`;
+      document.getElementById('sim-estate-saved').innerText = `可规避敞口 ${fmt(usEstateTax)}`;
+
+      const estateSummary = document.getElementById('sim-estate-summary');
+      if (estateSummary) {
+        estateSummary.innerHTML = `<strong>关键区分：</strong>持有 ${fmt(scale)} <strong>美国 situs 资产</strong>，美国遗产税纳税义务成立：免税额 $60,000，法定税额约 <strong>${fmt(usEstateTax)}</strong>（实缴 ${estateRes.effRate}%，超百万边际 40%）。美资券商须凭 Form 5173 解冻（§20.6325-1），非美券商较少前置审查——<strong>但这只是执行差异，不是免税</strong>。要真正归零，须改持非美 situs 标的。`;
+      }
+    }
+
+    // =======================================================
+    // MATRIX FILTER
+    // =======================================================
+    function filterMatrix(cat, btnElem) {
+      document.querySelectorAll('.matrix-filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnElem) btnElem.classList.add('active');
+
+      const rows = document.querySelectorAll('#matrix-table tbody tr');
+      rows.forEach(r => {
+        const rowCat = r.getAttribute('data-cat');
+        if (cat === 'all' || rowCat === cat) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    // =======================================================
+    // FAQ ACCORDIONS & QUICK JUMP
+    // =======================================================
+    function toggleFaq(faqId) {
+      const card = document.getElementById(faqId);
+      if (card) {
+        card.classList.toggle('open');
+      }
+    }
+
+    function toggleAllFaqs(expand) {
+      document.querySelectorAll('.faq-grid .faq-card').forEach(card => {
+        if (expand) card.classList.add('open');
+        else card.classList.remove('open');
+      });
+    }
+
+    function openAndScrollTo(faqId) {
+      const card = document.getElementById(faqId);
+      if (card) {
+        card.classList.add('open');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Init Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSelectors();
+      renderDiagnostic();
+      runTaxCalc();
+    });
+  
+  </script>
+</body>
+</html>
